@@ -30,6 +30,16 @@ describe('clave de las operaciones', () => {
     expect(keys[0]).toMatch(/^[0-9a-f]{32}$/)
   })
 
+  it('con la sesión vencida, la clave se conserva para después de entrar', async () => {
+    const keys = answer(() => HttpResponse.error(), () => problem(401, 'x'), ok)
+
+    await expect(topUp(10, 'Banco')).rejects.toThrow()
+    await expect(topUp(10, 'Banco')).rejects.toThrow()
+    await topUp(10, 'Banco')
+
+    expect(new Set(keys).size).toBe(1)
+  })
+
   it('si la API la rechazó o cambian los datos, la clave es otra', async () => {
     const keys = answer(() => problem(422, 'x'), () => HttpResponse.error(), ok)
 

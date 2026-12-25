@@ -8,6 +8,9 @@ const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (byt
 /** Clave de cada operación que quedó sin respuesta. */
 const unanswered = new Map()
 
+/** Errores con los que la API asegura que no la hizo. Con otros, como un 401, pudo hacerse en un intento anterior. */
+const REJECTED = [400, 404, 409, 422]
+
 /**
  * Operación que mueve dinero. Si no llegó la respuesta (sin conexión o falla del servidor) puede haberse hecho
  * igual: al reintentar la misma va la misma clave, y la API devuelve el comprobante sin moverlo otra vez.
@@ -22,7 +25,7 @@ const operate = async (operation, body) => {
     unanswered.delete(id)
     return receipt
   } catch (failure) {
-    if (failure.status >= 400 && failure.status < 500) unanswered.delete(id)
+    if (REJECTED.includes(failure.status)) unanswered.delete(id)
     throw failure
   }
 }

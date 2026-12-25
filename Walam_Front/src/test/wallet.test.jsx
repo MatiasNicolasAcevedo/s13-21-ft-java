@@ -140,6 +140,21 @@ describe('movimientos', () => {
     expect(screen.queryByRole('button', { name: 'Ver más' })).not.toBeInTheDocument()
   })
 
+  it('si falla «Ver más», quedan los movimientos y se puede reintentar', async () => {
+    movements.push({ receipt: 'EP0000000000', type: 'TRANSFER_IN', income: true, amount: 5, counterparty: 'Caro Díaz', createdAt: '2026-12-01T12:00:00Z' })
+    const app = renderApp('/MovementsHistory')
+    const more = await screen.findByRole('button', { name: 'Ver más' })
+    server.use(http.get(`${API}/api/v1/movements`, () => problem(500, 'x'), { once: true }))
+
+    await app.user.click(more)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
+    expect(screen.getByText('Transferencia a Beto Paz')).toBeInTheDocument()
+
+    await app.user.click(screen.getByRole('button', { name: 'Ver más' }))
+    expect(await screen.findByText('Transferencia de Caro Díaz')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('si no se puede cargar, muestra el motivo', async () => {
     server.use(http.get(`${API}/api/v1/movements`, () => problem(500, 'x')))
     renderApp('/MovementsHistory')

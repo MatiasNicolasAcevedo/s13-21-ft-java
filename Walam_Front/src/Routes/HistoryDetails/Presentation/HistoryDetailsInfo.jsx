@@ -31,7 +31,7 @@ export default function HistoryDetailsInfo () {
         <div className='rounded-2xl my-6 p-6 flex flex-col items-center border bg-zinc-800 border-neutral-700'>
           <h2 className='font-medium pb-3 border-b w-[300px] max-w-full text-center'>{describeMovement(movement)}</h2>
           <p className='font-bold text-3xl py-4'>{formatMoney(movement.amount)}</p>
-          {movement.note && <p className='pb-4 text-center break-words max-w-full'>{movement.note}</p>}
+          {movement.note && <p className='pb-4 text-center wrap-anywhere max-w-full'>{movement.note}</p>}
           <p className='pt-3 border-t w-[300px] max-w-full text-center'>{formatDateTime(movement.createdAt)}</p>
           <p className='pt-3 text-sm'>Comprobante {movement.receipt}</p>
         </div>
