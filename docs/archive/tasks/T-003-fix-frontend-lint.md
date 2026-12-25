@@ -1,5 +1,5 @@
 # T-003 · Fix frontend lint errors so verify passes
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-021](../../tasks/T-021-front-toolchain.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `fix/T-003-frontend-lint` (desde `develop` actualizado) · Depende de: — · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo)

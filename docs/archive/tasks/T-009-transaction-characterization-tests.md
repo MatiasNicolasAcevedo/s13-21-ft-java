@@ -1,5 +1,5 @@
 # T-009 · Add characterization tests for deposit, withdraw and transfer
-- Estado: Bloqueada · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-006](../../tasks/T-006-backend-test-infra.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `test/T-009-transaction-characterization-tests` (desde `develop` actualizado) · Depende de: T-006 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (esfuerzo M)

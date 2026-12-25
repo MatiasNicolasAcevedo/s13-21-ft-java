@@ -1,5 +1,5 @@
 # T-005 · Remove unused frontend dependencies
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-021](../../tasks/T-021-front-toolchain.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `chore/T-005-remove-unused-frontend-deps` (desde `develop` actualizado) · Depende de: T-003 · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo)

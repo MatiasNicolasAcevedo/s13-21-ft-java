@@ -1,5 +1,5 @@
 # T-014 · Set up Playwright E2E smoke tests and scripts/e2e.sh
-- Estado: Bloqueada · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Reemplazada por [T-030](../../tasks/T-030-e2e-and-accessibility.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `test/T-014-e2e-infra` (desde `develop` actualizado) · Depende de: T-007, T-008, T-017 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño

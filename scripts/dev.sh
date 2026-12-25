@@ -71,7 +71,7 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BACK_URL/auth/register" 
 
 cat <<EOF
 
-  Front:    $FRONT_URL   (⚠️ hoy llama a la API de producción: ver docs/tasks/T-004)
+  Front:    $FRONT_URL   (⚠️ hoy llama a la API de producción: ver docs/tasks/T-021)
   Back:     $BACK_URL    (Swagger: $BACK_URL/swagger-ui/index.html)
   DB:       localhost:5432 · db/usuario walam
   Demo:     $DEMO_USER / $DEMO_PASS (solo en tu back local)

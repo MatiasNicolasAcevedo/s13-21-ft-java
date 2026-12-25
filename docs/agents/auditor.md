@@ -1,6 +1,6 @@
 # Protocolo: auditoría periódica
 
-**Lo usa:** solo 🧠 modelo de frontera. Cuándo: cada 5–10 PR mergeados, antes de un cambio grande (p. ej. Boot 4) o cuando hay 2+ tareas `requiere 🧠`. Trabajá por bloques; al cerrar cada bloque, commit y (si el contexto lo pide) compactación opcional según `AGENTS.md` §5.
+Cuándo: cada 5–10 PR mergeados, antes de un cambio grande (p. ej. Boot 4) o cuando hay 2+ tareas `requiere 🧠`. Trabajá por bloques; al cerrar cada bloque, commit y (si el contexto lo pide) compactación opcional.
 
 ## 0. Rama
 `git switch develop && git pull && git switch -c docs/audit-AAAA-MM-DD` (fecha de hoy). PR draft enseguida: título `docs: periodic audit AAAA-MM-DD`.
@@ -27,7 +27,7 @@
 - Decisiones del 👤 ya tomadas → ADR en `docs/adr/`.
 - Tareas 🧠 prioritarias: **de a una**, cada una en su rama y PR (no en el de la auditoría).
 - Relevamiento liviano de lo que cambió (dimensiones de la auditoría inicial que se movieron).
-- Reordená la cola y refiná 5–10 tareas en "Listas" en orden de ejecución (≥ 3 para 🤖; Definición de Listo de `docs/agents/templates/task.md` y de la auditoría inicial).
+- Reordená la cola y refiná las próximas tareas con `docs/agents/templates/task.md`.
 - Si algo falla repetidamente, ajustá `AGENTS.md`, plantillas o protocolos.
 
 ## 5. Cerrar
@@ -36,6 +36,5 @@
 - PR listo; después del merge, el 👤 (o vos si te lo pide): `git tag audit/AAAA-MM-DD origin/develop && git push origin audit/AAAA-MM-DD`.
 - Sugerí sesión nueva.
 
-## 6. Respuesta final (máx. 5 líneas) + traspaso
-> **Próximo paso:** revisar y mergear PR #N (auditoría) · **ejecuta: 👤 dueño** · luego T-NNN · **ejecuta:** <🤖 | 🧠>
-> **Qué hacer:** GitHub → PR #N; después abrí <chat nuevo del agente de IntelliJ | sesión nueva de Claude Code> y escribí: «Seguí `docs/agents/implementer.md`»
+## 6. Respuesta final
+Qué encontraste, qué cambió en la cola y la próxima tarea. La revisión va en una sesión nueva.

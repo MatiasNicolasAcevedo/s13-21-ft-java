@@ -1,5 +1,5 @@
 # T-012 · Protect private routes and clear the session on logout
-- Estado: Bloqueada · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-026](../../tasks/T-026-design-system-and-auth.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `fix/T-012-protected-routes-and-logout` (desde `develop` actualizado) · Depende de: T-008 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca autenticación)

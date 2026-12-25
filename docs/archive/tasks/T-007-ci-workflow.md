@@ -1,5 +1,5 @@
 # T-007 · Add CI workflow running verify on every PR
-- Estado: Bloqueada · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: En pausa (2026-12-25): no hay minutos de GitHub Actions; el control de calidad corre en local
 - Fase: P0 Estabilizar
 - Rama: `ci/T-007-ci-workflow` (desde `develop` actualizado) · Depende de: T-003, T-006 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño

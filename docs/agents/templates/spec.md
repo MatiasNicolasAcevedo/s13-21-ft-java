@@ -15,4 +15,4 @@
 
 ## Fuera de alcance
 ## Tareas derivadas
-- T-NNN · … (🤖/🧠)
+- T-NNN · …

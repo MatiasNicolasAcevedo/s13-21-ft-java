@@ -10,7 +10,7 @@ Lo que no entra en el [README](../README.md) (no lo repite). Lo marcado con † 
 | `DB_USERNAME` | usuario de la DB | `walam` | sí | Render → Environment |
 | `DB_PASSWORD` | contraseña de la DB | `walam_local_pw` | sí | Render → Environment |
 | `DB_PORT` | puerto publicado de la DB en compose (no la lee la app) | `5432` | no | — |
-| `VITE_API_URL` | URL base del back para el front | `http://localhost:8080` | ⚠️ hoy ignorada (T-004) | Vercel → Environment Variables |
+| `VITE_API_URL` | URL base del back para el front | `http://localhost:8080` | ⚠️ hoy ignorada (T-021) | Vercel → Environment Variables |
 | JWT y mail | hoy hardcodeados en el código | — | — | se definen en [T-001](tasks/T-001-externalize-secrets.md) |
 
 `Walam/.env` lo carga **spring-dotenv** desde el **directorio de trabajo** del proceso (no desde el classpath): correr `./mvnw` dentro de `Walam/`. Las variables de entorno del sistema tienen prioridad sobre el `.env`. En contenedores, `docker-compose.yml` las pasa directamente.
@@ -38,14 +38,12 @@ Necesitás un PostgreSQL 14+ propio: creá la base y el usuario (`createdb walam
 ## Resetear datos
 Hoy cada arranque del back recrea el esquema (`ddl-auto: create`). Para borrar también el volumen: `docker compose down -v && docker compose up -d --wait`. Usuario demo: `./scripts/dev.sh` lo crea; a mano, ver el paso 7 del README.
 
-## Agente gratuito de IntelliJ (🤖)
-- **Qué es:** el agente de IA gratuito integrado en IntelliJ IDEA, con un modelo Qwen. Supuestos: ~64K tokens de contexto efectivo, **sin** `gh` ni MCP de GitHub (solo `git` en la terminal del IDE), **sin** `/compact`. ⚠️ No verificado: cuál es exactamente el producto/plan gratuito; las docs de JetBrains confirman que sus agentes leen **`AGENTS.md`** (Junie, configurable) y que el chat usa **reglas de proyecto** en `.aiassistant/rules/`.
-- **Archivos de instrucciones:** `AGENTS.md` (fuente única), `.junie/guidelines.md` y `.aiassistant/rules/agents.md` (punteros de una línea). En *Settings → Tools → AI Assistant → Rules* marcá la regla `agents` como **Always**. Si tu agente no lee ninguno, la frase de arranque lo cubre.
-- **Chat nuevo:** panel de AI → botón **New chat** (= "compactar").
-- **Modo:** usá el modo **agente** (que edita archivos y corre comandos), no solo chat.
-- **Terminal:** cuando pida correr un comando, aprobalo (o habilitá "allow" para comandos de solo lectura y `./scripts/verify.sh`).
-- **Frase de arranque:** «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`».
-- **Git y PR:** crea la rama, commitea y hace `git push -u origin <rama>`; como no tiene `gh`, te deja el link `https://github.com/MatiasNicolasAcevedo/s13-21-ft-java/compare/develop...<rama>?expand=1` con título y cuerpo: **vos abrís el PR** (draft) desde ese link.
+## Agentes
+Claude Code lee `CLAUDE.md` → `AGENTS.md`; Junie y AI Assistant, sus punteros en `.junie/` y `.aiassistant/`. Permisos de Claude Code en `.claude/settings.json`. Frase de arranque: «Leé `AGENTS.md` y seguí la cola».
 
-## Modelo de frontera (🧠)
-Claude Code (CLI, web o IDE) con acceso a GitHub (`gh` o MCP). Lee `CLAUDE.md` → `AGENTS.md`. Permisos del proyecto en `.claude/settings.json` (allowlist de comandos seguros; deniega push forzado, push a `develop`/`main` y leer `.env` reales). Frase de arranque: «Seguí `docs/agents/implementer.md`» (o `reviewer.md` / `auditor.md`).
+## En la nube
+Comprobado el 2026-12-25 en un contenedor de Claude Code con proxy:
+- **Docker** puede no estar corriendo. Con `{"registry-mirrors":["https://mirror.gcr.io"]}` en `/etc/docker/daemon.json` (evita el 429 de Docker Hub), arrancá `dockerd` en segundo plano.
+- **Maven:** si Maven Central responde 429, `export MVNW_REPOURL=https://maven-central.storage.googleapis.com/maven2`.
+- **`docker build`** puede fallar con `PKIX path building failed` por el certificado del proxy: para probar la app usá `./scripts/dev.sh`.
+- El entorno se descarta: hacé commit y push antes de cerrar.
