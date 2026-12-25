@@ -34,7 +34,7 @@ Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Secu
 2. Primero lo que está en vuelo: cambios pedidos o PR aprobados sin mergear. Después, la primera de la cola que no dependa de algo pendiente. Las 👤 son del dueño y no la frenan.
 3. Implementá con [implementer](docs/agents/implementer.md): una rama y un PR por tarea, con tests y docs. En una falla, primero el test que la reproduce.
 4. Otro agente revisa en una **sesión nueva** con [reviewer](docs/agents/reviewer.md). Mientras tanto, seguí con la próxima tarea, apilada si hace falta.
-5. Un agente puede mergear cuando esa revisión aprobó el último commit y `./scripts/verify.sh` pasó en local sobre él. No hay CI.
+5. Un agente puede mergear cuando esa revisión aprobó el último commit y `./scripts/verify.sh` pasó en local sobre él. No hay CI. Excepción hasta T-021: el lint heredado del front ([CONTRIBUTING](CONTRIBUTING.md) §5).
 6. Una decisión del dueño se pregunta una vez, con recomendación, y se sigue con otra tarea.
 
 ## 5. Configuración

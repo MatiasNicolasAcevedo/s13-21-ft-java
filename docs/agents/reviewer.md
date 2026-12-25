@@ -1,6 +1,6 @@
 # Protocolo · Revisor
 
-Un PR por sesión, siempre en una **sesión distinta** de la que implementó. No commitees ni mergees: con tu aprobación y `verify.sh` en verde en local, mergea quien implementó o el dueño (`CONTRIBUTING.md` §5).
+Un PR por sesión, siempre en una **sesión distinta** de la que implementó. No commitees ni mergees: con tu aprobación y `verify.sh` en verde en local (excepción hasta T-021: `CONTRIBUTING.md` §5), mergea quien implementó o el dueño (`CONTRIBUTING.md` §5).
 
 ## 1. Leer
 `AGENTS.md`, la tarea, la descripción del PR y el **diff completo** contra su base real (en un PR apilado, la rama de la que depende).

@@ -31,7 +31,7 @@ Atómicos. `!` y `BREAKING CHANGE:` para cambios incompatibles. Prohibido: "wip"
 Siempre en una **sesión nueva**, con [docs/agents/reviewer.md](docs/agents/reviewer.md); nadie revisa su propio PR. El veredicto es un comentario sobre un commit concreto: `APROBADO`, `CAMBIOS REQUERIDOS` o `DECIDE EL DUEÑO`. Máximo dos rondas.
 
 ## 5. Merge
-Squash. Lo hace quien implementó, o el dueño, con la revisión aprobada sobre el último commit y `verify.sh` en verde en local sobre ese mismo commit. No hay CI mientras no haya minutos de GitHub Actions. Después se borra la rama.
+Squash. Lo hace quien implementó, o el dueño, con la revisión aprobada sobre el último commit y `verify.sh` en verde en local sobre ese mismo commit. No hay CI mientras no haya minutos de GitHub Actions. **Hasta que se mergee T-021**, el front falla por 64 problemas de lint heredados: alcanza con el back en verde y ningún problema nuevo en el front respecto de `develop`. Después se borra la rama.
 
 ## 6. Protección de la rama por defecto
 Pasos exactos en [T-016](docs/tasks/T-016-protect-default-branch.md) (👤).

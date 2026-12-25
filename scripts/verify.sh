@@ -74,8 +74,12 @@ verify_client() {
 
 # Sin argumentos, back y front corren a la vez: son independientes y cada uno escribe sus propios logs.
 if [ $RUN_SERVER -eq 1 ] && [ $RUN_CLIENT -eq 1 ]; then
-  "$0" --server >"$LOGS/summary-server.log" 2>&1 & server_pid=$!
-  "$0" --client >"$LOGS/summary-client.log" 2>&1 & client_pid=$!
+  # Cada parte en su propio grupo de procesos: al cortar con Ctrl+C no queda Maven ni npm suelto.
+  trap 'kill -TERM -- "-$server_pid" "-$client_pid" 2>/dev/null; exit 130' INT TERM
+  set -m
+  "$ROOT/scripts/verify.sh" --server >"$LOGS/summary-server.log" 2>&1 & server_pid=$!
+  "$ROOT/scripts/verify.sh" --client >"$LOGS/summary-client.log" 2>&1 & client_pid=$!
+  set +m
   wait "$server_pid" || FAIL=1
   wait "$client_pid" || FAIL=1
   cat "$LOGS/summary-server.log" "$LOGS/summary-client.log" | grep -v '^Resumen: \|^$'
