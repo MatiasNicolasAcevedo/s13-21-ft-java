@@ -15,4 +15,8 @@ public interface UserRepository extends JpaRepository <User, Integer>{
     User findByAlias(String alias);
 
     boolean existsByAlias(String alias);
+
+    boolean existsByUsername(String username);
+
+    boolean existsByNoIdentidadAndIdNot(String noIdentidad, Integer id);
 }

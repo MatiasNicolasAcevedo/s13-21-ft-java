@@ -18,7 +18,7 @@ Donaciones a proyectos ficticios con su impacto, una tarjeta que se pide una vez
 
 ## Criterios de aceptación
 - [ ] `./scripts/verify.sh` pasa y la cobertura no baja
-- [ ] Pedir la tarjeta dos veces devuelve la misma
+- [ ] Pedir la tarjeta dos veces devuelve la misma, y sin datos personales el titular no sale «null null»
 - [ ] El perfil nunca incluye el CVV
 - [ ] Las historias 5, 7 y 8 de la spec tienen test de integración
 - [ ] Un cobro vencido o ya pagado no mueve dinero y dice por qué; dos pagos a la vez cobran una sola vez

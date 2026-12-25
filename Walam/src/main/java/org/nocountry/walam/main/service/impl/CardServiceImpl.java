@@ -5,7 +5,9 @@ import org.nocountry.walam.main.model.entity.User;
 import org.nocountry.walam.main.model.repository.CardRepository;
 import org.nocountry.walam.main.model.repository.UserRepository;
 import org.nocountry.walam.main.service.CardService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.nocountry.walam.main.common.error.NotFoundException;
+import org.springframework.transaction.annotation.Transactional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -14,14 +16,18 @@ import static org.nocountry.walam.main.utils.UtilsCard.cardNumberGenerator;
 import static org.nocountry.walam.main.utils.UtilsCard.cvvGenerator;
 
 @Service
+@RequiredArgsConstructor
 public class CardServiceImpl implements CardService {
 
-    @Autowired private CardRepository cardRepository;
+    private final CardRepository cardRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    public void createCard(User user) {
+    @Override
+    @Transactional
+    public void createCard(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new NotFoundException("No encontramos tu usuario."));
         Card card = Card.builder()
                 .active(true)
                 .creationDate(LocalDate.now())
@@ -43,8 +49,4 @@ public class CardServiceImpl implements CardService {
         userRepository.save(user);
     }
 
-    @Override
-    public boolean existsByCardNumber(String cardNumber) {
-        return cardRepository.existsByCardNumber(cardNumber);
-    }
 }

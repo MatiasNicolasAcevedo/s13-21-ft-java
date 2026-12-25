@@ -13,6 +13,7 @@ Lo que no entra en el [README](../README.md) (no lo repite). Lo marcado con † 
 | `VITE_API_URL` | URL base del back para el front | `http://localhost:8080` | ⚠️ hoy ignorada (T-021) | Vercel → Environment Variables |
 | `JWT_SECRET` | clave que firma los tokens: Base64 de 32 bytes o más. Sin ella el back no arranca | la inventada del `.example` | sí | generar una propia con `openssl rand -base64 32` |
 | `JWT_EXPIRATION_MS` | duración del token | `10800000` (3 h) | no | — |
+| `CORS_ALLOWED_ORIGINS` | orígenes desde los que el navegador puede llamar a la API, separados por coma | `http://localhost:5173` | no | la dirección del front |
 
 `Walam/.env` lo carga **spring-dotenv** desde el **directorio de trabajo** del proceso (no desde el classpath): correr `./mvnw` dentro de `Walam/`. Las variables de entorno del sistema tienen prioridad sobre el `.env`. En contenedores, `docker-compose.yml` las pasa directamente.
 

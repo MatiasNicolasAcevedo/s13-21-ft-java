@@ -60,7 +60,7 @@ wait_for() { # url, nombre, segundos
   done
   echo "  ❌ $2 no respondió en $3 s (ver .dev-logs/)"; return 1
 }
-wait_for "$BACK_URL/v3/api-docs" "back" 180
+wait_for "$BACK_URL/actuator/health" "back" 180
 wait_for "$FRONT_URL" "front" 60
 
 # 4. Usuario demo (no hay seed y ddl-auto=create borra la base en cada arranque del back).

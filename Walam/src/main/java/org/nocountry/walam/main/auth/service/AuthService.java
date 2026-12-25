@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.nocountry.walam.main.auth.response.AuthResponse;
 import org.nocountry.walam.main.auth.request.LoginRequest;
 import org.nocountry.walam.main.auth.request.RegisterRequest;
+import org.nocountry.walam.main.common.error.ConflictException;
 import org.nocountry.walam.main.model.entity.Account;
 import org.nocountry.walam.main.model.entity.enums.Role;
 import org.nocountry.walam.main.model.entity.User;
@@ -41,9 +42,9 @@ public class AuthService {
      * */
     public AuthResponse login(LoginRequest loginRequest) {
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
+                new UsernamePasswordAuthenticationToken(loginRequest.username(), loginRequest.password()));
 
-        UserDetails userDetails = userRepository.findByUsername(loginRequest.getUsername()).orElseThrow();
+        UserDetails userDetails = userRepository.findByUsername(loginRequest.username()).orElseThrow();
         String token = jwtService.getToken(userDetails);
 
         return AuthResponse.builder()
@@ -53,10 +54,13 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest registerRequest) {
+        if (userRepository.existsByUsername(registerRequest.username())) {
+            throw new ConflictException("Ese nombre de usuario ya está en uso.");
+        }
         User user = User.builder()
-                .username(registerRequest.getUsername())
-                .password(passwordEncoder.encode(registerRequest.getPassword()))
-                .email(registerRequest.getEmail())
+                .username(registerRequest.username())
+                .password(passwordEncoder.encode(registerRequest.password()))
+                .email(registerRequest.email())
                 .active(true) // Por defecto los usuarios estarán activos.
                 .role(Role.USER) // Por defecto los nuevos usuarios tendrán el rol USER.
                 .build();

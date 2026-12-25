@@ -1,5 +1,5 @@
 # T-019 · Plan the portfolio closeout
-- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `docs/T-019-portfolio-plan` · Depende de: —
 - Revisa: 🧠 sesión nueva
 

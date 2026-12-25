@@ -1,6 +1,7 @@
 package org.nocountry.walam.main.controller;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
@@ -15,11 +16,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class TransactionRequest {
 
-    @Pattern(regexp = "^WL\\d{8}$", message = "The format is not valid")
+    @NotNull(message = "Ingresá la cuenta de destino.")
+    @Pattern(regexp = "^WL\\d{8}$", message = "El número de cuenta empieza con WL y sigue con 8 dígitos.")
     String destinyAccount;
 
-    @NotNull(message = "The ammount must be passed")
-    @Positive(message = "The amount must be greater than zero")
+    @NotNull(message = "Ingresá un importe.")
+    @Positive(message = "El importe tiene que ser mayor que cero.")
+    @DecimalMax(value = "10000000", message = "El importe máximo por operación es $ 10.000.000.")
     Double amount;
 
 

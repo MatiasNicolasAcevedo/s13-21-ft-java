@@ -67,7 +67,8 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 - `Walam/.env` se lee **desde el directorio de trabajo**: corré `./mvnw` dentro de `Walam/`.
 - Los tests del back levantan su propio PostgreSQL: necesitan Docker corriendo, no la DB del compose ni `Walam/.env`.
 - `ddl-auto: create`: cada arranque del back **borra los datos**; el usuario demo se recrea con `./scripts/dev.sh`.
-- Errores HTTP del back salen como `403` (por `/error` bloqueado) hasta T-002.
+- Errores de la API: `application/problem+json` con 400, 401, 403, 404, 409, 422 (saldo) y 500 sin detalles. Lanzá las excepciones de `common/error`; no armes respuestas de error en controllers.
+- Todo endpoint nuevo exige sesión salvo que se agregue a `PUBLIC_PATHS` en `SecurityConfig`. Health: `GET /actuator/health`.
 - El front llama a producción (URL hardcodeada) hasta T-021.
 - Hay credenciales viejas en el historial de git (T-015): **no las copies** a ningún lado.
 - Docker Hub puede responder 429: `docker login` o reintentar.

@@ -32,6 +32,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
          <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -144,7 +148,7 @@
                                     <element>BUNDLE</element>
                                     <limits>
                                         <!-- Trinquete: sube con la cobertura medida, nunca baja (docs/TESTING.md §5). -->
-                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.60</minimum></limit>
+                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.82</minimum></limit>
                                     </limits>
                                 </rule>
                             </rules>

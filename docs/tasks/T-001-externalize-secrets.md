@@ -1,5 +1,5 @@
 # T-001 · Remove leaked secrets and dead modules
-- Estado: En revisión · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `fix/T-001-externalize-secrets` (desde `develop` actualizado) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 

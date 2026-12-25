@@ -1,68 +1,45 @@
 package org.nocountry.walam.main.controller;
 
 import jakarta.validation.Valid;
-import org.nocountry.walam.main.model.entity.Transaction;
+import lombok.RequiredArgsConstructor;
+import org.nocountry.walam.main.model.dto.TransactionDTO;
 import org.nocountry.walam.main.service.TransactionService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
-
+/** Movimientos de la cuenta del usuario con sesión. */
 @RestController
-@Validated
 @RequestMapping("/api/v1")
+@RequiredArgsConstructor
 public class TransactionController {
 
-    @Autowired
-    TransactionService transactionService;
+    private final TransactionService transactionService;
 
-    /**
-     * Obtiene un usuario por su ID.
-     *
-     * @param transactionRequest the {@link TransactionRequest} that has the account number and amount.
-     * @return ResponseEntity with the message of success or wrong.
-     */
     @PostMapping("/transfer")
-    public ResponseEntity<?> transferToAccount(@Valid @RequestBody TransactionRequest transactionRequest){
-        return transactionService.transferToAccount(transactionRequest);
+    public String transfer(@Valid @RequestBody TransactionRequest request, Authentication authentication) {
+        transactionService.transfer(authentication.getName(), request.getDestinyAccount(), request.getAmount());
+        return "Transferencia exitosa";
     }
 
-    /**
-     * Withdraw the amount.
-     *
-     * @param withdraw the entity that has the amount to withdraw.
-     * @return ResponseEntity with the message of success or wrong.
-     */
     @PostMapping("/withdraw")
-    public ResponseEntity<?> withdraw(@Valid @RequestBody WithdrawOrDepositRequest withdraw ){
-        return transactionService.withdraw(withdraw);
+    public String withdraw(@Valid @RequestBody WithdrawOrDepositRequest request, Authentication authentication) {
+        transactionService.withdraw(authentication.getName(), request.getAmount());
+        return "Withdraw Success";
     }
 
-    /**
-     * Withdraw the amount.
-     *
-     * @param deposit the entity that has the amount to deposit.
-     * @return ResponseEntity with the message of success or wrong.
-     */
     @PostMapping("/deposit")
-    public ResponseEntity<?> deposit(@Valid @RequestBody WithdrawOrDepositRequest deposit){
-        return transactionService.deposit(deposit);
+    public String deposit(@Valid @RequestBody WithdrawOrDepositRequest request, Authentication authentication) {
+        transactionService.deposit(authentication.getName(), request.getAmount());
+        return "Deposit Success";
     }
 
-    @GetMapping(value = "/transactions")
-    public ResponseEntity<List<Transaction>> getAllTransactions() {
-        List<Transaction> transactions = transactionService.getAllTransactions();
-        return new ResponseEntity<>(transactions, HttpStatus.OK);
+    @GetMapping("/transaction/{id}")
+    public TransactionDTO getById(@PathVariable Integer id, Authentication authentication) {
+        return transactionService.getTransaction(authentication.getName(), id);
     }
-
-    @GetMapping(value = "/transaction/{id}")
-    public ResponseEntity<Transaction> getById(@PathVariable Integer id) {
-        Transaction transaction = transactionService.getTransactionById(id);
-        return new ResponseEntity<>(transaction, HttpStatus.OK);
-    }
-
 }

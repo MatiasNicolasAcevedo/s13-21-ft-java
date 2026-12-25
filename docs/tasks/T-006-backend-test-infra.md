@@ -1,5 +1,5 @@
 # T-006 · Set up backend test infrastructure
-- Estado: En revisión · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `test/T-006-backend-test-infra` (desde `develop` actualizado) · Depende de: T-001 · Spec/ADR: [ADR 0001](../adr/0001-testcontainers-over-h2.md)
 - Revisa: 🧠 sesión nueva
 

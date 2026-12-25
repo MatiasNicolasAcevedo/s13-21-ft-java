@@ -1,67 +1,69 @@
 package org.nocountry.walam.main.auth.filter;
 
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import org.nocountry.walam.main.auth.service.JwtService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
+
 @Component
-@RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
+    private final HandlerExceptionResolver errors;
+
+    public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService,
+                                   @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) {
+        this.jwtService = jwtService;
+        this.userDetailsService = userDetailsService;
+        this.errors = errors;
+    }
 
     /**
-     * Este método es llamado por el contenedor del servlet para cada solicitud entrante.
-     * Su propósito principal es interceptar y procesar las solicitudes HTTP antes de que lleguen a su destino final, en este caso, los controladores de Spring.
-     * Se encarga de la lógica de autenticación basada en JWT, donde verifica y valida el token JWT en la solicitud.
-     * */
+     * Si el token sirve, deja al usuario autenticado. Si no, el pedido sigue sin sesión:
+     * lo público funciona igual y lo privado responde 401. Una falla del servidor, como la base caída,
+     * no es un problema del token: corta el pedido y responde 500.
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        final String token = getTokenFromRequest(request);
-        final String username;
-
+        String token = getTokenFromRequest(request);
         if (token != null) {
-            // Si hay un token presente, extrae el nombre de usuario del token.
-            username = jwtService.getUsernameFromToken(token);
-
-            // Se verifica si el contexto de seguridad de Spring no tiene una autenticación establecida.
-            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                // Procede a cargar los detalles del usuario utilizando el servicio userDetailsService.
-                UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-
-                // Se verifica la validez del token.
-                if (jwtService.isTokenValid(token, userDetails)) {
-                    // Se crea este objeto que es una implementación de la interfaz Authentication de Spring Security y se utiliza para representar una solicitud de autenticación exitosa.
-                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                            userDetails,
-                            null,
-                            userDetails.getAuthorities());
-
-                    // Se establecen los detalles de la autenticación.
-                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-
-                    // Se establece la autenticación en el contexto de seguridad utilizando SecurityContextHolder.
-                    // Esto asegura que la autenticación sea reconocida y persistente durante toda la sesión del usuario.
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
-                }
+            try {
+                authenticate(token, request);
+            } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
+                logger.debug("Token rechazado: " + e.getMessage());
+            } catch (RuntimeException e) {
+                errors.resolveException(request, response, null, e);
+                return;
             }
         }
-        // Se llama al método doFilter() en el filterChain para continuar con la cadena de filtros y, finalmente, pasar la solicitud al controlador de Spring.
         filterChain.doFilter(request, response);
+    }
+
+    private void authenticate(String token, HttpServletRequest request) {
+        UserDetails user = userDetailsService.loadUserByUsername(jwtService.getUsernameFromToken(token));
+        if (!jwtService.isTokenValid(token, user)) {
+            return;
+        }
+        var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+        authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 
     /**

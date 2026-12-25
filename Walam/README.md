@@ -37,12 +37,13 @@ API REST de EcoPay: autenticación JWT, cuentas, transacciones y usuarios sobre 
 ```
 src/main/java/org/nocountry/walam/main/
   auth/        login/registro, JwtService, JwtAuthenticationFilter
-  config/      SecurityConfig, CorsConfig, ApplicationConfig, GlobalExceptionHandler
-  controller/  REST (users, transactions, cards, account) + requests
+  config/      SecurityConfig (rutas públicas, CORS), ApplicationConfig
+  common/      errores de la API (application/problem+json)
+  controller/  REST (users, transactions, cards) + requests
   model/       entity/, dto/, repository/
   service/     interfaces + impl/
   utils/       generación de números de cuenta y tarjeta
 src/main/resources/application.yaml
-src/test/java/.../WalamApplicationTests.java
+src/test/java/   tests; la base de los de integración es support/IntegrationTest
 ```
 Instrucciones para agentes: [AGENTS.md](AGENTS.md).

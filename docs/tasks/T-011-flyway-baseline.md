@@ -11,8 +11,9 @@ El esquema lo define Flyway y los importes son `numeric(19,2)`.
 
 ## Alcance
 - Migración inicial, `ddl-auto: validate`, `BigDecimal` en entidades, DTO y servicios.
-- Importes con dos decimales como máximo; más decimales → 400.
-- Quitar las tablas sin uso `account_card` y `user_support_ticket`.
+- Importes con dos decimales como máximo; más decimales → 400. El tope por operación (T-002) se conserva.
+- Quitar las tablas sin uso `account_card` y `user_support_ticket`, con sus clases (`AccountCard`, `UserSupportTicket`).
+- La fecha de nacimiento pasa de `Date` a `LocalDate`.
 - **No incluye:** migrar datos viejos: no hay ninguno que conservar.
 
 ## Criterios de aceptación
