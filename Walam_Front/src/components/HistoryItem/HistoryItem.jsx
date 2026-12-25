@@ -10,11 +10,13 @@ const TYPING_PAUSE = 300
 
 /** Movimientos del más nuevo al más viejo, por páginas. */
 export default function HistoryItem ({ searchTerm }) {
-  const [page, setPage] = useState(0)
+  // Un objeto: pedir de nuevo la página que falló también cuenta como un cambio.
+  const [wanted, setWanted] = useState({ page: 0 })
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
+    const { page } = wanted
     let current = true
     const timer = setTimeout(() => {
       getMovements({ q: searchTerm, page }).then(
@@ -30,9 +32,9 @@ export default function HistoryItem ({ searchTerm }) {
       current = false
       clearTimeout(timer)
     }
-  }, [searchTerm, page])
+  }, [searchTerm, wanted])
 
-  if (error) return <FormError>{error}</FormError>
+  if (error && !result) return <FormError>{error}</FormError>
   if (!result) return <p className='text-lg p-2'>Cargando información...</p>
   if (result.items.length === 0) {
     return <p className='py-4'>{searchTerm ? 'No hay movimientos con esa búsqueda.' : 'Todavía no hay movimientos.'}</p>
@@ -56,8 +58,9 @@ export default function HistoryItem ({ searchTerm }) {
           )
         })}
       </ul>
+      <FormError>{error}</FormError>
       {result.page + 1 < result.totalPages &&
-        <button type='button' className='py-3 text-green-500 font-medium' onClick={() => setPage(result.page + 1)}>Ver más</button>}
+        <button type='button' className='py-3 text-green-500 font-medium' onClick={() => setWanted({ page: result.page + 1 })}>Ver más</button>}
     </>
   )
 }

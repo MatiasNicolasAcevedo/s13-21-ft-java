@@ -36,7 +36,7 @@
 ## 📥 Backlog (sin refinar)
 - Recuperar contraseña por mail, con un servidor de correo local en compose
 - `Ana` y `ana` se pueden registrar como usuarios distintos
-- Un login con un carácter nulo (`\u0000`) en el usuario y un `multipart/form-data` sin `boundary` dan 500; deberían dar 400
+- Un login con un carácter nulo (`\u0000`) en el usuario, un `multipart/form-data` sin `boundary` y un `?q=%FF` en el historial dan 500; deberían dar 400
 - Límite de intentos de login (antes de publicar el back)
 - E2E en Firefox y WebKit
 - TypeScript en el front

@@ -33,4 +33,4 @@ Donaciones a proyectos ficticios con su impacto, una tarjeta que se pide una vez
 - El front dona y maneja la tarjeta con las pantallas de siempre. Impacto y QR llegan con T-028.
 
 ## Resultado
-- PR: #N · Qué cambió: donaciones con impacto, tarjeta única que se pausa y cobros con QR · Pendientes → pantallas (T-028)
+- PR: #11 · Qué cambió: donaciones con impacto, tarjeta única que se pausa y cobros con QR · Pendientes → pantallas (T-028)
