@@ -1,5 +1,5 @@
 # T-021 · Rebuild the front toolchain and API client
-- Estado: En revisión · Etapa: 1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `build/T-021-front-toolchain` (desde `develop` actualizado) · Depende de: T-002 · Spec/ADR: [ADR 0003](../adr/0003-front-rebuild.md)
 - Revisa: 🧠 sesión nueva
 
@@ -30,4 +30,4 @@ Base del front en versiones vigentes, con lint y tests en verde y un único clie
 - jsdom queda en 31.2.0: la 31.3.0 rompe `FormData` con archivos en Vitest 5.
 
 ## Resultado
-- PR: #7 · Qué cambió: base nueva del front, cliente de API único, 39 tests y lint en verde · Pendientes → diseño (T-026 a T-029), «Recuperar contraseña» sigue sin función (T-026), configurar `VITE_API_URL` donde se publique (T-031)
+- PR: #7 · Qué cambió: base nueva del front, cliente de API único, 40 tests y lint en verde · Pendientes → diseño (T-026 a T-029), «Recuperar contraseña» sigue sin función (T-026), configurar `VITE_API_URL` donde se publique (T-031)

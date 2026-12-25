@@ -57,7 +57,7 @@ const LoginInfo = () => {
             validationSchema={validationSchema}
             onSubmit={handleLogin}
           >
-            {({ errors, values }) => (
+            {({ errors, values, isSubmitting }) => (
               <Form className='rounded-sm pt-6'>
                 {/* Form inputs */}
                 <FormInput name='Nombre de usuario' type='text' placeholder='Tu nombre de usuario' errors={errors} id='username' value={values.username} />
@@ -67,7 +67,7 @@ const LoginInfo = () => {
                 </div>
                 {/* Submit button */}
                 <div className='flex flex-col justify-center pt-6'>
-                  <FormButton text='Iniciar Sesión' />
+                  <FormButton text='Iniciar Sesión' disabled={isSubmitting} />
                   <FormError>{error}</FormError>
                 </div>
               </Form>

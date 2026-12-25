@@ -59,7 +59,7 @@ export default function UsersDataFormInfo () {
           onSubmit={handleSubmit}
           validationSchema={validationSchema}
         >
-          {({ errors, values }) => (
+          {({ errors, values, isSubmitting }) => (
             <Form className='rounded-sm flex flex-col justify-between px-6'>
               <div>
                 <div className='flex items-center gap-2'>
@@ -89,7 +89,7 @@ export default function UsersDataFormInfo () {
               </div>
               <div className='flex flex-col items-center pb-3'>
                 <FormError>{error}</FormError>
-                <FormButton text='Guardar datos' />
+                <FormButton text='Guardar datos' disabled={isSubmitting} />
                 <Link to='/DashboardUser' className='m-3 mb-16'>Cancelar</Link>
               </div>
             </Form>

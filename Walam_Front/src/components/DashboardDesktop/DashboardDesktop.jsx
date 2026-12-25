@@ -14,7 +14,7 @@ const DashboardDesktop = () => {
   return (
     <div className='hidden w-[500px] h-[90%] xl:flex flex-col items-center'>
       <FormError>{error}</FormError>
-      <div className='border rounded-xl px-5 py-10 bg-DashboardDesktop shadow-md outline-1 border-neutral-700 w-full'>
+      <div className='border rounded-xl px-5 py-10 bg-DashboardDesktop shadow-md border-neutral-700 w-full'>
         <Link to='/UsersDataForm' className='flex gap-6 items-center'>
           <FaUserCircle className='text-4xl' />
           <span className='text-2xl grow'>Hola, {user?.username}</span>
@@ -33,7 +33,7 @@ const DashboardDesktop = () => {
         </section>
       </div>
       <CardRequest />
-      <section className='w-full mt-8 border rounded-xl px-5 py-6 bg-DashboardDesktop shadow-md outline-1 border-neutral-700'>
+      <section className='w-full mt-8 border rounded-xl px-5 py-6 bg-DashboardDesktop shadow-md border-neutral-700'>
         <QuickLinks />
       </section>
     </div>

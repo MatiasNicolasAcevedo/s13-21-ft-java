@@ -13,6 +13,7 @@ Inicio, cargar, retirar, transferir, historial y comprobante, completos.
 - Inicio con saldo, accesos, últimos movimientos e impacto del mes.
 - Transferir en tres pasos: destinatario, importe y confirmación; termina en el comprobante.
 - Historial con filtros y detalle; importes en formato argentino.
+- Cargar y retirar aceptan centavos: hoy escribir `100.50` da `$10050` (`MoneyInput.jsx`).
 - **No incluye:** donaciones, tarjeta y QR (T-028).
 
 ## Criterios de aceptación

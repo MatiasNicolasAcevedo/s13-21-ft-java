@@ -37,6 +37,8 @@ describe('depósitos, extracciones y donaciones', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    // En el celular la lista puede estar desplazada: el aviso no puede quedar adentro.
+    expect(screen.getByRole('region', { name: 'Entidades' })).not.toContainElement(screen.getByRole('alert'))
   })
 
   it('sin saldo suficiente muestra el motivo', async () => {
