@@ -144,7 +144,7 @@ class TransactionFlowTest extends IntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"0", "-5", "null", "1e999", "\"NaN\""})
+    @ValueSource(strings = {"0", "-5", "null", "1e999", "1.001", "\"NaN\""})
     void transferencia_conImporteInvalido_seRechazaSinTocarNada(String amount) {
         deposit(ana, 10);
         deposit(beto, 10);

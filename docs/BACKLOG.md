@@ -4,7 +4,6 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
 - T-011 · Version the schema and store money as decimals · PR #8 → [tarea](tasks/T-011-flyway-baseline.md)
 
 ## ✅ Cola
@@ -55,6 +54,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
 - T-002 · Lock down the API and return correct errors · PR #6
 - T-006 · Set up backend test infrastructure · PR #5
 - T-001 · Remove leaked secrets and dead modules · PR #4

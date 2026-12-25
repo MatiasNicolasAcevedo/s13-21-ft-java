@@ -16,11 +16,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.function.Predicate;
 
 @Service
 @Transactional
 @RequiredArgsConstructor
 public class TransactionServiceImpl implements TransactionService {
+
+    private static final String NO_ACCOUNT = "No encontramos tu cuenta.";
 
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
@@ -41,12 +45,13 @@ public class TransactionServiceImpl implements TransactionService {
 
     @Override
     public void transfer(String username, String destinyAccount, BigDecimal amount) {
-        Account origin = accountOf(username);
+        List<Account> accounts = accountRepository.lockForTransfer(username, destinyAccount);
+        Account origin = find(accounts, account -> account.getUser().getUsername().equals(username), NO_ACCOUNT);
         if (destinyAccount.equals(origin.getNumberAccount())) {
             throw new InvalidRequestException("No podés transferirte a tu propia cuenta.");
         }
-        Account destiny = accountRepository.findByNumberAccount(destinyAccount)
-                .orElseThrow(() -> new NotFoundException("No encontramos esa cuenta. Revisá el número."));
+        Account destiny = find(accounts, account -> account.getNumberAccount().equals(destinyAccount),
+                "No encontramos esa cuenta. Revisá el número.");
         subtract(origin, amount);
         destiny.setBalance(destiny.getBalance().add(amount));
         record(origin, TransactionType.WITHDRAW, origin, destiny, amount);
@@ -62,8 +67,11 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     private Account accountOf(String username) {
-        return accountRepository.findByUserUsername(username)
-                .orElseThrow(() -> new NotFoundException("No encontramos tu cuenta."));
+        return accountRepository.lockByUsername(username).orElseThrow(() -> new NotFoundException(NO_ACCOUNT));
+    }
+
+    private static Account find(List<Account> accounts, Predicate<Account> condition, String notFound) {
+        return accounts.stream().filter(condition).findFirst().orElseThrow(() -> new NotFoundException(notFound));
     }
 
     private static void subtract(Account account, BigDecimal amount) {
