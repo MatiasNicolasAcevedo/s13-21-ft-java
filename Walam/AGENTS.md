@@ -2,7 +2,7 @@
 Leé primero el [AGENTS.md raíz](../AGENTS.md). Esto solo agrega lo del back.
 
 - Corré todo desde `Walam/` (spring-dotenv lee `.env` del directorio de trabajo). Gate: `../scripts/verify.sh --server`.
-- Los tests de hoy necesitan la DB del compose (`docker compose up -d --wait` desde la raíz) hasta que T-006 agregue Testcontainers.
+- Los tests levantan su propio PostgreSQL con Testcontainers: hace falta Docker, no la DB del compose. Para uno nuevo, extendé `support/IntegrationTest`.
 - Referencias por capa: controller `controller/TransactionController.java` · servicio `service/impl/TransactionServiceImpl.java` · entidad `model/entity/Account.java` · DTO `model/dto/UserDTO.java` · repo `model/repository/AccountRepository.java` · request validado `controller/WithdrawOrDepositRequest.java`.
 - Inyección: preferí `@RequiredArgsConstructor` + `private final` (hay `@Autowired` en campos heredado; no lo copies).
 - **Zona sensible:** `config/SecurityConfig.java`, `config/CorsConfig.java`, `auth/**`, entidades (`model/entity/**`), `application.yaml`, `pom.xml`, `Dockerfile`: no los toques si la tarea no lo pide.

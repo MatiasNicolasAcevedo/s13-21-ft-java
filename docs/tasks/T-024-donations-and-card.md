@@ -13,7 +13,7 @@ Donaciones a proyectos ficticios con su impacto, una tarjeta que se pide una vez
 - Proyectos ambientales ficticios en una migración; donación con equivalencia declarada como ilustrativa.
 - Tarjeta: pedir una sola vez, pausar y reactivar; número completo y CVV solo en un pedido aparte.
 - Cobro con QR: tabla y endpoints de `/payment-requests`, con vencimiento; pagar uno usa el mismo bloqueo e idempotencia de T-023.
-- `SecureRandom` para tarjeta, cuenta, CVU y alias.
+- `SecureRandom` para tarjeta, cuenta, CVU y alias. Hoy casi todos los CVU salen iguales (`Math.round` se satura en `UtilsAccount.java`) y registrar reintenta hasta encontrar uno libre.
 - **No incluye:** pagos con la tarjeta.
 
 ## Criterios de aceptación
