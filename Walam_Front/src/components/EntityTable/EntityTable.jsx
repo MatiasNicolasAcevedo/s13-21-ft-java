@@ -40,7 +40,7 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
   }
 
   return (
-    <section className='w-full h-4/5 overflow-y-auto p-2'>
+    <section className='w-full h-4/5 flex flex-col p-2'>
       <input
         type='search'
         aria-label='Buscar entidad'
@@ -49,41 +49,44 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
+      {/* Fuera de la lista con scroll: se ve aunque se haya bajado hasta la última entidad. */}
       <FormError>{error}</FormError>
-      <table className='w-full table-auto'>
-        <thead>
-          <tr>
-            {HEAD.map((head) => <th key={head} className='bg-[#434740] px-2 py-2'>{head}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {visible.map(({ img, name }) => (
-            <tr key={name} className='border-b last:border-b-0'>
-              <td className='p-2'>
-                <div className='flex flex-col sm:flex-row items-center gap-3'>
-                  <img src={img} alt='' className='border object-contain p-1 h-10 w-10' />
-                  <p className='font-bold'>{name}</p>
-                </div>
-              </td>
-              <td className='p-2'>
-                <MoneyInput
-                  label={`Importe para ${name}`}
-                  value={amounts[name] ?? ''}
-                  onChange={(value) => setAmounts({ ...amounts, [name]: value })}
-                />
-              </td>
-              <td className='p-2'>
-                <FaCheck title='Habilitado' className='p-2.5 bg-linear-to-b from-green-500 to-lime-400 rounded-sm text-white text-xs w-8 h-8' />
-              </td>
-              <td className='p-2'>
-                <button type='button' className='flex gap-2 w-[100px] disabled:opacity-50' disabled={sending} aria-label={`${actionLabel}: ${name}`} onClick={() => submit(name)}>
-                  <ActionIcon className='rounded-full bg-black p-1 h-6 w-6 text-white text-center' /> {actionLabel}
-                </button>
-              </td>
+      <div role='region' aria-label='Entidades' tabIndex={0} className='min-h-0 overflow-y-auto'>
+        <table className='w-full table-auto'>
+          <thead>
+            <tr>
+              {HEAD.map((head) => <th key={head} className='bg-[#434740] px-2 py-2'>{head}</th>)}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visible.map(({ img, name }) => (
+              <tr key={name} className='border-b last:border-b-0'>
+                <td className='p-2'>
+                  <div className='flex flex-col sm:flex-row items-center gap-3'>
+                    <img src={img} alt='' className='border object-contain p-1 h-10 w-10' />
+                    <p className='font-bold'>{name}</p>
+                  </div>
+                </td>
+                <td className='p-2'>
+                  <MoneyInput
+                    label={`Importe para ${name}`}
+                    value={amounts[name] ?? ''}
+                    onChange={(value) => setAmounts({ ...amounts, [name]: value })}
+                  />
+                </td>
+                <td className='p-2'>
+                  <FaCheck title='Habilitado' className='p-2.5 bg-linear-to-b from-green-500 to-lime-400 rounded-sm text-white text-xs w-8 h-8' />
+                </td>
+                <td className='p-2'>
+                  <button type='button' className='flex gap-2 w-[100px] disabled:opacity-50' disabled={sending} aria-label={`${actionLabel}: ${name}`} onClick={() => submit(name)}>
+                    <ActionIcon className='rounded-full bg-black p-1 h-6 w-6 text-white text-center' /> {actionLabel}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Modal titulo={successTitle} texto='¡Operación exitosa!' isOpen={done} closeModal={() => navigate('/DashboardUser')} />
     </section>
   )

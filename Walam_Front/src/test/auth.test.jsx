@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/react'
-import { http } from 'msw'
+import { delay, http } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { getToken } from '../services/session'
 import { renderApp } from './renderApp'
@@ -66,6 +66,14 @@ describe('registro', () => {
     await fill(app, 'ana')
 
     await waitFor(() => expect(app.path()).toBe('/Login'))
+  })
+
+  it('mientras se envía no se puede volver a tocar el botón', async () => {
+    server.use(http.post(`${API}/auth/register`, () => delay('infinite')))
+    const app = renderApp('/Register', { signedIn: false })
+    await fill(app, 'ana')
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Registrarse' })).toBeDisabled())
   })
 
   it('si el usuario existe, lo dice y se queda en el formulario', async () => {

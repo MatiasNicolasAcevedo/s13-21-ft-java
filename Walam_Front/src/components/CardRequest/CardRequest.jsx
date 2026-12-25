@@ -29,7 +29,7 @@ export default function CardRequest () {
 
   const text = 'text-white text-lg pl-4 text-right'
   return (
-    <section className='w-full mt-6 border rounded-xl p-5 bg-DashboardDesktop shadow-md outline-1 border-neutral-700'>
+    <section className='w-full mt-6 border rounded-xl p-5 bg-DashboardDesktop shadow-md border-neutral-700'>
       <div className='flex gap-3 items-center'>
         <div className='flex flex-col items-end py-3'>
           {user?.card
