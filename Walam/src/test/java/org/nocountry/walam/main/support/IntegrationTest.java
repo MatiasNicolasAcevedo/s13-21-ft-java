@@ -15,8 +15,10 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -119,6 +121,46 @@ public abstract class IntegrationTest {
     }
 
     protected JsonNode me(String token) {
-        return get("/api/v1/users", token).json();
+        return get("/api/v1/me", token).json();
+    }
+
+    protected double balance(TestUser user) {
+        return me(user.token()).at("/account/balance").asDouble();
+    }
+
+    /** Operación que mueve dinero, con una clave nueva. */
+    protected Response operate(String operation, Object body, TestUser user) {
+        return operate(operation, body, user, UUID.randomUUID().toString());
+    }
+
+    protected Response operate(String operation, Object body, TestUser user, String key) {
+        return send("POST", "/api/v1/movements/" + operation, body, user.token(), Map.of("Idempotency-Key", key));
+    }
+
+    protected Response topUp(TestUser user, double amount) {
+        return operate("top-up", Map.of("amount", amount, "entity", "Banco Demo"), user);
+    }
+
+    protected Response withdraw(TestUser user, double amount) {
+        return operate("withdrawal", Map.of("amount", amount, "entity", "Banco Demo"), user);
+    }
+
+    protected Response transfer(TestUser from, String to, double amount) {
+        return operate("transfer", Map.of("to", to, "amount", amount), from);
+    }
+
+    /** Datos personales válidos, con un documento que no usa nadie más. */
+    protected static Map<String, Object> profile() {
+        return new HashMap<>(Map.of(
+                "firstName", "Ana", "lastName", "Gómez", "phone", "1155550123", "birthday", "1995-04-12",
+                "country", "Argentina",
+                "noIdentidad", String.valueOf(ThreadLocalRandom.current().nextLong(10_000_000_000L, 99_999_999_999L))));
+    }
+
+    protected void completeProfile(TestUser user, String firstName, String lastName) {
+        Map<String, Object> profile = profile();
+        profile.put("firstName", firstName);
+        profile.put("lastName", lastName);
+        assertThat(send("PUT", "/api/v1/me", profile, user.token()).status()).isEqualTo(200);
     }
 }

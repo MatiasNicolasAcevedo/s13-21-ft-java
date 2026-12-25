@@ -30,7 +30,6 @@ class AuthFlowTest extends IntegrationTest {
         assertThat(me.at("/account/numberAccount").asString()).matches("WL\\d{8}");
         assertThat(me.at("/account/cvu").asString()).matches("\\d+");
         assertThat(me.at("/account/balance").asDouble()).isZero();
-        assertThat(me.at("/account/transactions")).isEmpty();
     }
 
     @Test

@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from './renderApp'
-import { API, me, problem, server } from './server'
+import { API, me, movements, problem, server } from './server'
 
 const fail = (path, detail = 'Algo salió mal.') =>
   server.use(http.post(`${API}/api/v1/${path}`, () => problem(500, detail)))
@@ -25,9 +25,9 @@ describe('depósitos, extracciones y donaciones', () => {
   })
 
   it.each([
-    ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'deposit'],
-    ['/VirtualCashier?action=withdraw', 'Extraer: Mercado Pago', 'Importe para Mercado Pago', 'withdraw'],
-    ['/Donate', 'Donar: WWF', 'Importe para WWF', 'withdraw']
+    ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'movements/top-up'],
+    ['/VirtualCashier?action=withdraw', 'Extraer: Mercado Pago', 'Importe para Mercado Pago', 'movements/withdrawal'],
+    ['/Donate', 'Donar: WWF', 'Importe para WWF', 'movements/withdrawal']
   ])('%s: si la API falla, no dice que salió bien', async (path, button, input, endpoint) => {
     fail(endpoint)
     const app = renderApp(path)
@@ -70,25 +70,27 @@ describe('depósitos, extracciones y donaciones', () => {
 
 describe('transferencias', () => {
   const send = async (app, account, amount) => {
-    await app.user.type(await screen.findByLabelText('Cuenta de destino'), account)
+    await app.user.type(await screen.findByLabelText('Alias, CVU o número de cuenta'), account)
     await app.user.type(screen.getByLabelText('Importe'), amount)
     await app.user.click(screen.getByRole('button', { name: 'Transferir' }))
   }
 
   it('manda la cuenta y el importe con centavos, y confirma', async () => {
     let body
-    server.use(http.post(`${API}/api/v1/transfer`, async ({ request }) => {
+    server.use(http.post(`${API}/api/v1/movements/transfer`, async ({ request }) => {
       body = await request.json()
-      return HttpResponse.text('ok')
+      return HttpResponse.json({ receipt: 'EP0000000003' }, { status: 201 })
     }))
-    await send(renderApp('/Transfer'), 'WL00000002', '100.5')
+    const app = renderApp('/Transfer')
+    await app.user.type(await screen.findByLabelText('Concepto (opcional)'), 'Cena')
+    await send(app, 'sol.rio.eco', '100.5')
 
     expect(await screen.findByRole('dialog', { name: 'Transferencia realizada' })).toBeInTheDocument()
-    expect(body).toEqual({ destinyAccount: 'WL00000002', amount: 100.5 })
+    expect(body).toEqual({ to: 'sol.rio.eco', amount: 100.5, note: 'Cena' })
   })
 
   it('si la cuenta no existe, lo dice y no confirma', async () => {
-    server.use(http.post(`${API}/api/v1/transfer`, () => problem(404, 'No encontramos esa cuenta.')))
+    server.use(http.post(`${API}/api/v1/movements/transfer`, () => problem(404, 'No encontramos esa cuenta.')))
     await send(renderApp('/Transfer'), 'WL99999999', '10')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos esa cuenta.')
@@ -96,29 +98,57 @@ describe('transferencias', () => {
   })
 
   it('marca en el campo lo que rechaza la API', async () => {
-    server.use(http.post(`${API}/api/v1/transfer`, () =>
-      problem(400, 'Revisá los datos marcados.', { destinyAccount: 'El número de cuenta empieza con WL.' })))
+    server.use(http.post(`${API}/api/v1/movements/transfer`, () =>
+      problem(400, 'Revisá los datos marcados.', { to: 'Revisá el alias, CVU o número de cuenta.' })))
     await send(renderApp('/Transfer'), 'cualquiera', '10')
 
-    expect(await screen.findByText('El número de cuenta empieza con WL.')).toBeInTheDocument()
+    expect(await screen.findByText('Revisá el alias, CVU o número de cuenta.')).toBeInTheDocument()
   })
 })
 
 describe('movimientos', () => {
   it('se pueden buscar y abrir', async () => {
     const app = renderApp('/MovementsHistory')
-    expect(await screen.findByText('Retiro o transferencia realizada')).toBeInTheDocument()
+    expect(await screen.findByText('Transferencia a Beto Paz')).toBeInTheDocument()
 
-    await app.user.type(screen.getByLabelText('Buscar movimientos'), 'depósito')
-    expect(screen.queryByText('Retiro o transferencia realizada')).not.toBeInTheDocument()
+    await app.user.type(screen.getByLabelText('Buscar movimientos'), 'BANCO')
+    const topUp = await screen.findByText('Carga desde Banco Demo')
+    expect(screen.queryByText('Transferencia a Beto Paz')).not.toBeInTheDocument()
 
-    await app.user.click(screen.getByText('Depósito realizado'))
+    await app.user.click(topUp)
     expect(await screen.findByText(/20 de diciembre de 2026/)).toBeInTheDocument()
     expect(screen.getByText(/1\.500,00/)).toBeInTheDocument()
+    expect(screen.getByText('Comprobante EP0000000001')).toBeInTheDocument()
+  })
+
+  it('sin resultados lo dice', async () => {
+    const app = renderApp('/MovementsHistory')
+
+    await app.user.type(await screen.findByLabelText('Buscar movimientos'), 'nada')
+
+    expect(await screen.findByText('No hay movimientos con esa búsqueda.')).toBeInTheDocument()
+  })
+
+  it('«Ver más» suma la página siguiente', async () => {
+    movements.push({ receipt: 'EP0000000000', type: 'TRANSFER_IN', income: true, amount: 5, counterparty: 'Caro Díaz', createdAt: '2026-12-01T12:00:00Z' })
+    const app = renderApp('/MovementsHistory')
+
+    await app.user.click(await screen.findByRole('button', { name: 'Ver más' }))
+
+    expect(await screen.findByText('Transferencia de Caro Díaz')).toBeInTheDocument()
+    expect(screen.getByText('Transferencia a Beto Paz')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ver más' })).not.toBeInTheDocument()
+  })
+
+  it('si no se puede cargar, muestra el motivo', async () => {
+    server.use(http.get(`${API}/api/v1/movements`, () => problem(500, 'x')))
+    renderApp('/MovementsHistory')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
   })
 
   it('un movimiento que no existe muestra el motivo', async () => {
-    renderApp('/HistoryDetails/99')
+    renderApp('/HistoryDetails/EP9999999999')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos ese movimiento.')
   })

@@ -1,13 +1,9 @@
 package org.nocountry.walam.main.model.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -33,14 +29,4 @@ public class Account {
 
     @OneToOne(mappedBy = "account")
     private User user;
-
-    @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "account")
-    private List<Transaction> transactions = new ArrayList<>();
-
-    // ADD
-    public void addTransaction(Transaction transaction){
-        transaction.setAccount(this);
-        this.transactions.add(transaction);
-    }
 }

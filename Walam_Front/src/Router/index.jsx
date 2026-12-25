@@ -36,7 +36,7 @@ export const routes = [
           { path: '/DashboardUser', element: <DashboardUser /> },
           { path: '/Transfer', element: <Transfer /> },
           { path: '/MovementsHistory', element: <MovementsHistory /> },
-          { path: '/HistoryDetails/:id', element: <HistoryDetails /> },
+          { path: '/HistoryDetails/:receipt', element: <HistoryDetails /> },
           { path: '/CVUUser', element: <CVUUser /> },
           { path: '/VirtualCashier', element: <VirtualCashier /> },
           { path: '/UsersDataForm', element: <UsersDataForm /> },

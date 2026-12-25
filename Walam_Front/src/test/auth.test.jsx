@@ -45,7 +45,7 @@ describe('sesión', () => {
   })
 
   it('si la sesión venció, lleva al login', async () => {
-    server.use(http.get(`${API}/api/v1/users`, () => problem(401, 'Iniciá sesión para continuar.')))
+    server.use(http.get(`${API}/api/v1/me`, () => problem(401, 'Iniciá sesión para continuar.')))
     const app = renderApp('/DashboardUser')
 
     await waitFor(() => expect(app.path()).toBe('/Login'))

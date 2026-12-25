@@ -7,5 +7,5 @@ public interface UserService {
 
     UserDTO getProfile(String username);
 
-    void updateUser(String username, UpdateUserDTO request);
+    UserDTO updateUser(String username, UpdateUserDTO request);
 }

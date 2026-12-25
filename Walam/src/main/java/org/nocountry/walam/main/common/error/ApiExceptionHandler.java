@@ -12,14 +12,17 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -88,11 +91,24 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
             MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return handleExceptionInternal(e, invalidFields(e.getBindingResult().getFieldErrors()), headers, status, request);
+    }
+
+    /** Lo mismo, en los endpoints que también validan cabeceras o parámetros. Si el cuerpo está bien, el error es de ellos. */
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(
+            HandlerMethodValidationException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        List<FieldError> fields = e.getBeanResults().stream().flatMap(result -> result.getFieldErrors().stream()).toList();
+        return handleExceptionInternal(
+                e, fields.isEmpty() ? generic(status) : invalidFields(fields), headers, status, request);
+    }
+
+    private static ProblemDetail invalidFields(List<FieldError> fields) {
         Map<String, String> errors = new TreeMap<>();
-        e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), f.getDefaultMessage()));
+        fields.forEach(f -> errors.putIfAbsent(f.getField(), f.getDefaultMessage()));
         ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Revisá los datos marcados.");
         problem.setProperty("errors", errors);
-        return handleExceptionInternal(e, problem, headers, status, request);
+        return problem;
     }
 
     @Override
@@ -114,6 +130,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleExceptionInternal(
             Exception e, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         boolean ownText = e instanceof MethodArgumentNotValidException
+                || e instanceof HandlerMethodValidationException
                 || e instanceof HttpMessageNotReadableException
                 || e instanceof NoResourceFoundException;
         return super.handleExceptionInternal(e, ownText ? body : generic(status), headers, status, request);

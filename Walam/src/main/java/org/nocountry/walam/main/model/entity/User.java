@@ -79,6 +79,15 @@ public class User implements UserDetails {
     @JoinColumn(name = "card")
     private Card card;
 
+    /** Nombre para mostrar a otras personas: el del perfil o, si no lo completó, el alias. */
+    public String displayName() {
+        return displayName(firstName, lastName, alias);
+    }
+
+    public static String displayName(String firstName, String lastName, String alias) {
+        return firstName == null || lastName == null ? alias : firstName + " " + lastName;
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(role.name()));

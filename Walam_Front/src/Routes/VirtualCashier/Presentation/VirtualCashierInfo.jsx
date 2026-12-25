@@ -8,7 +8,7 @@ import naranjax from '../../../assets/naranjax.png'
 import paypal from '../../../assets/paypall.png'
 import personalpay from '../../../assets/personalpay.png'
 import { EntityTable } from '../../../components'
-import { deposit, withdraw } from '../../../services/wallet'
+import { topUp, withdraw } from '../../../services/wallet'
 
 const ENTITIES = [
   { img: mercadopago, name: 'Mercado Pago' },
@@ -20,7 +20,7 @@ const ENTITIES = [
 ]
 
 const ACTIONS = {
-  deposit: { actionLabel: 'Depositar', ActionIcon: TiPlus, successTitle: 'Depósito realizado', onSubmit: deposit },
+  deposit: { actionLabel: 'Depositar', ActionIcon: TiPlus, successTitle: 'Depósito realizado', onSubmit: topUp },
   withdraw: { actionLabel: 'Extraer', ActionIcon: TiMinus, successTitle: 'Extracción realizada', onSubmit: withdraw }
 }
 
