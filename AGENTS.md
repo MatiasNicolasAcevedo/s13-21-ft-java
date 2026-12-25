@@ -15,7 +15,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
 
 ## 2. Stack (versiones reales)
-Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate y Flyway (`ddl-auto: validate`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 19, Vite 8, JavaScript (sin TS), React Router 8, Tailwind 4 (tema en `src/index.css`), Formik + Yup, ESLint 10, Vitest + Testing Library + MSW. Node 24 (`.nvmrc`; funciona con 22.22.2 o posterior).
+Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibernate y Flyway (`ddl-auto: validate`), PostgreSQL 17 (local), Lombok, springdoc 3.3.1, Maven Wrapper (Maven 3.9.16). Front: React 19, Vite 8, JavaScript (sin TS), React Router 8, Tailwind 4 (tema en `src/index.css`), Formik + Yup, ESLint 10, Vitest + Testing Library + MSW. Node 24 (`.nvmrc`; funciona con 22.22.2 o posterior).
 
 ## 3. Comandos verificados
 | Para | Comando (desde la raíz salvo indicación) |

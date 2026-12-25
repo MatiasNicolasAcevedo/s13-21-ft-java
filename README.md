@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img alt="Java 17" src="https://img.shields.io/badge/Java-17-orange">
-  <img alt="Spring Boot 3.2" src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F">
+  <img alt="Java 21" src="https://img.shields.io/badge/Java-21-orange">
+  <img alt="Spring Boot 4.2" src="https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB">
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
   <!-- Licencia: decisión pendiente del dueño. -->
@@ -44,7 +44,7 @@ EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico 
 
 | Parte | Tecnologías |
 |---|---|
-| Back (`Walam/`) | Java 17, Spring Boot 3.2.2 (Web, Data JPA, Security, Validation), JWT (jjwt 0.12.5), PostgreSQL, Lombok, springdoc-openapi 2.3.0, Maven Wrapper |
+| Back (`Walam/`) | Java 21, Spring Boot 4.2.1 (Web, Data JPA, Security, Validation), JWT (jjwt 0.13.0), PostgreSQL, Lombok, springdoc-openapi 3.3.1, Maven Wrapper |
 | Front (`Walam_Front/`) | React 19, Vite 8, React Router 8, Tailwind CSS 4, Formik + Yup; tests con Vitest, Testing Library y MSW |
 | Infra local | Docker Compose: PostgreSQL 17, back y front en contenedores |
 
@@ -58,7 +58,7 @@ Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECT
 |---|---|---|---|
 | Git | cualquiera | `git --version` | https://git-scm.com/downloads |
 | Docker + Compose | Docker 24+ con Compose v2 | `docker compose version` | https://docs.docker.com/get-docker/ |
-| JDK (solo opción B) | 17 (también funciona con 21) | `java -version` | [SDKMAN](https://sdkman.io/): `sdk env install` en la raíz (lee `.sdkmanrc`) |
+| JDK (solo opción B) | 21 o posterior | `java -version` | [SDKMAN](https://sdkman.io/): `sdk env install` en la raíz (lee `.sdkmanrc`) |
 | Node.js (solo opción B) | 24 (lee `.nvmrc`; también funciona con 22.22.2 o posterior) | `node -v` | [nvm](https://github.com/nvm-sh/nvm): `nvm install` en la raíz |
 
 Para la **opción A** alcanza con Git y Docker.
@@ -124,14 +124,14 @@ docker compose --profile app down -v
    cd s13-21-ft-java
    ```
    Resultado esperado: carpetas `Walam/` y `Walam_Front/`.
-2. **Fijar versiones de Java y Node** (si usás SDKMAN y nvm; si no, alcanza con JDK 17+ y Node 24).
+2. **Fijar versiones de Java y Node** (si usás SDKMAN y nvm; si no, alcanza con JDK 21+ y Node 24).
    ```bash
    sdk env install
    ```
    ```bash
    nvm install
    ```
-   Resultado esperado: `java -version` muestra 17 y `node -v` muestra v24.
+   Resultado esperado: `java -version` muestra 21 y `node -v` muestra v24.
 3. **Copiar los `.example`** (ver la sección anterior). Resultado esperado: existen `Walam/.env` y `Walam_Front/.env.local`.
 4. **Levantar la DB.**
    ```bash
