@@ -1,5 +1,6 @@
 package org.nocountry.walam.main.model.repository;
 
+import org.nocountry.walam.main.model.dto.ImpactDTO.ProjectImpact;
 import org.nocountry.walam.main.model.dto.SummaryDTO.TypeTotal;
 import org.nocountry.walam.main.model.entity.Account;
 import org.nocountry.walam.main.model.entity.Movement;
@@ -26,4 +27,12 @@ public interface MovementRepository extends JpaRepository<Movement, Long>, JpaSp
             group by m.type
             order by sum(m.amount) desc, m.type""")
     List<TypeTotal> totalsByType(String username, Instant from, Instant to);
+
+    @Query("""
+            select new org.nocountry.walam.main.model.dto.ImpactDTO$ProjectImpact(p, sum(m.amount), count(m))
+            from Movement m join m.project p
+            where m.account.user.username = :username
+            group by p
+            order by sum(m.amount) desc, p.id""")
+    List<ProjectImpact> impactByProject(String username);
 }

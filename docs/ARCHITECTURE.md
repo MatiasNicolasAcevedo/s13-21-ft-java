@@ -59,6 +59,9 @@ erDiagram
   USERS ||--|| ACCOUNT : "account_id"
   USERS ||--o| CARDS : "card_id"
   ACCOUNT ||--o{ MOVEMENT : "account_id"
+  PROJECT |o--o{ MOVEMENT : "project"
+  PAYMENT_REQUEST |o--o{ MOVEMENT : "payment_request"
+  ACCOUNT ||--o{ PAYMENT_REQUEST : "account"
   USERS {
     int id PK
     string username UK
@@ -86,17 +89,34 @@ erDiagram
   }
   CARDS {
     int id PK
-    string card_number
-    int cvv
+    string card_number UK "prefijo 9990, de ninguna marca"
+    string cvv
     date expiration_date
+    boolean active "false: pausada"
+  }
+  PROJECT {
+    int id PK
+    string slug UK
+    string name "ficticio"
+    numeric unit_cost "dinero por unidad de impacto, ilustrativo"
+  }
+  PAYMENT_REQUEST {
+    bigint id PK
+    string code UK "el del QR"
+    numeric amount "19,2"
+    timestamptz expires_at "30 minutos"
+    timestamptz paid_at "vacío: sin pagar"
   }
 ```
 El esquema lo define Flyway, en `Walam/src/main/resources/db/migration/`. Hibernate solo comprueba que las entidades coincidan.
 
 ## Cómo se mueve el dinero
+Todo cambio de saldo pasa por `service/impl/Ledger.java`, en este orden:
 1. La cuenta se bloquea (`select … for update`) hasta el final de la transacción. Una transferencia bloquea las dos en una sola consulta, ordenada por id: así dos cruzadas no se traban.
 2. Con la cuenta bloqueada se busca la `Idempotency-Key`. Si ya se usó para la misma operación, se devuelve el comprobante original; si se usó con otros datos, 409.
 3. Se cambia el saldo y se guarda el movimiento, todo junto. Una transferencia deja uno en cada cuenta, con el mismo comprobante.
+
+Pagar un cobro con QR bloquea también la cuenta de quien cobra. Por eso dos pagos a la vez pasan de a uno, y el segundo ya lo encuentra pagado.
 
 El front manda la misma clave al reintentar una operación que quedó sin respuesta (`src/services/wallet.js`).
 
@@ -105,11 +125,14 @@ El front manda la misma clave al reintentar una operación que quedó sin respue
 |---|---|---|
 | `POST /auth/register` · `POST /auth/login` | no | Registro, Login |
 | `GET /api/v1/me` (perfil, cuenta y tarjeta) · `PUT /api/v1/me` | sí | Inicio, CVU, Tarjeta, Datos |
-| `POST /api/v1/movements/top-up` · `/withdrawal` · `/transfer` | sí | Cajero, Donaciones, Transferir |
+| `POST /api/v1/movements/top-up` · `/withdrawal` · `/transfer` · `/donation` | sí | Cajero, Transferir, Donaciones |
 | `GET /api/v1/movements` (filtros `type`, `q`, `from`, `to`; páginas) · `/movements/{receipt}` | sí | Inicio, Historial, Detalle |
 | `GET /api/v1/movements/summary?month=2026-12` | sí | todavía ninguna (T-027) |
 | `GET /api/v1/recipients?q=` (alias, CVU o cuenta exactos) | sí | todavía ninguna (T-027) |
-| `POST /api/v1/card/create` | sí | Inicio |
+| `GET /api/v1/projects` | sí | Donaciones |
+| `GET /api/v1/impact` | sí | todavía ninguna (T-028) |
+| `POST /api/v1/card` (la pide o devuelve la que hay) · `PATCH /api/v1/card` (pausa) · `GET /api/v1/card/secrets` (número y CVV) | sí | Inicio, Tarjeta |
+| `POST /api/v1/payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | sí | todavía ninguna (T-028) |
 | `GET /actuator/health` · `/v3/api-docs` · `/swagger-ui/index.html` | no | — |
 
 Contrato completo: `http://localhost:8080/v3/api-docs`. El contrato al que apunta la etapa 2 está en la [spec](specs/wallet.md).

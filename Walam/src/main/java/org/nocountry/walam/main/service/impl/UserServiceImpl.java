@@ -47,7 +47,7 @@ public class UserServiceImpl implements UserService {
     }
 
     private static UserDTO toDTO(User user) {
-        UserDTO.UserDTOBuilder userDTOBuilder = UserDTO.builder()
+        return UserDTO.builder()
                 .id(user.getId())
                 .username(user.getUsername())
                 .firstName(user.getFirstName())
@@ -59,21 +59,8 @@ public class UserServiceImpl implements UserService {
                 .birthday(user.getBirthday())
                 .active(user.isActive())
                 .role(user.getRole())
-                .alias(user.getAlias());
-
-        if (user.getCard() != null) {
-            userDTOBuilder.card(CardDTO.builder()
-                    .id(user.getCard().getId())
-                    .cardHolder(user.getCard().getCardHolder())
-                    .cardNumber(user.getCard().getCardNumber())
-                    .cvv(user.getCard().getCvv())
-                    .creationDate(user.getCard().getCreationDate())
-                    .expirationDate(user.getCard().getExpirationDate())
-                    .active(user.getCard().isActive())
-                    .build());
-        }
-
-        return userDTOBuilder
+                .alias(user.getAlias())
+                .card(CardDTO.of(user))
                 .account(AccountDTO.builder()
                         .id(user.getAccount().getId())
                         .cvu(user.getAccount().getCvu())

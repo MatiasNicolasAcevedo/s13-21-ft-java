@@ -43,6 +43,15 @@ public class Movement {
     @Column(length = 80)
     private String note;
 
+    /** Solo en las donaciones. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project")
+    private Project project;
+
+    /** El cobro con QR que se pagó, si vino de uno. */
+    @Column(name = "payment_request")
+    private Long paymentRequest;
+
     /** Número de comprobante. Los dos lados de una transferencia tienen el mismo. */
     @Column(nullable = false, length = 12)
     private String receipt;

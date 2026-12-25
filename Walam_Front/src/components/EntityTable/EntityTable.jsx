@@ -8,7 +8,9 @@ import MoneyInput from '../MoneyInput/MoneyInput'
 
 const HEAD = ['Entidad', 'Monto', 'Estado', '']
 
-/** Lista de entidades con importe y acción. Avisa el éxito solo cuando la API confirmó la operación. */
+/**
+ * Lista de entidades (`{ name, id = name, img, detail }`) con importe y acción: `onSubmit(importe, id)`. Avisa el éxito solo cuando la API confirmó la operación.
+ */
 export default function EntityTable ({ entities, actionLabel, ActionIcon, successTitle, onSubmit }) {
   const [search, setSearch] = useState('')
   const [amounts, setAmounts] = useState({})
@@ -20,8 +22,8 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
 
   const visible = entities.filter(({ name }) => name.toLowerCase().includes(search.toLowerCase()))
 
-  const submit = async (name) => {
-    const amount = Number(amounts[name])
+  const submit = async (id) => {
+    const amount = Number(amounts[id])
     if (!amount) {
       setError('Ingresá un importe mayor que cero.')
       return
@@ -29,7 +31,7 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
     setError('')
     setSending(true)
     try {
-      await onSubmit(amount, name)
+      await onSubmit(amount, id)
       await refresh()
       setDone(true)
     } catch (failure) {
@@ -59,26 +61,29 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
             </tr>
           </thead>
           <tbody>
-            {visible.map(({ img, name }) => (
-              <tr key={name} className='border-b last:border-b-0'>
+            {visible.map(({ name, id = name, img, detail }) => (
+              <tr key={id} className='border-b last:border-b-0'>
                 <td className='p-2'>
                   <div className='flex flex-col sm:flex-row items-center gap-3'>
-                    <img src={img} alt='' className='border object-contain p-1 h-10 w-10' />
-                    <p className='font-bold'>{name}</p>
+                    {img && <img src={img} alt='' className='border object-contain p-1 h-10 w-10' />}
+                    <div>
+                      <p className='font-bold'>{name}</p>
+                      {detail && <p className='text-sm'>{detail}</p>}
+                    </div>
                   </div>
                 </td>
                 <td className='p-2'>
                   <MoneyInput
                     label={`Importe para ${name}`}
-                    value={amounts[name] ?? ''}
-                    onChange={(value) => setAmounts({ ...amounts, [name]: value })}
+                    value={amounts[id] ?? ''}
+                    onChange={(value) => setAmounts({ ...amounts, [id]: value })}
                   />
                 </td>
                 <td className='p-2'>
                   <FaCheck title='Habilitado' className='p-2.5 bg-linear-to-b from-green-500 to-lime-400 rounded-sm text-white text-xs w-8 h-8' />
                 </td>
                 <td className='p-2'>
-                  <button type='button' className='flex gap-2 w-[100px] disabled:opacity-50' disabled={sending} aria-label={`${actionLabel}: ${name}`} onClick={() => submit(name)}>
+                  <button type='button' className='flex gap-2 w-[100px] disabled:opacity-50' disabled={sending} aria-label={`${actionLabel}: ${name}`} onClick={() => submit(id)}>
                     <ActionIcon className='rounded-full bg-black p-1 h-6 w-6 text-white text-center' /> {actionLabel}
                   </button>
                 </td>

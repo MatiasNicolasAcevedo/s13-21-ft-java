@@ -23,8 +23,8 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 - [ ] Nadie puede ver movimientos, tarjeta ni datos de otra cuenta.
 - [x] Buscar un destinatario muestra solo nombre y alias.
 - [ ] Una tarjeta pausada se ve pausada en todas las pantallas.
-- [ ] La donación aparece en el historial con el nombre del proyecto y suma al impacto.
-- [ ] Un QR vencido o ya pagado lo dice y no cobra.
+- [x] La donación aparece en el historial con el nombre del proyecto y suma al impacto.
+- [x] Un QR vencido o ya pagado lo dice y no cobra.
 
 ## Diseño
 **Movimiento:** `type` (`TOP_UP`, `WITHDRAWAL`, `TRANSFER_OUT`, `TRANSFER_IN`, `DONATION`, `QR_PAYMENT`, `QR_COLLECTION`), `amount` `numeric(19,2)` siempre positivo, `counterparty` (nombre al momento de operar) y su alias, `note`, `receipt` único por cuenta (los dos lados de una transferencia comparten el número), `created_at`, `idempotency_key` única por cuenta.
@@ -37,8 +37,8 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 | `GET /movements/summary?month=` | resumen del mes |
 | `GET /recipients?q=` | destinatario por alias, CVU o cuenta (coincidencia exacta) |
 | `GET /projects` · `GET /impact` | proyectos e impacto |
-| `POST /card` · `GET /card` · `GET /card/secrets` · `PATCH /card` | tarjeta |
-| `POST /payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | cobro con QR |
+| `POST /card` · `GET /card/secrets` · `PATCH /card` (`active`) | tarjeta; su resumen, sin número ni CVV, viene en `GET /me` |
+| `POST /payment-requests` (`amount`, `note`) · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | cobro con QR; vence a los 30 minutos |
 
 Errores en `application/problem+json`: 400 dato inválido, 401 sin sesión, 404 no existe o no es tuyo, 409 repetido, ya pagado o clave usada con otros datos, 422 saldo insuficiente.
 

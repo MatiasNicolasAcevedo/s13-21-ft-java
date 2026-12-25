@@ -18,9 +18,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
+
 
 import static org.nocountry.walam.main.utils.UtilsAccount.generateAccountNumber;
 import static org.nocountry.walam.main.utils.UtilsAccount.generateCvu;
@@ -103,6 +104,7 @@ public class AuthService {
     }
 
     private static final int MAX_ALIAS_LENGTH = 25;
+    private static final SecureRandom RANDOM = new SecureRandom();
     private static final List<String> palabras = Arrays.asList(
             "amarillo", "banana", "cielo", "delfin", "elefante",
             "fuego", "guitarra", "helicoptero", "isla", "jirafa",
@@ -123,15 +125,14 @@ public class AuthService {
 
     /** Dos palabras y "eco": nunca más largo que la columna. */
     public static String generateAlias() {
-        Random random = new Random();
         String alias;
         do {
-            alias = randomWord(random) + "." + randomWord(random) + ".eco";
+            alias = randomWord() + "." + randomWord() + ".eco";
         } while (alias.length() > MAX_ALIAS_LENGTH);
         return alias;
     }
 
-    private static String randomWord(Random random) {
-        return palabras.get(random.nextInt(palabras.size()));
+    private static String randomWord() {
+        return palabras.get(RANDOM.nextInt(palabras.size()));
     }
 }

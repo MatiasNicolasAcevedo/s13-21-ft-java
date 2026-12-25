@@ -38,6 +38,8 @@ jwt:
 app:
   # Zona horaria de los días y los meses del historial y del resumen.
   time-zone: America/Argentina/Buenos_Aires
+  # Cuánto dura un cobro con QR sin pagar.
+  payment-request-validity: 30m
 
 cors:
   # Orígenes desde los que puede llamar el front, separados por coma.

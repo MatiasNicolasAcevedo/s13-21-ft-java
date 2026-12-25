@@ -1,25 +1,22 @@
 package org.nocountry.walam.main.model.dto;
 
-import lombok.Builder;
-import lombok.Data;
+import org.nocountry.walam.main.model.entity.Card;
+import org.nocountry.walam.main.model.entity.User;
 
-import java.time.LocalDate;
+import java.time.YearMonth;
 
-@Data
-@Builder
-public class CardDTO {
+/** Lo que se ve de la tarjeta sin pedir sus datos. */
+public record CardDTO(String lastDigits, String holder, YearMonth expiration, boolean active) {
 
-    private Integer id;
+    /** Los datos para usarla: van solo en su propio pedido. */
+    public record Secrets(String number, String cvv) {
+    }
 
-    private String cardHolder;
-
-    private String cardNumber;
-
-    private int cvv;
-
-    private LocalDate creationDate;
-
-    private LocalDate expirationDate;
-
-    private boolean active;
+    /** @return {@code null} si todavía no la pidió */
+    public static CardDTO of(User user) {
+        Card card = user.getCard();
+        return card == null ? null : new CardDTO(
+                card.getCardNumber().substring(card.getCardNumber().length() - 4),
+                user.displayName(), YearMonth.from(card.getExpirationDate()), card.isActive());
+    }
 }
