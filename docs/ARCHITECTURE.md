@@ -72,11 +72,11 @@ erDiagram
     int id PK
     string number_account UK
     string cvu UK
-    double balance "Double → BigDecimal (backlog)"
+    numeric balance "19,2 · nunca negativo"
   }
   TRANSACTION {
     int id PK
-    double amount
+    numeric amount "19,2 · mayor que cero"
     datetime date
     string type "DEPOSIT/WITHDRAW"
     string origin_account
@@ -89,7 +89,7 @@ erDiagram
     date expiration_date
   }
 ```
-También existen `account_card` y `user_support_ticket` sin uso desde la API. Esquema generado por Hibernate (`ddl-auto: create`), sin migraciones (T-011).
+El esquema lo define Flyway, en `Walam/src/main/resources/db/migration/`. Hibernate solo comprueba que las entidades coincidan.
 
 ## Endpoints
 | Método y ruta | Sesión | Pantalla |
@@ -109,4 +109,3 @@ Contrato completo: `http://localhost:8080/v3/api-docs`. El contrato al que apunt
 ## Arquitectura objetivo
 - Tests de integración contra PostgreSQL real con Testcontainers → [ADR 0001](adr/0001-testcontainers-over-h2.md).
 - Migración de versiones en pasos chicos protegidos por tests → [ADR 0002](adr/0002-upgrade-path.md).
-- Esquema versionado con Flyway → T-011.

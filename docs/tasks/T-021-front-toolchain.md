@@ -1,5 +1,5 @@
 # T-021 · Rebuild the front toolchain and API client
-- Estado: En revisión · Etapa: 1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 1 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `build/T-021-front-toolchain` (desde `develop` actualizado) · Depende de: T-002 · Spec/ADR: [ADR 0003](../adr/0003-front-rebuild.md)
 - Revisa: 🧠 sesión nueva
 

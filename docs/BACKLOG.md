@@ -4,7 +4,7 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
+- T-011 · Version the schema and store money as decimals · PR #8 → [tarea](tasks/T-011-flyway-baseline.md)
 
 ## ✅ Cola
 
@@ -12,7 +12,6 @@
 
 **Etapa 2 · Una billetera creíble**
 
-- T-011 · M · Version the schema and store money as decimals → [tarea](tasks/T-011-flyway-baseline.md)
 - T-022 · M · Upgrade to Java 21 and Spring Boot 4 → [tarea](tasks/T-022-spring-boot-4.md)
 - T-023 · L · Model wallet movements properly → [tarea](tasks/T-023-wallet-movements.md)
 - T-024 · L · Add donations, a manageable card and QR payment requests → [tarea](tasks/T-024-donations-and-card.md)
@@ -55,6 +54,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
 - T-002 · Lock down the API and return correct errors · PR #6
 - T-006 · Set up backend test infrastructure · PR #5
 - T-001 · Remove leaked secrets and dead modules · PR #4

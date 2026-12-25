@@ -4,7 +4,7 @@
 - Revisa: 🧠 sesión nueva
 
 ## Por qué
-Una transferencia se guarda como un depósito y una extracción sin contraparte visible, el historial llega sin orden ni páginas dentro del usuario, y dos pedidos a la vez pueden dejar el saldo mal.
+Una transferencia se guarda como un depósito y una extracción sin contraparte visible, el historial llega sin orden ni páginas dentro del usuario, y un doble clic mueve el dinero dos veces.
 
 ## Objetivo
 API de movimientos lista para una billetera creíble.
@@ -13,7 +13,7 @@ API de movimientos lista para una billetera creíble.
 - Tipos: carga, retiro, transferencia enviada y recibida, donación y pago con QR; contraparte, concepto y número de comprobante.
 - Buscar destinatario por alias, CVU o número de cuenta antes de confirmar; muestra solo nombre y alias.
 - Historial con páginas, filtros y orden; resumen del mes.
-- Bloqueo de cuentas en orden fijo y clave de idempotencia: un doble clic no paga dos veces.
+- Clave de idempotencia, sobre el bloqueo de cuentas que ya trae T-011: un doble clic no paga dos veces.
 - **No incluye:** dinero real, bancos o tarjetas reales.
 
 ## Criterios de aceptación

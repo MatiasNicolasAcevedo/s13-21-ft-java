@@ -152,7 +152,7 @@ docker compose --profile app down -v
    cd Walam_Front && npm ci && npm run dev
    ```
    Resultado esperado: `Local: http://localhost:5173/`.
-7. **Crear el usuario de prueba e iniciar sesión** (no hay datos seed y la base se recrea en cada arranque del back).
+7. **Crear el usuario de prueba e iniciar sesión** (una sola vez: los datos se conservan al reiniciar).
    ```bash
    curl -s -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"demo","password":"Demo1234!","email":"demo@example.com"}'
    ```
@@ -188,7 +188,7 @@ docker compose --profile app down -v
 | `port is already allocated` (5432) | hay otro Postgres local | `DB_PORT=5433 docker compose up -d --wait` y en `Walam/.env` usá `localhost:5433` |
 | Puerto 8080 o 5173 ocupado | otro proceso | cerralo o ver "Puertos" en [docs/SETUP.md](docs/SETUP.md) |
 | El front dice «No pudimos conectarnos» | el back no está arriba, o `VITE_API_URL` apunta a otra dirección | revisá `/actuator/health` y `Walam_Front/.env.local`; después de cambiarlo, reiniciá Vite |
-| Los usuarios desaparecen al reiniciar el back | `ddl-auto: create` recrea el esquema | conocido: [T-011](docs/tasks/T-011-flyway-baseline.md); volvé a registrar el demo |
+| `Found non-empty schema(s) "public" but no schema history table` al arrancar el back | tu base local es anterior a las migraciones | `docker compose down -v` (borra los datos locales) y volvé a levantarla |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
 
 Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12 (y 17.0.20 en contenedor), Node 22.22.0, Docker 29.8.2 / Compose 5.6.0. La opción A se verificó con imágenes construidas desde estos `Dockerfile`s (el proxy del entorno de verificación exigió inyectar su CA; ver la auditoría).

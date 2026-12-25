@@ -6,7 +6,7 @@ import org.nocountry.walam.main.model.entity.enums.Country;
 import org.nocountry.walam.main.model.entity.enums.Role;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Data
 @Builder
@@ -20,7 +20,7 @@ public class UserDTO implements Serializable {
     private String noIdentidad;
     private String email;
     private String phone;
-    private Date birthday;
+    private LocalDate birthday;
     private boolean active;
     private Role role;
     private Country country;

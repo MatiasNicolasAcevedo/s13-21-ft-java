@@ -15,7 +15,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
 
 ## 2. Stack (versiones reales)
-Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate (`ddl-auto: create`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 19, Vite 8, JavaScript (sin TS), React Router 8, Tailwind 4 (tema en `src/index.css`), Formik + Yup, ESLint 10, Vitest + Testing Library + MSW. Node 24 (`.nvmrc`; funciona con 22.22.2 o posterior).
+Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate y Flyway (`ddl-auto: validate`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 19, Vite 8, JavaScript (sin TS), React Router 8, Tailwind 4 (tema en `src/index.css`), Formik + Yup, ESLint 10, Vitest + Testing Library + MSW. Node 24 (`.nvmrc`; funciona con 22.22.2 o posterior).
 
 ## 3. Comandos verificados
 | Para | Comando (desde la raíz salvo indicación) |
@@ -67,7 +67,8 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 ## 10. Gotchas del entorno
 - `Walam/.env` se lee **desde el directorio de trabajo**: corré `./mvnw` dentro de `Walam/`.
 - Los tests del back levantan su propio PostgreSQL: necesitan Docker corriendo, no la DB del compose ni `Walam/.env`.
-- `ddl-auto: create`: cada arranque del back **borra los datos**; el usuario demo se recrea con `./scripts/dev.sh`.
+- **Esquema:** solo cambia con una migración nueva en `Walam/src/main/resources/db/migration/` (`V2__…`). Las ya mergeadas no se editan: Flyway no arranca si cambian.
+- Dinero: siempre `BigDecimal` y `numeric(19,2)`, nunca `double`.
 - Errores de la API: `application/problem+json` con 400, 401, 403, 404, 409, 422 (saldo) y 500 sin detalles. Lanzá las excepciones de `common/error`; no armes respuestas de error en controllers.
 - Todo endpoint nuevo exige sesión salvo que se agregue a `PUBLIC_PATHS` en `SecurityConfig`. Health: `GET /actuator/health`.
 - `VITE_API_URL` se fija al construir el front: si cambia, hay que construir de nuevo o reiniciar Vite.

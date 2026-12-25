@@ -21,7 +21,7 @@ export default function UsersDataFormInfo () {
     firstName: user.firstName ?? '',
     lastName: user.lastName ?? '',
     noIdentidad: user.noIdentidad ?? '',
-    birthday: user.birthday?.slice(0, 10) ?? '',
+    birthday: user.birthday ?? '',
     phone: user.phone ?? '',
     country: user.country ?? ''
   }

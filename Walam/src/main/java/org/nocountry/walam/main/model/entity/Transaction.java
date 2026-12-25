@@ -6,6 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.nocountry.walam.main.model.entity.enums.TransactionType;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @AllArgsConstructor
@@ -22,8 +23,8 @@ public class Transaction {
     private Integer id;
 
 
-    @Column(precision = 11)
-    private Double amount;
+    @Column(precision = 19, scale = 2, nullable = false)
+    private BigDecimal amount;
 
     @CreationTimestamp
     @DateTimeFormat(pattern = "dd/MM/yyyy")
