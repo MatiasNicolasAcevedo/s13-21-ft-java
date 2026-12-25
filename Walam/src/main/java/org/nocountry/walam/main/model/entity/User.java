@@ -12,7 +12,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -60,7 +60,7 @@ public class User implements UserDetails {
     private String phone;
 
     @Column(name = "birth_date")
-    private Date birthday;
+    private LocalDate birthday;
 
     @Column(name = "active", columnDefinition = "BOOLEAN default true", nullable = false)
     private boolean active;

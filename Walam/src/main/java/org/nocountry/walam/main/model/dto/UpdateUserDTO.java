@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.nocountry.walam.main.model.entity.enums.Country;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public record UpdateUserDTO(
         @NotNull(message = "Ingresá tu nombre.")
@@ -27,7 +27,7 @@ public record UpdateUserDTO(
 
         @NotNull(message = "Ingresá tu fecha de nacimiento.")
         @Past(message = "La fecha de nacimiento tiene que ser anterior a hoy.")
-        Date birthday,
+        LocalDate birthday,
 
         @NotNull(message = "Elegí tu país.")
         Country country) {

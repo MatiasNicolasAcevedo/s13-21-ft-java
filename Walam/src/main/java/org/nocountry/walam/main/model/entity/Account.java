@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,8 +28,8 @@ public class Account {
     @Column(nullable = false, unique = true, updatable = false, length = 22)
     private String cvu;
 
-    @Column(precision = 11, nullable = false)
-    private Double balance;
+    @Column(precision = 19, scale = 2, nullable = false)
+    private BigDecimal balance;
 
     @OneToOne(mappedBy = "account")
     private User user;

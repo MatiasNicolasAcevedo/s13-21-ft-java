@@ -17,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -86,7 +87,7 @@ public class AuthService {
 
         Account account = Account.builder()
                         .numberAccount(numberAccount)
-                        .balance(0.00)
+                        .balance(BigDecimal.ZERO)
                         .cvu(cvu)
                         .build();
 

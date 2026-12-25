@@ -15,7 +15,7 @@ export const resetApi = () => {
   me = {
     username: 'ana',
     alias: 'sol.rio.eco',
-    birthday: '1990-05-20T00:00:00.000+00:00',
+    birthday: '1990-05-20',
     account: {
       cvu: '0000003100012345678901',
       numberAccount: 'WL00000001',

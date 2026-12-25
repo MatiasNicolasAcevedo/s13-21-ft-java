@@ -133,7 +133,8 @@ class TransactionFlowTest extends IntegrationTest {
 
     @ParameterizedTest
     @CsvSource({"deposit,0", "deposit,-5", "deposit,null", "withdraw,0", "withdraw,-5", "withdraw,null",
-            "deposit,1e999", "deposit,10000000.01", "deposit,'\"NaN\"'", "withdraw,1e999"})
+            "deposit,1e999", "deposit,10000000.01", "withdraw,1e999",
+            "deposit,1.001", "withdraw,0.005"})
     void importeInvalido_seRechazaConElMotivo(String operation, String amount) {
         Response response = post("/api/v1/" + operation, "{\"amount\":" + amount + "}", ana.token());
 
@@ -154,6 +155,23 @@ class TransactionFlowTest extends IntegrationTest {
         assertThat(response.status()).isEqualTo(400);
         assertThat(balance(ana)).isEqualTo(10);
         assertThat(balance(beto)).isEqualTo(10);
+    }
+
+    @Test
+    void importeQueNoEsUnNumero_seRechaza() {
+        assertProblem(post("/api/v1/deposit", "{\"amount\":\"NaN\"}", ana.token()), 400);
+
+        assertThat(balance(ana)).isZero();
+    }
+
+    @Test
+    void losCentavos_seSumanSinErrorDeRedondeo() {
+        deposit(ana, 0.10);
+        deposit(ana, 0.20);
+
+        assertThat(me(ana.token()).at("/account/balance").toString()).isEqualTo("0.3");
+        assertThat(withdraw(ana, 0.30).status()).isEqualTo(200);
+        assertThat(balance(ana)).isZero();
     }
 
     private Response deposit(TestUser user, double amount) {

@@ -14,6 +14,7 @@ import org.nocountry.walam.main.service.TransactionService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Service
@@ -25,21 +26,21 @@ public class TransactionServiceImpl implements TransactionService {
     private final AccountRepository accountRepository;
 
     @Override
-    public void deposit(String username, double amount) {
+    public void deposit(String username, BigDecimal amount) {
         Account account = accountOf(username);
-        account.setBalance(account.getBalance() + amount);
+        account.setBalance(account.getBalance().add(amount));
         record(account, TransactionType.DEPOSIT, account, account, amount);
     }
 
     @Override
-    public void withdraw(String username, double amount) {
+    public void withdraw(String username, BigDecimal amount) {
         Account account = accountOf(username);
         subtract(account, amount);
         record(account, TransactionType.WITHDRAW, account, account, amount);
     }
 
     @Override
-    public void transfer(String username, String destinyAccount, double amount) {
+    public void transfer(String username, String destinyAccount, BigDecimal amount) {
         Account origin = accountOf(username);
         if (destinyAccount.equals(origin.getNumberAccount())) {
             throw new InvalidRequestException("No podés transferirte a tu propia cuenta.");
@@ -47,7 +48,7 @@ public class TransactionServiceImpl implements TransactionService {
         Account destiny = accountRepository.findByNumberAccount(destinyAccount)
                 .orElseThrow(() -> new NotFoundException("No encontramos esa cuenta. Revisá el número."));
         subtract(origin, amount);
-        destiny.setBalance(destiny.getBalance() + amount);
+        destiny.setBalance(destiny.getBalance().add(amount));
         record(origin, TransactionType.WITHDRAW, origin, destiny, amount);
         record(destiny, TransactionType.DEPOSIT, origin, destiny, amount);
     }
@@ -65,14 +66,14 @@ public class TransactionServiceImpl implements TransactionService {
                 .orElseThrow(() -> new NotFoundException("No encontramos tu cuenta."));
     }
 
-    private static void subtract(Account account, double amount) {
-        if (account.getBalance() < amount) {
+    private static void subtract(Account account, BigDecimal amount) {
+        if (account.getBalance().compareTo(amount) < 0) {
             throw new InsufficientFundsException();
         }
-        account.setBalance(account.getBalance() - amount);
+        account.setBalance(account.getBalance().subtract(amount));
     }
 
-    private void record(Account owner, TransactionType type, Account origin, Account destiny, double amount) {
+    private void record(Account owner, TransactionType type, Account origin, Account destiny, BigDecimal amount) {
         transactionRepository.save(Transaction.builder()
                 .account(owner)
                 .type(type)

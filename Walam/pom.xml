@@ -47,15 +47,11 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
-        <!--   Database Connectors   -->
-        <!--   MySQL     -->
-        <!--<dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
-        </dependency>-->
-<!--   Database Connector     -->
-        <!--   PostgreSQL     -->
+        <!-- El esquema está en src/main/resources/db/migration -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -148,7 +144,7 @@
                                     <element>BUNDLE</element>
                                     <limits>
                                         <!-- Trinquete: sube con la cobertura medida, nunca baja (docs/TESTING.md §5). -->
-                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.82</minimum></limit>
+                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.85</minimum></limit>
                                     </limits>
                                 </rule>
                             </rules>

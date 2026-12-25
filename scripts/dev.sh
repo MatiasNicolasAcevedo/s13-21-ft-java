@@ -63,7 +63,7 @@ wait_for() { # url, nombre, segundos
 wait_for "$BACK_URL/actuator/health" "back" 180
 wait_for "$FRONT_URL" "front" 60
 
-# 4. Usuario demo (no hay seed y ddl-auto=create borra la base en cada arranque del back).
+# 4. Usuario demo (la primera vez; después ya existe).
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BACK_URL/auth/register" \
   -H 'Content-Type: application/json' \
   -d "{\"username\":\"$DEMO_USER\",\"password\":\"$DEMO_PASS\",\"email\":\"demo@example.com\"}")
