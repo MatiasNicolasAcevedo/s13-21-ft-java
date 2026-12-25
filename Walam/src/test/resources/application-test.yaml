@@ -1,0 +1,10 @@
+# La base la aporta Testcontainers (IntegrationTest). Nada de esto depende de Walam/.env.
+spring:
+  datasource:
+    url: ""
+    username: ""
+    password: ""
+jwt:
+  # Clave de prueba, sin uso fuera de los tests.
+  secret: dGVzdC1vbmx5LWtleS1ub3QtZm9yLWFueS1yZWFsLXVzZQ==
+  expiration-ms: 3600000

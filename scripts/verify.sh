@@ -20,39 +20,26 @@ esac
 FAIL=0
 SUMMARY=()
 
-ensure_db() {
-  if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
-    echo "⚠️  Docker no disponible: se asume una DB ya corriendo según Walam/.env" >&2
-    return 0
-  fi
-  (cd "$ROOT" && docker compose up -d --wait db) >"$LOGS/db.log" 2>&1 \
-    || { echo "❌ No se pudo levantar la DB (ver .verify-logs/db.log)" >&2; return 1; }
-}
-
 verify_server() {
-  local log="$LOGS/server.log" jdk status tests
-  echo "▶ server: levantando DB y corriendo ./mvnw -B clean verify (log: .verify-logs/server.log)"
+  local log="$LOGS/server.log" jdk status tests cov
+  echo "▶ server: corriendo ./mvnw -B clean verify (log: .verify-logs/server.log)"
   jdk="$(java -version 2>&1 | awk -F'"' '/version/ {print $2; exit}')"
-  if ! ensure_db; then
-    SUMMARY+=("server: ❌ db"); FAIL=1; return
+  if ! docker info >/dev/null 2>&1; then
+    SUMMARY+=("server: ❌ Docker no responde: los tests levantan su propio PostgreSQL"); FAIL=1; return
   fi
-  # Usa Walam/.env si existe; si no, exporta los valores de Walam/.env.example.
-  (
-    cd "$ROOT/Walam" || exit 1
-    if [ ! -f .env ]; then set -a; . ./.env.example; set +a; fi
-    ./mvnw -B clean verify
-  ) >"$log" 2>&1
+  (cd "$ROOT/Walam" && ./mvnw -B clean verify) >"$log" 2>&1
   status=$?
   tests="$(grep -E '^\[(INFO|ERROR|WARNING)\] Tests run:' "$log" | tail -1 | sed -E 's/.*Tests run: ([0-9]+), Failures: ([0-9]+), Errors: ([0-9]+), Skipped: ([0-9]+).*/\1 tests, \2 fallan, \3 errores, \4 omitidos/')"
   if [ $status -eq 0 ]; then
-    SUMMARY+=("server: ✅ build ✅ tests (${tests:-0 tests}) [JDK $jdk]")
+    cov="$(awk -F, 'NR>1 {m+=$8; c+=$9} END {if (m+c) printf "%.1f", 100*c/(m+c)}' "$ROOT/Walam/target/site/jacoco/jacoco.csv" 2>/dev/null)"
+    SUMMARY+=("server: ✅ build ✅ tests (${tests:-0 tests}; ${cov:-?} % de líneas) [JDK $jdk]")
   else
     FAIL=1
     if grep -q 'COMPILATION ERROR\|release version\|invalid target release' "$log"; then
       SUMMARY+=("server: ❌ build [JDK $jdk] → $(grep -m1 -E 'ERROR.*(release|\.java)' "$log" | cut -c1-160)")
       echo "  Pista: el proyecto pide Java 17+ (pom.xml). Probá 'sdk env install' en la raíz." >&2
-    elif grep -q 'URL must start with .jdbc.\|Connection refused\|password authentication failed' "$log"; then
-      SUMMARY+=("server: ❌ tests: no conecta a la DB → revisá Walam/.env y 'docker compose ps'")
+    elif grep -q 'Coverage checks have not been met' "$log"; then
+      SUMMARY+=("server: ❌ cobertura por debajo del umbral → $(grep -m1 'Rule violated' "$log" | cut -c1-160)")
     else
       SUMMARY+=("server: ❌ tests (${tests:-ver log}) → $(grep -m1 -E '<<< (FAILURE|ERROR)' "$log" | cut -c1-160)")
     fi
