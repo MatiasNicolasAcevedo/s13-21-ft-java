@@ -17,7 +17,7 @@ El back lee el secreto del JWT solo del entorno y ya no tiene el código muerto 
 - **No incluye:** rotar las credenciales reales (T-015, dueño), reescribir el historial de git, autorización de endpoints (T-002).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
+- [ ] `./scripts/verify.sh`: back en verde; front sin problemas nuevos respecto de `develop` (64 de lint hasta T-021)
 - [ ] Los valores viejos no aparecen en el árbol (`git grep`)
 - [ ] Sin `JWT_SECRET` el back no arranca y el log lo explica; con el `.example` copiado arranca sin editar nada
 - [ ] `JwtServiceTest`: token válido, de otra clave y vencido

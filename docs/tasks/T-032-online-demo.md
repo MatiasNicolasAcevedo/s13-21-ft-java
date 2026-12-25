@@ -1,6 +1,6 @@
 # T-032 · Publish an online demo
 - Estado: Lista · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
-- Rama: `feat/T-032-online-demo` (desde `develop` actualizado) · Depende de: T-030 · Spec/ADR: —
+- Rama: `feat/T-032-online-demo` (desde `develop` actualizado) · Depende de: T-025 y T-030 · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 
 ## Por qué
