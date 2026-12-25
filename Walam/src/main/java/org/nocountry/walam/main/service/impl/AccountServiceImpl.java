@@ -1,30 +1,8 @@
 package org.nocountry.walam.main.service.impl;
 
-//import org.nocountry.walam.main.model.dto.AccountDTO;
-//import org.nocountry.walam.main.model.entity.Account;
-//import org.nocountry.walam.main.model.mapper.AccountMapper;
-//import org.nocountry.walam.main.service.AccountService;
-//import org.springframework.stereotype.Service;
-//
-//
-//@Service
-//public class AccountServiceImpl extends AccountService implements
-//        AccountMapper {
-//    @Override
-//    public AccountDTO accountToAccountDTO(Account account) {
-//        return null;
-//    }
-//
-//    @Override
-//    public Account accountDTOToAccount(AccountDTO accountDTO) {
-//        return null;
-//    }
-//}
 
 import lombok.RequiredArgsConstructor;
-import org.nocountry.walam.main.model.dto.AccountDTO;
 import org.nocountry.walam.main.model.entity.Account;
-import org.nocountry.walam.main.model.mapper.AccountMapper;
 import org.nocountry.walam.main.model.repository.AccountRepository;
 import org.nocountry.walam.main.service.AccountService;
 import org.springframework.stereotype.Service;
@@ -51,10 +29,6 @@ public class AccountServiceImpl implements AccountService {
     public Account getAccountById(int id) {
         return accountRepository.findById(id).orElse(null);
     }
-    public AccountDTO mapAccountToDTO(Account account) {
-        return AccountMapper.INSTANCE.accountToAccountDTO(account);}
-    public Account mapDTOToAccount(AccountDTO accountDTO) {
-        return AccountMapper.INSTANCE.accountDTOToAccount(accountDTO);}
 
     public boolean existsByNumberAccount(String numberAccount) {
         return accountRepository.existsByNumberAccount(numberAccount);

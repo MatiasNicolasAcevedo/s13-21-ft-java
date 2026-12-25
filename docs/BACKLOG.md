@@ -4,38 +4,38 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-019 · 🧠 · Plan the portfolio closeout → [tarea](tasks/T-019-portfolio-plan.md)
+- T-019 · Plan the portfolio closeout · PR #3 → [tarea](tasks/T-019-portfolio-plan.md)
+- T-001 · Remove leaked secrets and dead modules → [tarea](tasks/T-001-externalize-secrets.md)
 
 ## ✅ Cola
 
 **Etapa 1 · Segura y verificable**
-1. T-001 · M · Remove leaked secrets and dead modules → [tarea](tasks/T-001-externalize-secrets.md)
-2. T-006 · M · Set up backend test infrastructure → [tarea](tasks/T-006-backend-test-infra.md)
-3. T-002 · M · Lock down the API and return correct errors → [tarea](tasks/T-002-lock-down-api.md)
-4. T-021 · L · Rebuild the front toolchain and API client → [tarea](tasks/T-021-front-toolchain.md)
+- T-006 · M · Set up backend test infrastructure → [tarea](tasks/T-006-backend-test-infra.md)
+- T-002 · M · Lock down the API and return correct errors → [tarea](tasks/T-002-lock-down-api.md)
+- T-021 · L · Rebuild the front toolchain and API client → [tarea](tasks/T-021-front-toolchain.md)
 
 **Etapa 2 · Una billetera creíble**
 
-5. T-011 · M · Version the schema and store money as decimals → [tarea](tasks/T-011-flyway-baseline.md)
-6. T-022 · M · Upgrade to Java 21 and Spring Boot 4 → [tarea](tasks/T-022-spring-boot-4.md)
-7. T-023 · L · Model wallet movements properly → [tarea](tasks/T-023-wallet-movements.md)
-8. T-024 · L · Add donations, a manageable card and QR payment requests → [tarea](tasks/T-024-donations-and-card.md)
-9. T-025 · S · Seed a believable demo account → [tarea](tasks/T-025-demo-seed.md)
+- T-011 · M · Version the schema and store money as decimals → [tarea](tasks/T-011-flyway-baseline.md)
+- T-022 · M · Upgrade to Java 21 and Spring Boot 4 → [tarea](tasks/T-022-spring-boot-4.md)
+- T-023 · L · Model wallet movements properly → [tarea](tasks/T-023-wallet-movements.md)
+- T-024 · L · Add donations, a manageable card and QR payment requests → [tarea](tasks/T-024-donations-and-card.md)
+- T-025 · S · Seed a believable demo account → [tarea](tasks/T-025-demo-seed.md)
 
 **Etapa 3 · Diseño nuevo**
 
-10. T-026 · L · Build the design system, shell and auth screens → [tarea](tasks/T-026-design-system-and-auth.md)
-11. T-027 · L · Build home, transfers and activity → [tarea](tasks/T-027-money-screens.md)
-12. T-028 · L · Build donations, card, QR, profile and help → [tarea](tasks/T-028-donations-card-qr-screens.md)
-13. T-029 · M · Redesign the landing page → [tarea](tasks/T-029-landing.md)
+- T-026 · L · Build the design system, shell and auth screens → [tarea](tasks/T-026-design-system-and-auth.md)
+- T-027 · L · Build home, transfers and activity → [tarea](tasks/T-027-money-screens.md)
+- T-028 · L · Build donations, card, QR, profile and help → [tarea](tasks/T-028-donations-card-qr-screens.md)
+- T-029 · M · Redesign the landing page → [tarea](tasks/T-029-landing.md)
 
 **Etapa 4 · Portfolio**
 
-14. T-030 · M · Add end-to-end and accessibility checks → [tarea](tasks/T-030-e2e-and-accessibility.md)
-15. T-031 · M · Refresh Docker images and deploy setup → [tarea](tasks/T-031-docker-and-deploy.md)
-16. T-032 · M · Publish an online demo → [tarea](tasks/T-032-online-demo.md)
-17. T-033 · S · Refresh README and prepare v1.0.0 → [tarea](tasks/T-033-readme-and-release.md)
-18. T-034 · M · Record a trailer and a narrated tour → [tarea](tasks/T-034-trailer-and-voice-tour.md)
+- T-030 · M · Add end-to-end and accessibility checks → [tarea](tasks/T-030-e2e-and-accessibility.md)
+- T-031 · M · Refresh Docker images and deploy setup → [tarea](tasks/T-031-docker-and-deploy.md)
+- T-032 · M · Publish an online demo → [tarea](tasks/T-032-online-demo.md)
+- T-033 · S · Refresh README and prepare v1.0.0 → [tarea](tasks/T-033-readme-and-release.md)
+- T-034 · M · Record a trailer and a narrated tour → [tarea](tasks/T-034-trailer-and-voice-tour.md)
 
 ## 👤 Del dueño (no frenan la cola)
 - T-015 · Rotate the credentials leaked in the repository. **El paso 1 conviene hacerlo ya** → [tarea](tasks/T-015-rotate-leaked-credentials.md)

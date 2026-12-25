@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-25 · plan de cierre (T-019)_
+_Actualizado: 2026-12-25 · T-001, sin credenciales en el código_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-001](tasks/T-001-externalize-secrets.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-006](tasks/T-006-backend-test-infra.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -11,8 +11,8 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ❌ | 2026-12-25: back ✅ 1 test · front ❌ lint, 64 problemas (T-021) |
-| Seguridad | 🔴 | credenciales en el código (T-001, T-015) y API pública (T-002) |
+| `verify.sh` | ❌ | 2026-12-25: back ✅ 12 tests · front ❌ lint, 64 problemas (T-021) |
+| Seguridad | 🔴 | API pública (T-002) y credenciales viejas sin revocar en el historial (T-015). El código ya no las tiene, salvo la clave web de Firebase, que sale con T-021 |
 | Uso en local | 🔴 | el front llama a producción (T-021) |
 | Tests | 🔴 | back 11 % de líneas; front y punta a punta, ninguno (T-006, T-021, T-030) |
 | CI | — | no hay minutos de GitHub Actions: el control de calidad corre en local |

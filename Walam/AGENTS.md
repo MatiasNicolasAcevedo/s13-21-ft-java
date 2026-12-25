@@ -7,5 +7,5 @@ Leé primero el [AGENTS.md raíz](../AGENTS.md). Esto solo agrega lo del back.
 - Inyección: preferí `@RequiredArgsConstructor` + `private final` (hay `@Autowired` en campos heredado; no lo copies).
 - **Zona sensible:** `config/SecurityConfig.java`, `config/CorsConfig.java`, `auth/**`, entidades (`model/entity/**`), `application.yaml`, `pom.xml`, `Dockerfile`: no los toques si la tarea no lo pide.
 - Nunca devuelvas entidades JPA desde un controller nuevo: usá DTOs (las entidades arrastran `password`).
-- No copies valores de `JwtService.java:25`, `EmailConfig.java` ni `application.yaml:34-35` a ningún lado (secretos; T-001).
+- Sin `JWT_SECRET` el back no arranca. Los tests unitarios usan su propia clave; nunca copies la de un entorno real.
 - Archivos grandes para leer por rangos: `controller/UserController.java` (183 líneas), `service/impl/UserServiceImpl.java` (171).

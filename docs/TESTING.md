@@ -19,7 +19,7 @@ La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) �
 
 ## 2. Qué testear y qué no
 - **Sí:** reglas de negocio, validaciones, permisos (con y sin token, dueño vs. otro usuario), contratos de API (status + cuerpo), estados de UI (cargando/error/vacío), bugs corregidos.
-- **No:** getters/setters, código generado (Lombok/MapStruct), el framework en sí, estilos.
+- **No:** getters/setters, código generado (Lombok), el framework en sí, estilos.
 
 ## 3. Convenciones
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.

@@ -28,13 +28,6 @@ springdoc:
     swagger-ui:
       path: /swagger-ui.html
 
-email:
-  host: smtp.gmail.com
-  port: 587
-  username: nocountryc1529@gmail.com
-  password: yogbzwcgpgvgxrce
-  properties:
-    mail:
-      smtp:
-        starttls:
-          enable: true
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration-ms: ${JWT_EXPIRATION_MS:10800000}

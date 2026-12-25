@@ -15,7 +15,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
 
 ## 2. Stack (versiones reales)
-Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate (`ddl-auto: create`), PostgreSQL 17 (local), Lombok, MapStruct 1.5.5, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 18.2, Vite 5, JavaScript (sin TS), React Router 6, Tailwind 3, axios, Formik + Yup, ESLint 8. Node 22 (`.nvmrc`).
+Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate (`ddl-auto: create`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 18.2, Vite 5, JavaScript (sin TS), React Router 6, Tailwind 3, axios, Formik + Yup, ESLint 8. Node 22 (`.nvmrc`).
 
 ## 3. Comandos verificados
 | Para | Comando (desde la raíz salvo indicación) |
@@ -49,7 +49,7 @@ Si agregás o renombrás una variable: actualizá en el **mismo PR** su `.exampl
 Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SETUP.md`, specs y ADR. `docs/audits/` y `docs/archive/` son historia: solo si la tarea los enlaza. No abras lockfiles, `target/`, `node_modules/`, `dist/` ni `.verify-logs/`.
 
 ## 7. Convenciones actuales (no las ideales)
-- Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository,mapper}`, `auth/`, `config/`). Referencia: `controller/TransactionController.java` + `service/impl/TransactionServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
+- Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/TransactionController.java` + `service/impl/TransactionServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
 - Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. Referencia: `src/Routes/Login/`. 2 espacios, sin `;` (estilo standard).
 - Tests: back `src/test/java/...` espejando el paquete, sufijo `Tests`/`Test` (referencia: `WalamApplicationTests.java`; los de unidad/slice llegan con T-006). Front: ver `docs/TESTING.md` (llegan con T-021).
 
@@ -69,6 +69,6 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 - `ddl-auto: create`: cada arranque del back **borra los datos**; el usuario demo se recrea con `./scripts/dev.sh`.
 - Errores HTTP del back salen como `403` (por `/error` bloqueado) hasta T-002.
 - El front llama a producción (URL hardcodeada) hasta T-021.
-- Hay secretos commiteados en el historial: **no los copies** a ningún lado (T-001/T-015).
+- Hay credenciales viejas en el historial de git (T-015): **no las copies** a ningún lado.
 - Docker Hub puede responder 429: `docker login` o reintentar.
 - Nube con proxy: Docker Hub o Maven pueden dar 429 y `docker build` puede fallar con `PKIX path building failed`. Ver [SETUP](docs/SETUP.md) → En la nube.

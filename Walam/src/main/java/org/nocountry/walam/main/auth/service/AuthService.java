@@ -32,7 +32,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final AccountService accountService;
-    private UserDetails userDetails;
 
     /**
      * Realiza la autenticación del usuario utilizando las credenciales proporcionadas,
@@ -44,7 +43,7 @@ public class AuthService {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
 
-        userDetails = userRepository.findByUsername(loginRequest.getUsername()).orElseThrow();
+        UserDetails userDetails = userRepository.findByUsername(loginRequest.getUsername()).orElseThrow();
         String token = jwtService.getToken(userDetails);
 
         return AuthResponse.builder()

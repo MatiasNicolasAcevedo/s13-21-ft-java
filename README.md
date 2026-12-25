@@ -44,7 +44,7 @@ EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico 
 
 | Parte | Tecnologías |
 |---|---|
-| Back (`Walam/`) | Java 17, Spring Boot 3.2.2 (Web, Data JPA, Security, Validation, Mail, Thymeleaf), JWT (jjwt 0.12.5), PostgreSQL, Lombok, MapStruct, springdoc-openapi 2.3.0, Maven Wrapper |
+| Back (`Walam/`) | Java 17, Spring Boot 3.2.2 (Web, Data JPA, Security, Validation), JWT (jjwt 0.12.5), PostgreSQL, Lombok, springdoc-openapi 2.3.0, Maven Wrapper |
 | Front (`Walam_Front/`) | React 18.2, Vite 5, React Router 6, Tailwind CSS 3, axios, Formik + Yup, Firebase |
 | Infra local | Docker Compose: PostgreSQL 17, back y front en contenedores |
 
@@ -69,7 +69,7 @@ Cada parte tiene un archivo de ejemplo **commiteado**; el archivo real está en 
 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
-| `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` |
+| `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS` |
 | `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL` (⚠️ hoy el código no la usa: [T-021](docs/tasks/T-021-front-toolchain.md)) |
 
 Desde la raíz del repo:
@@ -82,7 +82,7 @@ cp Walam/.env.example Walam/.env
 cp Walam_Front/.env.example Walam_Front/.env.local
 ```
 
-En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` (y, cuando termine [T-001](docs/tasks/T-001-externalize-secrets.md), las del JWT y el mail). Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y un `JWT_SECRET` propio. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -183,6 +183,7 @@ docker compose --profile app down -v
 |---|---|---|
 | `./mvnw: Permission denied` | clon viejo sin el bit de ejecución | `chmod +x Walam/mvnw` o `sh mvnw ...` |
 | `URL must start with 'jdbc'` al arrancar o testear el back | falta `Walam/.env` o corriste `./mvnw` fuera de `Walam/` | copiá el `.example` y corré desde `Walam/` |
+| `Falta la variable JWT_SECRET` al arrancar el back | tu `Walam/.env` es anterior a esa variable | copiá las líneas `JWT_*` de `Walam/.env.example` |
 | `Connection refused` a `localhost:5432` | la DB no está arriba | `docker compose up -d --wait` |
 | `port is already allocated` (5432) | hay otro Postgres local | `DB_PORT=5433 docker compose up -d --wait` y en `Walam/.env` usá `localhost:5433` |
 | Puerto 8080 o 5173 ocupado | otro proceso | cerralo o ver "Puertos" en [docs/SETUP.md](docs/SETUP.md) |
