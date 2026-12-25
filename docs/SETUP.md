@@ -11,7 +11,8 @@ Lo que no entra en el [README](../README.md) (no lo repite). Lo marcado con † 
 | `DB_PASSWORD` | contraseña de la DB | `walam_local_pw` | sí | Render → Environment |
 | `DB_PORT` | puerto publicado de la DB en compose (no la lee la app) | `5432` | no | — |
 | `VITE_API_URL` | URL base del back para el front | `http://localhost:8080` | ⚠️ hoy ignorada (T-021) | Vercel → Environment Variables |
-| JWT y mail | hoy hardcodeados en el código | — | — | se definen en [T-001](tasks/T-001-externalize-secrets.md) |
+| `JWT_SECRET` | clave que firma los tokens: Base64 de 32 bytes o más. Sin ella el back no arranca | la inventada del `.example` | sí | generar una propia con `openssl rand -base64 32` |
+| `JWT_EXPIRATION_MS` | duración del token | `10800000` (3 h) | no | — |
 
 `Walam/.env` lo carga **spring-dotenv** desde el **directorio de trabajo** del proceso (no desde el classpath): correr `./mvnw` dentro de `Walam/`. Las variables de entorno del sistema tienen prioridad sobre el `.env`. En contenedores, `docker-compose.yml` las pasa directamente.
 
@@ -27,7 +28,7 @@ Necesitás un PostgreSQL 14+ propio: creá la base y el usuario (`createdb walam
 | Front (compose) | 5173 → 80 (nginx) | editar `ports` del servicio `client` |
 
 ## IDE
-- **IntelliJ IDEA:** abrí la **raíz** del repo; importá `Walam/pom.xml` como proyecto Maven (o "Add as Maven project"). SDK: Temurin 17. Activá *annotation processing* (Lombok/MapStruct). Run config: `WalamApplication` con *Working directory* = `$MODULE_WORKING_DIR$` (`Walam/`) para que lea `Walam/.env`.
+- **IntelliJ IDEA:** abrí la **raíz** del repo; importá `Walam/pom.xml` como proyecto Maven (o "Add as Maven project"). SDK: Temurin 17. Activá *annotation processing* (Lombok). Run config: `WalamApplication` con *Working directory* = `$MODULE_WORKING_DIR$` (`Walam/`) para que lea `Walam/.env`.
 - **VS Code:** extensiones "Extension Pack for Java", "Spring Boot Extension Pack", "ESLint", "Tailwind CSS IntelliSense".
 
 ## Debugging

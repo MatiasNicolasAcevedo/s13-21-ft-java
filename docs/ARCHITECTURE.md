@@ -11,7 +11,6 @@ flowchart LR
   end
   client -.->|"hoy: API de producción (Render)<br/>objetivo: VITE_API_URL (T-021)"| server
   server -->|JDBC| db
-  server -->|SMTP| gmail[(Gmail)]
   client -->|Analytics / login Google| firebase[(Firebase)]
   subgraph prod["producción (⚠️ no verificada)"]
     vercel[Vercel: front] --> render[Render: back Docker] --> pg[(PostgreSQL)]
@@ -53,7 +52,7 @@ sequenceDiagram
   F->>F: localStorage.token
   F->>A: siguientes requests con Bearer
 ```
-Registro (`POST /auth/register`): crea `User` (rol USER, password BCrypt), alias aleatorio `palabra.palabra.eco`, `Account` con número de cuenta y CVU aleatorios, saldo 0, y devuelve un JWT. Problemas conocidos: secreto hardcodeado (T-001), `/api/**` público (T-002).
+Registro (`POST /auth/register`): crea `User` (rol USER, password BCrypt), alias aleatorio `palabra.palabra.eco`, `Account` con número de cuenta y CVU aleatorios, saldo 0, y devuelve un JWT. Problemas conocidos: `/api/**` público (T-002).
 
 ## Modelo de datos
 ```mermaid
@@ -105,7 +104,6 @@ También existen `account_card` y `user_support_ticket` sin uso desde la API. Es
 | `POST /api/v1/card/create` | token | Dashboard |
 | `GET /api/v1/users-all`, `/user/{id}`, `/transactions` | 🔴 públicas | ninguna |
 | `PATCH /api/v1/user/update-*` (8) | token | ninguna |
-| `/send-email/*`, `/account/*`, `/api/v1/demo` | token | ninguna (pruebas/a medias) |
 Contrato completo: `http://localhost:8080/v3/api-docs` (springdoc).
 
 ## Arquitectura objetivo

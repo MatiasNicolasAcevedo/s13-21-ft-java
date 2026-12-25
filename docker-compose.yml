@@ -31,6 +31,8 @@ services:
       DB_URL: jdbc:postgresql://db:5432/walam
       DB_USERNAME: walam
       DB_PASSWORD: walam_local_pw
+      # Valor inventado, solo para local (igual a Walam/.env.example). En un despliegue, definí uno propio.
+      JWT_SECRET: ${JWT_SECRET:-QgxWUCvqMxmeijB0ze6bzmfQNzNjULRkSmSAR55oolY=}
     ports:
       - "8080:8080"
     depends_on:

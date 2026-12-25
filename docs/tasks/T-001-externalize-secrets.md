@@ -1,5 +1,5 @@
 # T-001 · Remove leaked secrets and dead modules
-- Estado: Lista · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: En revisión · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `fix/T-001-externalize-secrets` (desde `develop` actualizado) · Depende de: — · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 
@@ -17,13 +17,15 @@ El back lee el secreto del JWT solo del entorno y ya no tiene el código muerto 
 - **No incluye:** rotar las credenciales reales (T-015, dueño), reescribir el historial de git, autorización de endpoints (T-002).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
-- [ ] Los valores viejos no aparecen en el árbol (`git grep`)
-- [ ] Sin `JWT_SECRET` el back no arranca y el log lo explica; con el `.example` copiado arranca sin editar nada
-- [ ] `JwtServiceTest`: token válido, de otra clave y vencido
+- [x] `./scripts/verify.sh --server` pasa: 12 tests (antes, 1). El front sigue con los 64 problemas de lint de `develop` (T-021)
+- [x] Los valores viejos no aparecen en el árbol: los tres, tomados del historial, buscados con `git grep -F`, sin resultados
+- [x] Sin `JWT_SECRET` el back no arranca («Falta la variable JWT_SECRET…»); con los valores del `.example` arranca, y registro y login dan token
+- [x] `JwtServiceTest`: token válido, de otra clave y vencido, y clave ausente, corta o que no es Base64
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- También salieron MapStruct y `AccountMapper`: solo los usaba el controller de prueba.
+- Un `Walam/.env` anterior a esta tarea necesita las líneas `JWT_*` del `.example`; el README lo explica en «Problemas frecuentes».
+- La clave web de Firebase sigue en el front hasta T-021.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Pendientes → …
+- Qué cambió: secreto por entorno con validación al arrancar; sin `email/`, `googleauth/` ni controllers de prueba · Pendientes → T-015, del dueño

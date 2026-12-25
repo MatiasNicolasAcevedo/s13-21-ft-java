@@ -39,9 +39,7 @@ src/main/java/org/nocountry/walam/main/
   auth/        login/registro, JwtService, JwtAuthenticationFilter
   config/      SecurityConfig, CorsConfig, ApplicationConfig, GlobalExceptionHandler
   controller/  REST (users, transactions, cards, account) + requests
-  email/       envío de mails (Thymeleaf en resources/templates/)
-  googleauth/  2FA TOTP (código suelto, sin uso)
-  model/       entity/, dto/, repository/, mapper/
+  model/       entity/, dto/, repository/
   service/     interfaces + impl/
   utils/       generación de números de cuenta y tarjeta
 src/main/resources/application.yaml
