@@ -56,6 +56,14 @@ class ApiSecurityTest extends IntegrationTest {
         assertThat(response.json().get("instance").asString()).endsWith(path.substring(path.lastIndexOf('/')).replaceAll("\\?.*", ""));
     }
 
+    /** Leer YAML es mucho más caro que leer JSON: sin sesión, alcanzaría para saturar el servidor. */
+    @Test
+    void soloSeAceptaJson() {
+        String body = "username: ana\npassword: " + PASSWORD;
+
+        assertProblem(send("POST", "/auth/login", body, null, Map.of("Content-Type", "application/yaml")), 415);
+    }
+
     @Test
     void elPerfil_noIncluyeLaClave() {
         assertThat(get("/api/v1/me", registerUser().token()).body()).doesNotContainIgnoringCase("password").doesNotContain("$2a$");
