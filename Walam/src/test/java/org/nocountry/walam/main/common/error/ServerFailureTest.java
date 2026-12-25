@@ -7,7 +7,7 @@ import org.nocountry.walam.main.model.entity.User;
 import org.nocountry.walam.main.model.repository.UserRepository;
 import org.nocountry.walam.main.support.IntegrationTest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataAccessResourceFailureException;
 
 import java.util.Map;
@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 /** Con la base caída la API responde 500: nunca se confunde con una sesión vencida. */
 class ServerFailureTest extends IntegrationTest {
 
-    @MockBean
+    @MockitoBean
     private UserRepository userRepository;
 
     @Autowired
@@ -46,6 +46,6 @@ class ServerFailureTest extends IntegrationTest {
         Response response = get("/api/v1/users", token);
 
         assertProblem(response, 500);
-        assertThat(response.json().get("instance").asText()).isEqualTo("/api/v1/users");
+        assertThat(response.json().get("instance").asString()).isEqualTo("/api/v1/users");
     }
 }

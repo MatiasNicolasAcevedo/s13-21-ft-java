@@ -37,15 +37,8 @@ public class ApplicationConfig {
     @Bean
     public AuthenticationProvider authenticationProvider(){
 
-        // DaoAuthenticationProvider, se encarga de autenticar a los usuarios consultando una base de datos.
-        DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-
-        /**
-         *  setUserDetailsService(), espera un objeto que implemente la interfaz UserDetailsService.
-         *  La implementación de esta interfaz define cómo Spring Security accederá
-         *  y cargará los detalles del usuario cuando se realice un intento de autenticación.
-         **/
-        authenticationProvider.setUserDetailsService(userDetailService());
+        // Autentica contra la base de datos: el UserDetailsService define cómo se carga cada usuario.
+        DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(userDetailService());
 
         /**
          * Establece el codificador de contraseñas para el proveedor de autenticación (DaoAuthenticationProvider).

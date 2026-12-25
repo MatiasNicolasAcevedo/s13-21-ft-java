@@ -1,6 +1,6 @@
 package org.nocountry.walam.main.user;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -23,9 +23,9 @@ class ProfileTest extends IntegrationTest {
         assertThat(send("PUT", "/api/v1/user-update", profile, ana.token()).status()).isEqualTo(200);
 
         JsonNode me = me(ana.token());
-        assertThat(me.get("firstName").asText()).isEqualTo("Ana");
-        assertThat(me.get("noIdentidad").asText()).isEqualTo(profile.get("noIdentidad"));
-        assertThat(me.get("country").asText()).isEqualTo("Argentina");
+        assertThat(me.get("firstName").asString()).isEqualTo("Ana");
+        assertThat(me.get("noIdentidad").asString()).isEqualTo(profile.get("noIdentidad"));
+        assertThat(me.get("country").asString()).isEqualTo("Argentina");
     }
 
     @Test
@@ -54,7 +54,7 @@ class ProfileTest extends IntegrationTest {
         Response response = send("PUT", "/api/v1/user-update", profile, registerUser().token());
 
         assertProblem(response, 400);
-        assertThat(response.json().get("errors").fieldNames()).toIterable().containsExactly(field);
+        assertThat(response.json().get("errors").propertyNames()).containsExactly(field);
     }
 
     private static Map<String, Object> profile() {

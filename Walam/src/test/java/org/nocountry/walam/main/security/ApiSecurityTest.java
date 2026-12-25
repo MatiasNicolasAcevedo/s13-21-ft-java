@@ -51,8 +51,8 @@ class ApiSecurityTest extends IntegrationTest {
         Response response = send(method, path, null, registerUser().token());
 
         assertProblem(response, status);
-        assertThat(response.json().get("detail").asText()).endsWith(".").matches(".*(pedido|dirección|operación).*");
-        assertThat(response.json().get("instance").asText()).endsWith(path.substring(path.lastIndexOf('/')));
+        assertThat(response.json().get("detail").asString()).endsWith(".").matches(".*(pedido|dirección|operación).*");
+        assertThat(response.json().get("instance").asString()).endsWith(path.substring(path.lastIndexOf('/')));
     }
 
     @Test

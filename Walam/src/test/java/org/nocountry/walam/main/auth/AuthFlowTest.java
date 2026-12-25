@@ -1,6 +1,6 @@
 package org.nocountry.walam.main.auth;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -24,11 +24,11 @@ class AuthFlowTest extends IntegrationTest {
         Response response = post("/auth/register", credentials(username), null);
 
         assertThat(response.status()).isEqualTo(200);
-        JsonNode me = me(response.json().get("token").asText());
-        assertThat(me.get("username").asText()).isEqualTo(username);
-        assertThat(me.get("alias").asText()).matches("[a-z]+\\.[a-z]+\\.eco");
-        assertThat(me.at("/account/numberAccount").asText()).matches("WL\\d{8}");
-        assertThat(me.at("/account/cvu").asText()).matches("\\d+");
+        JsonNode me = me(response.json().get("token").asString());
+        assertThat(me.get("username").asString()).isEqualTo(username);
+        assertThat(me.get("alias").asString()).matches("[a-z]+\\.[a-z]+\\.eco");
+        assertThat(me.at("/account/numberAccount").asString()).matches("WL\\d{8}");
+        assertThat(me.at("/account/cvu").asString()).matches("\\d+");
         assertThat(me.at("/account/balance").asDouble()).isZero();
         assertThat(me.at("/account/transactions")).isEmpty();
     }
@@ -45,7 +45,7 @@ class AuthFlowTest extends IntegrationTest {
         Response response = post("/auth/login", Map.of("username", user.username(), "password", PASSWORD), null);
 
         assertThat(response.status()).isEqualTo(200);
-        assertThat(me(response.json().get("token").asText()).get("username").asText()).isEqualTo(user.username());
+        assertThat(me(response.json().get("token").asString()).get("username").asString()).isEqualTo(user.username());
     }
 
     @Test
@@ -60,7 +60,7 @@ class AuthFlowTest extends IntegrationTest {
         Response response = post("/auth/register", "{}", null);
 
         assertProblem(response, 400);
-        assertThat(response.json().get("errors").fieldNames()).toIterable()
+        assertThat(response.json().get("errors").propertyNames())
                 .containsExactlyInAnyOrder("username", "email", "password");
     }
 
@@ -75,7 +75,7 @@ class AuthFlowTest extends IntegrationTest {
         Response response = post("/auth/register", body, null);
 
         assertProblem(response, 400);
-        assertThat(response.json().get("errors").fieldNames()).toIterable().containsExactly(field);
+        assertThat(response.json().get("errors").propertyNames()).containsExactly(field);
     }
 
     @Test
