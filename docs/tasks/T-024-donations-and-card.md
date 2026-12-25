@@ -1,5 +1,5 @@
 # T-024 · Add donations with impact, a manageable card and QR payment requests
-- Estado: En revisión · Etapa: 2 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 2 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-024-donations-and-card` (desde `develop` actualizado) · Depende de: T-023 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 

@@ -9,7 +9,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 |---|---|
 | `Walam/` | API Spring Boot + JWT + PostgreSQL → [Walam/AGENTS.md](Walam/AGENTS.md) |
 | `Walam_Front/` | SPA React + Vite → [Walam_Front/AGENTS.md](Walam_Front/AGENTS.md) |
-| `scripts/` | `verify.sh` (control de calidad), `dev.sh` (entorno local) |
+| `scripts/` | `verify.sh` (control de calidad), `dev.sh` (entorno local), `seed-demo.sh` (cuentas de demo) |
 | `docs/` | STATUS · BACKLOG · ROADMAP · `tasks/` · `specs/` · `adr/` · `agents/` |
 
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
@@ -24,6 +24,7 @@ Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibern
 | Solo la DB | `docker compose up -d --wait` |
 | Todo en contenedores | `docker compose --profile app up -d --build --wait` · apagar: `docker compose --profile app down -v` |
 | Desarrollo | `./scripts/dev.sh` (`Ctrl+C` corta; `--down` apaga la DB) |
+| Cuentas de demo (`demo`, `demo2` / `Demo1234!`) | `./scripts/seed-demo.sh`; `dev.sh` lo corre solo |
 | **Gate** | `./scripts/verify.sh` (o `--server` / `--client`); logs en `.verify-logs/` |
 | Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
 | Un test de front | `cd Walam_Front && npx vitest run src/test/wallet.test.jsx` |

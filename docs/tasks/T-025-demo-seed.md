@@ -1,5 +1,5 @@
 # T-025 · Seed a believable demo account
-- Estado: Lista · Etapa: 2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: En revisión · Etapa: 2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-025-demo-seed` (desde `develop` actualizado) · Depende de: T-024 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
@@ -15,11 +15,13 @@ Un comando deja dos cuentas con un mes de actividad creíble.
 - **No incluye:** datos de demo en producción.
 
 ## Criterios de aceptación
-- [ ] Correrlo dos veces no duplica nada
-- [ ] README actualizado con los usuarios de demo
+- [x] Correrlo dos veces no duplica nada
+- [x] README actualizado con los usuarios de demo
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Las operaciones están en `scripts/demo-movements.tsv` y se crean por la API. Cada una lleva una clave fija: al repetir, la API devuelve el mismo comprobante.
+- La API pone la fecha del momento, así que las fechas se reparten después en la base. Al repetir se acercan a hoy, y la demo nunca queda vieja.
+- Usa la base del compose y `localhost:8080`, sin opción de apuntar a otro lado: no puede correr contra producción.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Pendientes → …
+- PR: #12 · Qué cambió: dos cuentas de demo con 26 operaciones en 44 días · Pendientes → ninguno

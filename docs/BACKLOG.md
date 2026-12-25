@@ -4,15 +4,9 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-024 · Add donations, a manageable card and QR payment requests · PR #11 → [tarea](tasks/T-024-donations-and-card.md)
+- T-025 · Seed a believable demo account · PR #12 → [tarea](tasks/T-025-demo-seed.md)
 
 ## ✅ Cola
-
-**Etapa 1 · Segura y verificable**
-
-**Etapa 2 · Una billetera creíble**
-
-- T-025 · S · Seed a believable demo account → [tarea](tasks/T-025-demo-seed.md)
 
 **Etapa 3 · Diseño nuevo**
 
@@ -51,6 +45,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-024 · Add donations, a manageable card and QR payment requests · PR #11 → [tarea](tasks/T-024-donations-and-card.md)
 - T-023 · Model wallet movements properly · PR #10 → [tarea](tasks/T-023-wallet-movements.md)
 - T-022 · Upgrade to Java 21 and Spring Boot 4 · PR #9 → [tarea](tasks/T-022-spring-boot-4.md)
 - T-011 · Version the schema and store money as decimals · PR #8 → [tarea](tasks/T-011-flyway-baseline.md)

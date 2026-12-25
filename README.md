@@ -101,6 +101,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/actuator/health
 
 **Resultado esperado:** `200`. Front en http://localhost:5173 · Swagger en http://localhost:8080/swagger-ui/index.html.
 
+Con la app arriba, `./scripts/seed-demo.sh` carga dos cuentas de demo: `demo` y `demo2`, contraseña `Demo1234!`.
+
 Apagar y borrar los datos:
 
 ```bash
@@ -109,7 +111,7 @@ docker compose --profile app down -v
 
 ### Opción B · Desarrollo (DB en contenedor, back y front locales)
 
-**Inicio rápido** (hace los pasos 3 a 7 y crea el usuario demo; `Ctrl+C` corta back y front):
+**Inicio rápido** (hace los pasos 3 a 7 y carga las cuentas de demo; `Ctrl+C` corta back y front):
 
 ```bash
 ./scripts/dev.sh
@@ -153,14 +155,16 @@ docker compose --profile app down -v
    cd Walam_Front && npm ci && npm run dev
    ```
    Resultado esperado: `Local: http://localhost:5173/`.
-7. **Crear el usuario de prueba e iniciar sesión** (una sola vez: los datos se conservan al reiniciar).
+7. **Cargar las cuentas de demo** (repetible: no duplica nada y acerca las fechas a hoy).
    ```bash
-   curl -s -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"demo","password":"Demo1234!","email":"demo@example.com"}'
+   ./scripts/seed-demo.sh
    ```
-   ```bash
-   curl -s -X POST http://localhost:8080/auth/login -H 'Content-Type: application/json' -d '{"username":"demo","password":"Demo1234!"}'
-   ```
-   Resultado esperado: ambos devuelven `{"token":"eyJ..."}`.
+   Resultado esperado: `✅ cuentas de demo listas`. Entrá con cualquiera de las dos; la contraseña es `Demo1234!`:
+
+   | Usuario | Quién es | Alias para transferirle |
+   |---|---|---|
+   | `demo` | Sofía Ledesma, con tarjeta y donaciones | `sofia.ledesma.eco` |
+   | `demo2` | Tomás Rivas | `tomas.rivas.eco` |
 8. **Verificar todo** (build + lint + tests).
    ```bash
    ./scripts/verify.sh

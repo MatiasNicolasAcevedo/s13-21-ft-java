@@ -38,7 +38,7 @@ Necesitás un PostgreSQL 14+ propio: creá la base y el usuario (`createdb walam
 - Front: React DevTools + pestaña Network (fijate a qué host van las llamadas).
 
 ## Resetear datos
-Los datos se conservan entre arranques. Para empezar de cero: `docker compose down -v && docker compose up -d --wait`. Usuario demo: `./scripts/dev.sh` lo crea; a mano, ver el paso 7 del README.
+Los datos se conservan entre arranques. Para empezar de cero: `docker compose down -v && docker compose up -d --wait`. Cuentas de demo (`demo` y `demo2`): las carga `./scripts/dev.sh`; a mano, `./scripts/seed-demo.sh`.
 
 ## Agentes
 Claude Code lee `CLAUDE.md` → `AGENTS.md`; Junie y AI Assistant, sus punteros en `.junie/` y `.aiassistant/`. Permisos de Claude Code en `.claude/settings.json`. Frase de arranque: «Leé `AGENTS.md` y seguí la cola».
