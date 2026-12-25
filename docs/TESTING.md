@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-25: back **99 tests**, **82 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
+Medido el 2026-12-25: back **99 tests**, **82 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. Front: **39 tests**, **97 %** de líneas. Las pruebas de punta a punta llegan con T-030.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |
@@ -15,7 +15,7 @@ Medido el 2026-12-25: back **99 tests**, **82 %** de líneas. Punto de partida (
 | Front · cobertura | v8 (Vitest) | trinquete |
 | E2E | **Playwright** (desktop + mobile, trazas y screenshots en fallos) | pocos smoke de flujos críticos |
 
-Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)). Falta: front [T-021](tasks/T-021-front-toolchain.md) · E2E [T-030](tasks/T-030-e2e-and-accessibility.md).
+Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/T-021-front-toolchain.md)). Falta: E2E [T-030](tasks/T-030-e2e-and-accessibility.md).
 
 ## 2. Qué testear y qué no
 - **Sí:** reglas de negocio, validaciones, permisos (con y sin token, dueño vs. otro usuario), contratos de API (status + cuerpo), estados de UI (cargando/error/vacío), bugs corregidos.
@@ -23,10 +23,10 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)). Falta: front [T-021](t
 
 ## 3. Convenciones
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.
-- Front: `*.test.jsx` junto al componente (`src/Routes/Login/Presentation/LoginInfo.test.jsx`).
+- Front: los recorridos van en `src/test/` y abren la app completa en una ruta con `renderApp(ruta)`; la API la simula MSW (`src/test/server.js`). La lógica suelta se testea al lado (`src/services/apiClient.test.js`). Se busca por rol o etiqueta, como lo ve el usuario.
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
-- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `transaction/TransactionFlowTest.java`, sobre la base común `support/IntegrationTest.java`. T-021 agrega el de componente y T-030 el E2E.
-- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front (después de T-021) `cd Walam_Front && npx vitest run ruta/al/archivo.test.jsx`.
+- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `transaction/TransactionFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/wallet.test.jsx` y `src/services/apiClient.test.js`. T-030 agrega el E2E.
+- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/wallet.test.jsx`.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.
@@ -36,7 +36,7 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)). Falta: front [T-021](t
 5. Tests deterministas: sin depender del orden, la hora (`Clock` inyectable), la red ni datos compartidos entre tests.
 
 ## 5. Cobertura como trinquete
-Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral del back: **82 % de líneas** (T-002), en `Walam/pom.xml`; el código que genera Lombok no se cuenta. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
+Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral del back: **82 % de líneas** (T-002), en `Walam/pom.xml`; el código que genera Lombok no se cuenta. Umbral del front: **97 % de líneas** (T-021), en `Walam_Front/vite.config.js`. Los dos los controla `verify.sh`. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
 
 ## 6. Opcional
 Mutation testing puntual en auditorías: PIT (`org.pitest:pitest-maven`) en `service/impl` y Stryker en el front.

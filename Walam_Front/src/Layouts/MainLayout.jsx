@@ -1,6 +1,5 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 
-import '../index.css'
 
 const MainLayout = () => {
   return (
@@ -10,8 +9,8 @@ const MainLayout = () => {
     justify-self-center
     items-center
     grid-cols-1
-    grid-rows-[1fr,auto,1fr]
-    lg:grid-rows-[1r,auto,1fr]'
+    grid-rows-[1fr_auto_1fr]
+    lg:grid-rows-[1r_auto_1fr]'
     >
       <main className='row-start-2'>
         <Outlet />

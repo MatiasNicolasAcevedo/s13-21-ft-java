@@ -1,5 +1,5 @@
 # T-002 · Lock down the API and return correct errors
-- Estado: En revisión · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `fix/T-002-lock-down-api` (desde `develop` actualizado) · Depende de: T-006 · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 

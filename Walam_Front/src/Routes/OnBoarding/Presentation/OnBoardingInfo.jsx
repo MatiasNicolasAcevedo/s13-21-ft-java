@@ -1,16 +1,15 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { IoIosApps, IoIosCloseCircle, IoLogoLinkedin, IoLogoGithub, IoLogoFacebook, IoLogoInstagram, IoLogoYoutube } from 'react-icons/io'
 import { FaGooglePlay, FaApple } from 'react-icons/fa'
 
 const OnBoardingInfo = () => {
-  const [openNav, setOpenNav] = React.useState(false)
+  const [openNav, setOpenNav] = useState(false)
 
-  React.useEffect(() => {
-    window.addEventListener(
-      'resize',
-      () => window.innerWidth >= 960 && setOpenNav(false)
-    )
+  useEffect(() => {
+    const closeOnDesktop = () => window.innerWidth >= 960 && setOpenNav(false)
+    window.addEventListener('resize', closeOnDesktop)
+    return () => window.removeEventListener('resize', closeOnDesktop)
   }, [])
 
   const navList = (
@@ -31,7 +30,7 @@ const OnBoardingInfo = () => {
     <div className='bg-[#222121] h-full w-full pt-[50px] lg:bg-OnBoarding-bgImage lg:bg-OnBoarding-bgPosition lg:bg-no-repeat scroll-smooth'>
 
       <header className='sticky top-0 h-[90px] shadow-md '>
-        <nav className='z-10  max-w-full rounded-none px-8 py-[14px] backdrop-blur bg-[#1E1E1E99]'>
+        <nav className='z-10  max-w-full rounded-none px-8 py-[14px] backdrop-blur-sm bg-[#1E1E1E99]'>
           <div className='h-[62px] flex items-center justify-between text-blue-gray-900'>
             <a href='#home' className='mr-4 ml-10 cursor-pointer py-1.5 '>
               <img src='/img/Logox2.png' alt='Logo EcoPay' width={200} />
@@ -39,8 +38,8 @@ const OnBoardingInfo = () => {
             <div className='flex items-center gap-4'>
               <div className='mr-4 hidden lg:block'>{navList}</div>
               <div className='flex items-center gap-x-2 text-center'>
-                <Link to='/Register' className='text-base bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow hidden lg:inline-block'> Registrarse</Link>
-                <Link to='/Login' className='text-base bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow hidden lg:inline-block'> Iniciar sesión</Link>
+                <Link to='/Register' className='text-base bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm hidden lg:inline-block'> Registrarse</Link>
+                <Link to='/Login' className='text-base bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm hidden lg:inline-block'> Iniciar sesión</Link>
               </div>
               <button
                 className='ml-auto h-6 w-6 text-inherit hover:bg-transparent focus:bg-transparent active:bg-transparent lg:hidden'
@@ -53,8 +52,8 @@ const OnBoardingInfo = () => {
           <nav className={openNav ? 'flex flex-col items-center w-full h-[180px]' : 'hidden'}>
             {navList}
             <div className='flex items-center gap-x-2 text-center'>
-              <Link to='/Register' className='text-sm bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow'> Registrarse</Link>
-              <Link to='/Login' className='text-sm bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow'> Iniciar sesión</Link>
+              <Link to='/Register' className='text-sm bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm'> Registrarse</Link>
+              <Link to='/Login' className='text-sm bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm'> Iniciar sesión</Link>
             </div>
           </nav>
         </nav>
@@ -64,7 +63,7 @@ const OnBoardingInfo = () => {
 
         <div id='home' className='h-[710px] pt-[150px] pb-[200px] px-[20px] lg:pl-[22%] flex flex-col text-center lg:text-left'>
           <p className='text-5xl'>La primer</p>
-          <p className='py-3 text-8xl bg-gradient-to-r from-[#B2FA5B] to-[#3BC53F] inline-block text-transparent bg-clip-text'>Green FinTech</p>
+          <p className='py-3 text-8xl bg-linear-to-r from-[#B2FA5B] to-[#3BC53F] inline-block text-transparent bg-clip-text'>Green FinTech</p>
           <p className='text-5xl'>de Latinoamérica</p>
         </div>
 
@@ -111,8 +110,8 @@ const OnBoardingInfo = () => {
         <div className='flex flex-col justify-evenly items-center py-10 w-[400px] '>
           <p className='text-xl'>Descargate la última versión de la app</p>
           <div className='flex flex-wrap justify-between items-center pt-4'>
-            <div className='p-2'><Link to='/' className='text-base bg-transparent py-2 px-6 rounded-lg border-2 border-white shadow flex items-center'><FaGooglePlay className='inline-block w-[25px] h-[25px] pr-2' /> Google Play</Link></div>
-            <div className='p-2'><Link to='/' className='text-base bg-[#1B1B1B9C] py-2 px-6 rounded-lg border-2 border-white shadow flex items-center'><FaApple className='inline-block w-[25px] h-[25px] pr-2' /> App Store</Link></div>
+            <div className='p-2'><Link to='/' className='text-base bg-transparent py-2 px-6 rounded-lg border-2 border-white shadow-sm flex items-center'><FaGooglePlay className='inline-block w-[25px] h-[25px] pr-2' /> Google Play</Link></div>
+            <div className='p-2'><Link to='/' className='text-base bg-[#1B1B1B9C] py-2 px-6 rounded-lg border-2 border-white shadow-sm flex items-center'><FaApple className='inline-block w-[25px] h-[25px] pr-2' /> App Store</Link></div>
           </div>
         </div>
 

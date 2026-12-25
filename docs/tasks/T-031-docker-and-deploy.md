@@ -12,6 +12,7 @@ Un comando levanta todo desde un clon limpio, y hay una guía para desplegarlo.
 ## Alcance
 - Imágenes vigentes, en capas, sin root y con health; nginx con cabeceras, compresión y caché.
 - `compose` espera a que cada servicio esté sano. Guía de despliegue con variables y límites.
+- `VITE_API_URL` se fija al construir: documentar cómo configurarla donde se publique el front.
 - **No incluye:** contratar o publicar un back: es decisión del dueño.
 
 ## Criterios de aceptación

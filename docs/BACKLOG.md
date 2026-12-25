@@ -4,12 +4,11 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-002 · Lock down the API and return correct errors · PR #6 → [tarea](tasks/T-002-lock-down-api.md)
+- T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
 
 ## ✅ Cola
 
 **Etapa 1 · Segura y verificable**
-- T-021 · L · Rebuild the front toolchain and API client → [tarea](tasks/T-021-front-toolchain.md)
 
 **Etapa 2 · Una billetera creíble**
 
@@ -41,6 +40,7 @@
 ## 📥 Backlog (sin refinar)
 - Recuperar contraseña por mail, con un servidor de correo local en compose
 - `Ana` y `ana` se pueden registrar como usuarios distintos
+- Un login con un carácter nulo (`\u0000`) en el usuario da 500; debería dar 400
 - Límite de intentos de login (antes de publicar el back)
 - E2E en Firefox y WebKit
 - TypeScript en el front
@@ -55,6 +55,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-002 · Lock down the API and return correct errors · PR #6
 - T-006 · Set up backend test infrastructure · PR #5
 - T-001 · Remove leaked secrets and dead modules · PR #4
 - T-019 · Plan the portfolio closeout · PR #3
