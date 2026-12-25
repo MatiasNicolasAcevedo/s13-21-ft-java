@@ -29,7 +29,7 @@ API REST de EcoPay: autenticación JWT, cuentas, transacciones y usuarios sobre 
 | Build + tests (gate del back) | `../scripts/verify.sh --server` |
 | Build + tests a mano | `./mvnw -B clean verify` (con Docker corriendo) |
 | Un test | `./mvnw -B test -Dtest=WalamApplicationTests#contextLoads` |
-| Cobertura (sin tocar el pom) | `./mvnw -B clean org.jacoco:jacoco-maven-plugin:0.8.15:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.15:report` → `target/site/jacoco/index.html` |
+| Cobertura | `./mvnw -B clean verify` → `target/site/jacoco/index.html` |
 | Imagen Docker | `docker build -t walam-server .` (la usa Render y el compose; ⚠️ en el bootstrap se verificó con el CA del proxy inyectado) |
 | Windows | `mvnw.cmd` en lugar de `./mvnw` |
 

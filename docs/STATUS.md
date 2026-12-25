@@ -11,7 +11,7 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ❌ | 2026-12-25: back ✅ 36 tests · front ❌ lint, 64 problemas (T-021) |
+| `verify.sh` | ❌ | 2026-12-25: back ✅ 41 tests · front ❌ lint, 64 problemas (T-021) |
 | Seguridad | 🔴 | API pública (T-002) y credenciales viejas sin revocar en el historial (T-015). El código ya no las tiene, salvo la clave web de Firebase, que sale con T-021 |
 | Uso en local | 🔴 | el front llama a producción (T-021) |
 | Tests | 🟡 | back: 60 % de líneas, con registro, login, depósito, extracción y transferencia; front y punta a punta, ninguno (T-021, T-030) |

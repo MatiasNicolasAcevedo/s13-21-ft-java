@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-25: back **36 tests**, **60 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
+Medido el 2026-12-25: back **41 tests**, **60 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |

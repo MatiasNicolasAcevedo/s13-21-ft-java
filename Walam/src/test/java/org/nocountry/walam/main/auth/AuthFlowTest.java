@@ -2,9 +2,11 @@ package org.nocountry.walam.main.auth;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
+import org.nocountry.walam.main.auth.service.AuthService;
 import org.nocountry.walam.main.support.IntegrationTest;
 
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -25,6 +27,11 @@ class AuthFlowTest extends IntegrationTest {
         assertThat(me.at("/account/cvu").asText()).matches("\\d+");
         assertThat(me.at("/account/balance").asDouble()).isZero();
         assertThat(me.at("/account/transactions")).isEmpty();
+    }
+
+    @Test
+    void alias_nuncaSuperaElLargoDeLaColumna() {
+        assertThat(Stream.generate(AuthService::generateAlias).limit(50_000)).allMatch(alias -> alias.length() <= 25);
     }
 
     @Test

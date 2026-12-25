@@ -76,6 +76,8 @@ class TransactionFlowTest extends IntegrationTest {
         assertThat(response.status()).isEqualTo(200);
         assertThat(balance(ana)).isEqualTo(60);
         assertThat(balance(beto)).isEqualTo(40);
+        assertThat(movements(ana)).extracting(m -> m.get("type").asText() + " " + m.get("amount").asDouble())
+                .containsExactlyInAnyOrder("DEPOSIT 100.0", "WITHDRAW 40.0");
         assertThat(movements(beto)).hasSize(1);
         assertThat(movements(beto).get(0).get("type").asText()).isEqualTo("DEPOSIT");
     }
@@ -137,6 +139,20 @@ class TransactionFlowTest extends IntegrationTest {
         assertThat(response.status()).isEqualTo(400);
         assertThat(response.json().get("errors")).hasSize(1);
         assertThat(balance(ana)).isZero();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "-5", "null"})
+    void transferencia_conImporteInvalido_seRechazaSinTocarNada(String amount) {
+        deposit(ana, 10);
+        deposit(beto, 10);
+
+        Response response = post("/api/v1/transfer",
+                "{\"destinyAccount\":\"" + beto.account() + "\",\"amount\":" + amount + "}", ana.token());
+
+        assertThat(response.status()).isEqualTo(400);
+        assertThat(balance(ana)).isEqualTo(10);
+        assertThat(balance(beto)).isEqualTo(10);
     }
 
     private Response deposit(TestUser user, double amount) {
