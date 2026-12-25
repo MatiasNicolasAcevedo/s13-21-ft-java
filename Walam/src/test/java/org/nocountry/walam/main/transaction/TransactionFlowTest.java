@@ -1,6 +1,6 @@
 package org.nocountry.walam.main.transaction;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,7 +32,7 @@ class TransactionFlowTest extends IntegrationTest {
         assertThat(balance(ana)).isEqualTo(100.5);
         JsonNode movements = movements(ana);
         assertThat(movements).hasSize(1);
-        assertThat(movements.get(0).get("type").asText()).isEqualTo("DEPOSIT");
+        assertThat(movements.get(0).get("type").asString()).isEqualTo("DEPOSIT");
         assertThat(movements.get(0).get("amount").asDouble()).isEqualTo(100.5);
     }
 
@@ -44,7 +44,7 @@ class TransactionFlowTest extends IntegrationTest {
 
         assertThat(response.status()).isEqualTo(200);
         assertThat(balance(ana)).isEqualTo(70);
-        assertThat(movements(ana)).extracting(m -> m.get("type").asText()).containsExactlyInAnyOrder("DEPOSIT", "WITHDRAW");
+        assertThat(movements(ana)).extracting(m -> m.get("type").asString()).containsExactlyInAnyOrder("DEPOSIT", "WITHDRAW");
     }
 
     @Test
@@ -76,10 +76,10 @@ class TransactionFlowTest extends IntegrationTest {
         assertThat(response.status()).isEqualTo(200);
         assertThat(balance(ana)).isEqualTo(60);
         assertThat(balance(beto)).isEqualTo(40);
-        assertThat(movements(ana)).extracting(m -> m.get("type").asText() + " " + m.get("amount").asDouble())
+        assertThat(movements(ana)).extracting(m -> m.get("type").asString() + " " + m.get("amount").asDouble())
                 .containsExactlyInAnyOrder("DEPOSIT 100.0", "WITHDRAW 40.0");
         assertThat(movements(beto)).hasSize(1);
-        assertThat(movements(beto).get(0).get("type").asText()).isEqualTo("DEPOSIT");
+        assertThat(movements(beto).get(0).get("type").asString()).isEqualTo("DEPOSIT");
     }
 
     @Test
@@ -139,7 +139,7 @@ class TransactionFlowTest extends IntegrationTest {
         Response response = post("/api/v1/" + operation, "{\"amount\":" + amount + "}", ana.token());
 
         assertProblem(response, 400);
-        assertThat(response.json().get("errors").fieldNames()).toIterable().containsExactly("amount");
+        assertThat(response.json().get("errors").propertyNames()).containsExactly("amount");
         assertThat(balance(ana)).isZero();
     }
 

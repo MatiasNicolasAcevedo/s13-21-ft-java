@@ -51,8 +51,16 @@ class ApiSecurityTest extends IntegrationTest {
         Response response = send(method, path, null, registerUser().token());
 
         assertProblem(response, status);
-        assertThat(response.json().get("detail").asText()).endsWith(".").matches(".*(pedido|dirección|operación).*");
-        assertThat(response.json().get("instance").asText()).endsWith(path.substring(path.lastIndexOf('/')));
+        assertThat(response.json().get("detail").asString()).endsWith(".").matches(".*(pedido|dirección|operación).*");
+        assertThat(response.json().get("instance").asString()).endsWith(path.substring(path.lastIndexOf('/')));
+    }
+
+    /** Leer YAML es mucho más caro que leer JSON: sin sesión, alcanzaría para saturar el servidor. */
+    @Test
+    void soloSeAceptaJson() {
+        String body = "username: ana\npassword: " + PASSWORD;
+
+        assertProblem(send("POST", "/auth/login", body, null, Map.of("Content-Type", "application/yaml")), 415);
     }
 
     @Test

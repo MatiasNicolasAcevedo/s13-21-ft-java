@@ -29,7 +29,7 @@ Necesitás un PostgreSQL 14+ propio: creá la base y el usuario (`createdb walam
 | Front (compose) | 5173 → 80 (nginx) | editar `ports` del servicio `client` |
 
 ## IDE
-- **IntelliJ IDEA:** abrí la **raíz** del repo; importá `Walam/pom.xml` como proyecto Maven (o "Add as Maven project"). SDK: Temurin 17. Activá *annotation processing* (Lombok). Run config: `WalamApplication` con *Working directory* = `$MODULE_WORKING_DIR$` (`Walam/`) para que lea `Walam/.env`.
+- **IntelliJ IDEA:** abrí la **raíz** del repo; importá `Walam/pom.xml` como proyecto Maven (o "Add as Maven project"). SDK: Temurin 21. Activá *annotation processing* (Lombok). Run config: `WalamApplication` con *Working directory* = `$MODULE_WORKING_DIR$` (`Walam/`) para que lea `Walam/.env`.
 - **VS Code:** extensiones "Extension Pack for Java", "Spring Boot Extension Pack", "ESLint", "Tailwind CSS IntelliSense".
 
 ## Debugging

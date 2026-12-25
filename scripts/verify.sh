@@ -37,7 +37,7 @@ verify_server() {
     FAIL=1
     if grep -q 'COMPILATION ERROR\|release version\|invalid target release' "$log"; then
       SUMMARY+=("server: ❌ build [JDK $jdk] → $(grep -m1 -E 'ERROR.*(release|\.java)' "$log" | cut -c1-160)")
-      echo "  Pista: el proyecto pide Java 17+ (pom.xml). Probá 'sdk env install' en la raíz." >&2
+      echo "  Pista: el proyecto pide Java 21 o posterior (pom.xml). Probá 'sdk env install' en la raíz." >&2
     elif grep -q 'Coverage checks have not been met' "$log"; then
       SUMMARY+=("server: ❌ cobertura por debajo del umbral → $(grep -m1 'Rule violated' "$log" | cut -c1-160)")
     else

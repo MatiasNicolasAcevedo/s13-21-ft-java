@@ -1,5 +1,5 @@
 # T-011 · Version the schema and store money as decimals
-- Estado: En revisión · Etapa: 2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-011-flyway-baseline` (desde `develop` actualizado) · Depende de: T-002 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 

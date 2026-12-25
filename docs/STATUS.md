@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-25 · T-011, esquema versionado_
+_Actualizado: 2026-12-25 · T-022, Java 21 y Spring Boot 4_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-022](tasks/T-022-spring-boot-4.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-023](tasks/T-023-wallet-movements.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -11,7 +11,7 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ✅ | 2026-12-25: back 107 tests · front lint, build y 40 tests |
+| `verify.sh` | ✅ | 2026-12-25: back 108 tests · front lint, build y 40 tests |
 | Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
 | Uso en local | ✅ | front y back conectados; los datos se conservan al reiniciar |
 | Tests | 🟡 | back: 85 % de líneas; front: 97 %, con sesión, movimientos, tarjeta y perfil; de punta a punta, ninguno (T-030) |

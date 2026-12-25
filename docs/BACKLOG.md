@@ -4,7 +4,7 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-011 · Version the schema and store money as decimals · PR #8 → [tarea](tasks/T-011-flyway-baseline.md)
+- T-022 · Upgrade to Java 21 and Spring Boot 4 · PR #9 → [tarea](tasks/T-022-spring-boot-4.md)
 
 ## ✅ Cola
 
@@ -12,7 +12,6 @@
 
 **Etapa 2 · Una billetera creíble**
 
-- T-022 · M · Upgrade to Java 21 and Spring Boot 4 → [tarea](tasks/T-022-spring-boot-4.md)
 - T-023 · L · Model wallet movements properly → [tarea](tasks/T-023-wallet-movements.md)
 - T-024 · L · Add donations, a manageable card and QR payment requests → [tarea](tasks/T-024-donations-and-card.md)
 - T-025 · S · Seed a believable demo account → [tarea](tasks/T-025-demo-seed.md)
@@ -39,7 +38,7 @@
 ## 📥 Backlog (sin refinar)
 - Recuperar contraseña por mail, con un servidor de correo local en compose
 - `Ana` y `ana` se pueden registrar como usuarios distintos
-- Un login con un carácter nulo (`\u0000`) en el usuario da 500; debería dar 400
+- Un login con un carácter nulo (`\u0000`) en el usuario y un `multipart/form-data` sin `boundary` dan 500; deberían dar 400
 - Límite de intentos de login (antes de publicar el back)
 - E2E en Firefox y WebKit
 - TypeScript en el front
@@ -54,6 +53,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-011 · Version the schema and store money as decimals · PR #8 → [tarea](tasks/T-011-flyway-baseline.md)
 - T-021 · Rebuild the front toolchain and API client · PR #7 → [tarea](tasks/T-021-front-toolchain.md)
 - T-002 · Lock down the API and return correct errors · PR #6
 - T-006 · Set up backend test infrastructure · PR #5

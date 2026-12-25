@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-17-alpine as build
+FROM maven:3.9-eclipse-temurin-21-alpine AS build
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ COPY pom.xml ./
 RUN mvn clean install -DskipTests
 
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 
 VOLUME /tmp
 EXPOSE 8080
