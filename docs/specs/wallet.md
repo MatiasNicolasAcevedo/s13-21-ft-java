@@ -19,20 +19,20 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 ## Criterios de aceptación (→ tests)
 - [ ] Un importe inválido (cero, negativo, más de dos decimales, mayor al saldo) se rechaza con un mensaje que dice cómo seguir, y el saldo no cambia.
 - [ ] La pantalla dice que una operación salió bien solo si el back la confirmó.
-- [ ] Repetir un envío (doble clic, reintento de red) no mueve el dinero dos veces.
+- [x] Repetir un envío (doble clic, reintento de red) no mueve el dinero dos veces.
 - [ ] Nadie puede ver movimientos, tarjeta ni datos de otra cuenta.
-- [ ] Buscar un destinatario muestra solo nombre y alias.
+- [x] Buscar un destinatario muestra solo nombre y alias.
 - [ ] Una tarjeta pausada se ve pausada en todas las pantallas.
 - [ ] La donación aparece en el historial con el nombre del proyecto y suma al impacto.
 - [ ] Un QR vencido o ya pagado lo dice y no cobra.
 
 ## Diseño
-**Movimiento:** `type` (`TOP_UP`, `WITHDRAWAL`, `TRANSFER_OUT`, `TRANSFER_IN`, `DONATION`, `QR_PAYMENT`, `QR_COLLECTION`), `amount` `numeric(19,2)` siempre positivo, `counterparty`, `note`, `receipt` único, `created_at`, `idempotency_key` única por cuenta.
+**Movimiento:** `type` (`TOP_UP`, `WITHDRAWAL`, `TRANSFER_OUT`, `TRANSFER_IN`, `DONATION`, `QR_PAYMENT`, `QR_COLLECTION`), `amount` `numeric(19,2)` siempre positivo, `counterparty` (nombre al momento de operar) y su alias, `note`, `receipt` único por cuenta (los dos lados de una transferencia comparten el número), `created_at`, `idempotency_key` única por cuenta.
 
 | Método y ruta (`/api/v1`) | Para qué |
 |---|---|
 | `GET /me` · `PUT /me` | perfil, alias, CVU y saldo |
-| `POST /movements/top-up` · `/withdrawal` · `/transfer` · `/donation` | operaciones; llevan la cabecera `Idempotency-Key` y devuelven el comprobante |
+| `POST /movements/top-up` · `/withdrawal` (`amount`, `entity`) · `/transfer` (`to`, `amount`, `note`) · `/donation` | operaciones; llevan la cabecera `Idempotency-Key` y devuelven el comprobante |
 | `GET /movements?type=&q=&from=&to=&page=` · `GET /movements/{receipt}` | historial y detalle |
 | `GET /movements/summary?month=` | resumen del mes |
 | `GET /recipients?q=` | destinatario por alias, CVU o cuenta (coincidencia exacta) |
@@ -40,7 +40,7 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 | `POST /card` · `GET /card` · `GET /card/secrets` · `PATCH /card` | tarjeta |
 | `POST /payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | cobro con QR |
 
-Errores en `application/problem+json`: 400 dato inválido, 401 sin sesión, 404 no existe o no es tuyo, 409 repetido o ya pagado, 422 saldo insuficiente.
+Errores en `application/problem+json`: 400 dato inválido, 401 sin sesión, 404 no existe o no es tuyo, 409 repetido, ya pagado o clave usada con otros datos, 422 saldo insuficiente.
 
 **Saldo:** una operación bloquea las cuentas que toca, siempre en orden de `id`, y las guarda junto con sus movimientos en una sola transacción.
 

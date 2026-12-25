@@ -50,7 +50,7 @@ Si agregás o renombrás una variable: actualizá en el **mismo PR** su `.exampl
 Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SETUP.md`, specs y ADR. `docs/audits/` y `docs/archive/` son historia: solo si la tarea los enlaza. No abras lockfiles, `target/`, `node_modules/`, `dist/` ni `.verify-logs/`.
 
 ## 7. Convenciones actuales (no las ideales)
-- Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/TransactionController.java` + `service/impl/TransactionServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
+- Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/MovementController.java` + `service/impl/MovementServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
 - Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Transfer/`. 2 espacios, sin `;` (estilo standard).
 - Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: `src/test/` (recorridos) y `*.test.js` junto a cada servicio.
 

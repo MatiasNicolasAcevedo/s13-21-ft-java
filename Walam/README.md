@@ -39,7 +39,7 @@ src/main/java/org/nocountry/walam/main/
   auth/        login/registro, JwtService, JwtAuthenticationFilter
   config/      SecurityConfig (rutas públicas, CORS), ApplicationConfig
   common/      errores de la API (application/problem+json)
-  controller/  REST (users, transactions, cards) + requests
+  controller/  REST (perfil, movimientos, tarjeta) + requests
   model/       entity/, dto/, repository/
   service/     interfaces + impl/
   utils/       generación de números de cuenta y tarjeta

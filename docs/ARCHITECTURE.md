@@ -58,7 +58,7 @@ Registro (`POST /auth/register`): crea `User` (rol USER, password BCrypt), alias
 erDiagram
   USERS ||--|| ACCOUNT : "account_id"
   USERS ||--o| CARDS : "card_id"
-  ACCOUNT ||--o{ TRANSACTION : "account_id"
+  ACCOUNT ||--o{ MOVEMENT : "account_id"
   USERS {
     int id PK
     string username UK
@@ -74,13 +74,15 @@ erDiagram
     string cvu UK
     numeric balance "19,2 · nunca negativo"
   }
-  TRANSACTION {
-    int id PK
+  MOVEMENT {
+    bigint id PK
+    string type "TOP_UP/WITHDRAWAL/TRANSFER_OUT/TRANSFER_IN/DONATION/QR_…"
     numeric amount "19,2 · mayor que cero"
-    datetime date
-    string type "DEPOSIT/WITHDRAW"
-    string origin_account
-    string destiny_account
+    string counterparty "nombre de la otra parte al operar"
+    string note
+    string receipt "único por cuenta"
+    string idempotency_key "única por cuenta"
+    timestamptz created_at
   }
   CARDS {
     int id PK
@@ -91,14 +93,22 @@ erDiagram
 ```
 El esquema lo define Flyway, en `Walam/src/main/resources/db/migration/`. Hibernate solo comprueba que las entidades coincidan.
 
+## Cómo se mueve el dinero
+1. La cuenta se bloquea (`select … for update`) hasta el final de la transacción. Una transferencia bloquea las dos en una sola consulta, ordenada por id: así dos cruzadas no se traban.
+2. Con la cuenta bloqueada se busca la `Idempotency-Key`. Si ya se usó para la misma operación, se devuelve el comprobante original; si se usó con otros datos, 409.
+3. Se cambia el saldo y se guarda el movimiento, todo junto. Una transferencia deja uno en cada cuenta, con el mismo comprobante.
+
+El front manda la misma clave al reintentar una operación que quedó sin respuesta (`src/services/wallet.js`).
+
 ## Endpoints
 | Método y ruta | Sesión | Pantalla |
 |---|---|---|
 | `POST /auth/register` · `POST /auth/login` | no | Registro, Login |
-| `GET /api/v1/users` (perfil, cuenta, movimientos y tarjeta) | sí | Inicio, CVU, Tarjeta, Historial, Datos |
-| `PUT /api/v1/user-update` | sí | Datos del usuario |
-| `POST /api/v1/deposit` · `/withdraw` · `/transfer` | sí | Cajero, Donaciones, Transferir |
-| `GET /api/v1/transaction/{id}` (solo del dueño) | sí | Detalle del movimiento |
+| `GET /api/v1/me` (perfil, cuenta y tarjeta) · `PUT /api/v1/me` | sí | Inicio, CVU, Tarjeta, Datos |
+| `POST /api/v1/movements/top-up` · `/withdrawal` · `/transfer` | sí | Cajero, Donaciones, Transferir |
+| `GET /api/v1/movements` (filtros `type`, `q`, `from`, `to`; páginas) · `/movements/{receipt}` | sí | Inicio, Historial, Detalle |
+| `GET /api/v1/movements/summary?month=2026-12` | sí | todavía ninguna (T-027) |
+| `GET /api/v1/recipients?q=` (alias, CVU o cuenta exactos) | sí | todavía ninguna (T-027) |
 | `POST /api/v1/card/create` | sí | Inicio |
 | `GET /actuator/health` · `/v3/api-docs` · `/swagger-ui/index.html` | no | — |
 
