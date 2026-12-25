@@ -69,7 +69,7 @@ export default function Register () {
               onSubmit={handleSubmit}
               validationSchema={validationSchema}
             >
-              {({ errors, values }) => (
+              {({ errors, values, isSubmitting }) => (
                 <Form className='rounded-sm pt-6'>
                   <div>
                     <FormInput name='Nombre de usuario' type='text' placeholder='Tu nombre de usuario' errors={errors} id='username' value={values.username} />
@@ -79,7 +79,7 @@ export default function Register () {
                   </div>
                   <div className='flex flex-col justify-center'>
                     <FormError>{error}</FormError>
-                    <FormButton text='Registrarse' />
+                    <FormButton text='Registrarse' disabled={isSubmitting} />
                   </div>
                 </Form>
               )}
