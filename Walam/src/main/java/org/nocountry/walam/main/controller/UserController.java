@@ -20,14 +20,13 @@ public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/users")
+    @GetMapping("/me")
     public UserDTO getProfile(Authentication authentication) {
         return userService.getProfile(authentication.getName());
     }
 
-    @PutMapping("/user-update")
-    public String updateProfile(@Valid @RequestBody UpdateUserDTO request, Authentication authentication) {
-        userService.updateUser(authentication.getName(), request);
-        return "User updated successfully";
+    @PutMapping("/me")
+    public UserDTO updateProfile(@Valid @RequestBody UpdateUserDTO request, Authentication authentication) {
+        return userService.updateUser(authentication.getName(), request);
     }
 }

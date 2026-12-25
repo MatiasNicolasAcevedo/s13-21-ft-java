@@ -21,13 +21,20 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
     Optional<Account> lockByUsername(String username);
 
     /**
-     * Bloquea la cuenta del usuario y la de destino, siempre en orden de id: así dos transferencias
+     * Bloquea la cuenta del usuario y la {@code otherId}, siempre en orden de id: así dos transferencias
      * cruzadas esperan su turno en vez de trabarse.
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
             select a from Account a
-            where a.user.username = :username or a.numberAccount = :numberAccount
+            where a.user.username = :username or a.id = :otherId
             order by a.id""")
-    List<Account> lockForTransfer(String username, String numberAccount);
+    List<Account> lockForTransfer(String username, Integer otherId);
+
+    /** Alias, CVU o número de cuenta, sin distinguir mayúsculas. */
+    @Query("""
+            select new org.nocountry.walam.main.model.repository.RecipientView(a.id, u.firstName, u.lastName, u.alias)
+            from User u join u.account a
+            where u.alias = lower(:query) or a.cvu = :query or a.numberAccount = upper(:query)""")
+    Optional<RecipientView> findRecipient(String query);
 }

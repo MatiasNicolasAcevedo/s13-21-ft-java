@@ -3,6 +3,33 @@ import { clearSession, saveToken } from './session'
 
 const post = (path, body) => request(path, { method: 'POST', body })
 
+const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('')
+
+/** Clave de cada operación que quedó sin respuesta. */
+const unanswered = new Map()
+
+/** Errores con los que la API asegura que no la hizo. Con otros, como un 401, pudo hacerse en un intento anterior. */
+const REJECTED = [400, 404, 409, 422]
+
+/**
+ * Operación que mueve dinero. Si no llegó la respuesta (sin conexión o falla del servidor) puede haberse hecho
+ * igual: al reintentar la misma va la misma clave, y la API devuelve el comprobante sin moverlo otra vez.
+ */
+const operate = async (operation, body) => {
+  const path = `/api/v1/movements/${operation}`
+  const id = path + JSON.stringify(body)
+  const key = unanswered.get(id) ?? newKey()
+  unanswered.set(id, key)
+  try {
+    const receipt = await request(path, { method: 'POST', body, headers: { 'Idempotency-Key': key } })
+    unanswered.delete(id)
+    return receipt
+  } catch (failure) {
+    if (REJECTED.includes(failure.status)) unanswered.delete(id)
+    throw failure
+  }
+}
+
 export const register = ({ username, email, password }) => post('/auth/register', { username, email, password })
 
 export const login = async ({ username, password }) => {
@@ -11,17 +38,21 @@ export const login = async ({ username, password }) => {
   saveToken(token)
 }
 
-/** Datos del usuario con sesión: perfil, cuenta, movimientos y tarjeta. */
-export const getMe = () => request('/api/v1/users')
+/** Datos del usuario con sesión: perfil, cuenta y tarjeta. */
+export const getMe = () => request('/api/v1/me')
 
-export const updateProfile = (profile) => request('/api/v1/user-update', { method: 'PUT', body: profile })
+export const updateProfile = (profile) => request('/api/v1/me', { method: 'PUT', body: profile })
 
-export const deposit = (amount) => post('/api/v1/deposit', { amount })
+export const topUp = (amount, entity) => operate('top-up', { amount, entity })
 
-export const withdraw = (amount) => post('/api/v1/withdraw', { amount })
+export const withdraw = (amount, entity) => operate('withdrawal', { amount, entity })
 
-export const transfer = ({ destinyAccount, amount }) => post('/api/v1/transfer', { destinyAccount, amount })
+/** `to`: alias, CVU o número de cuenta. */
+export const transfer = ({ to, amount, note }) => operate('transfer', { to, amount, note })
 
-export const getTransaction = (id) => request(`/api/v1/transaction/${encodeURIComponent(id)}`)
+/** Página del historial, del más nuevo al más viejo: `{ items, page, totalPages, totalItems }`. */
+export const getMovements = ({ q = '', page = 0 } = {}) => request(`/api/v1/movements?${new URLSearchParams({ q, page })}`)
+
+export const getMovement = (receipt) => request(`/api/v1/movements/${encodeURIComponent(receipt)}`)
 
 export const createCard = () => post('/api/v1/card/create')

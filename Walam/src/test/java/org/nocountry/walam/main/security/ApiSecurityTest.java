@@ -15,8 +15,9 @@ class ApiSecurityTest extends IntegrationTest {
 
     @ParameterizedTest
     @CsvSource({
-            "GET,/api/v1/users", "PUT,/api/v1/user-update", "GET,/api/v1/transaction/1",
-            "POST,/api/v1/deposit", "POST,/api/v1/withdraw", "POST,/api/v1/transfer", "POST,/api/v1/card/create",
+            "GET,/api/v1/me", "PUT,/api/v1/me", "GET,/api/v1/movements",
+            "GET,/api/v1/movements/EP0000000000", "GET,/api/v1/movements/summary", "GET,/api/v1/recipients?q=a",
+            "POST,/api/v1/movements/top-up", "POST,/api/v1/movements/withdrawal", "POST,/api/v1/movements/transfer", "POST,/api/v1/card/create",
             "GET,/api/v1/users-all", "GET,/api/v1/user/1", "GET,/api/v1/transactions",
             "GET,/actuator/env", "GET,/cualquier-cosa", "GET,/error"})
     void sinSesion_todoLoQueNoEsPublicoDa401(String method, String path) {
@@ -28,7 +29,7 @@ class ApiSecurityTest extends IntegrationTest {
 
     @Test
     void conUnTokenInvalido_da401_peroLoPublicoSigueAndando() {
-        assertThat(get("/api/v1/users", "no.es.un-token").status()).isEqualTo(401);
+        assertThat(get("/api/v1/me", "no.es.un-token").status()).isEqualTo(401);
         assertThat(get("/actuator/health", "no.es.un-token").status()).isEqualTo(200);
     }
 
@@ -45,14 +46,14 @@ class ApiSecurityTest extends IntegrationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"GET,/api//v1/users,400", "GET,/api/v1/transaction/abc,400", "GET,/error,404",
-            "DELETE,/api/v1/users,405", "GET,/cualquier-cosa,404"})
+    @CsvSource({"GET,/api//v1/me,400", "GET,/api/v1/movements?page=abc,400", "GET,/error,404",
+            "DELETE,/api/v1/me,405", "GET,/cualquier-cosa,404"})
     void conSesion_unPedidoMalArmadoDiceQuePasaEnEspaniol(String method, String path, int status) {
         Response response = send(method, path, null, registerUser().token());
 
         assertProblem(response, status);
         assertThat(response.json().get("detail").asString()).endsWith(".").matches(".*(pedido|dirección|operación).*");
-        assertThat(response.json().get("instance").asString()).endsWith(path.substring(path.lastIndexOf('/')));
+        assertThat(response.json().get("instance").asString()).endsWith(path.substring(path.lastIndexOf('/')).replaceAll("\\?.*", ""));
     }
 
     /** Leer YAML es mucho más caro que leer JSON: sin sesión, alcanzaría para saturar el servidor. */
@@ -65,22 +66,21 @@ class ApiSecurityTest extends IntegrationTest {
 
     @Test
     void elPerfil_noIncluyeLaClave() {
-        assertThat(get("/api/v1/users", registerUser().token()).body()).doesNotContainIgnoringCase("password").doesNotContain("$2a$");
+        assertThat(get("/api/v1/me", registerUser().token()).body()).doesNotContainIgnoringCase("password").doesNotContain("$2a$");
     }
 
     @Test
     void unMovimiento_soloLoVeSuDuenio() {
         TestUser ana = registerUser();
         TestUser beto = registerUser();
-        post("/api/v1/deposit", Map.of("amount", 10), ana.token());
-        int id = me(ana.token()).at("/account/transactions/0/id").asInt();
+        String path = "/api/v1/movements/" + topUp(ana, 10).json().get("receipt").asString();
 
-        Response own = get("/api/v1/transaction/" + id, ana.token());
+        Response own = get(path, ana.token());
 
         assertThat(own.status()).isEqualTo(200);
         assertThat(own.json().get("amount").asDouble()).isEqualTo(10);
         assertThat(own.json().has("account")).isFalse();
-        assertProblem(get("/api/v1/transaction/" + id, beto.token()), 404);
+        assertProblem(get(path, beto.token()), 404);
     }
 
     @Test

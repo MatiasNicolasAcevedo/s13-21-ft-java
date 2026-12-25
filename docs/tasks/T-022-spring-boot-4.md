@@ -1,5 +1,5 @@
 # T-022 · Upgrade to Java 21 and Spring Boot 4
-- Estado: En revisión · Etapa: 2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 2 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `build/T-022-spring-boot-4` (desde `develop` actualizado) · Depende de: T-011 · Spec/ADR: [ADR 0002](../adr/0002-upgrade-path.md)
 - Revisa: 🧠 sesión nueva
 

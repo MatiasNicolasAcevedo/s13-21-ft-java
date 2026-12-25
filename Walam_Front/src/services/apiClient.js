@@ -19,7 +19,7 @@ export class ApiError extends Error {
  * Único punto de salida a la red. Devuelve el cuerpo de la respuesta y lanza `ApiError` si algo falla.
  * Un 401 en un pedido con sesión significa que venció: la cierra.
  */
-export async function request (path, { method = 'GET', body } = {}) {
+export async function request (path, { method = 'GET', body, headers } = {}) {
   const token = getToken()
   let response
   try {
@@ -27,7 +27,8 @@ export async function request (path, { method = 'GET', body } = {}) {
       method,
       headers: {
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        ...(token && { Authorization: `Bearer ${token}` })
+        ...(token && { Authorization: `Bearer ${token}` }),
+        ...headers
       },
       body: body === undefined ? undefined : JSON.stringify(body)
     })

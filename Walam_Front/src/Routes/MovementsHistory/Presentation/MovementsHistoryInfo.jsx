@@ -7,7 +7,7 @@ const MovementsHistoryInfo = () => {
   const [searchTerm, setSearchTerm] = useState('')
 
   const handleSearch = (e) => {
-    setSearchTerm(e.target.value.toLowerCase())
+    setSearchTerm(e.target.value)
   }
   return (
     <div className='w-full px-8 flex flex-col items-center'>
@@ -20,11 +20,12 @@ const MovementsHistoryInfo = () => {
       </div>
       <section className='flex flex-col w-full items-center justify-center'>
         <input
-          type='search' aria-label='Buscar movimientos' placeholder='Buscar' value={searchTerm}
+          type='search' aria-label='Buscar movimientos' placeholder='Buscar por nombre o concepto' maxLength={60} value={searchTerm}
           onChange={handleSearch} className='shadow-sm appearance-none border rounded-sm w-full  py-2 px-3 leading-tight text-[0.8rem] lg:text-[1rem] mb-6 xl:border xl:rounded-xl bg-[#434740] xl:shadow-md xl:border-neutral-700 text-white'
         />
         <div className='w-full'>
-          <HistoryItem searchTerm={searchTerm} />
+          {/* La clave vuelve a la primera página con cada búsqueda. */}
+          <HistoryItem key={searchTerm} searchTerm={searchTerm} />
         </div>
       </section>
     </div>

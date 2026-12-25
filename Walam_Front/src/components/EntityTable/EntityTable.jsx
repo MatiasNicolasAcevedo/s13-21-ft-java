@@ -29,7 +29,7 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
     setError('')
     setSending(true)
     try {
-      await onSubmit(amount)
+      await onSubmit(amount, name)
       await refresh()
       setDone(true)
     } catch (failure) {

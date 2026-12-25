@@ -43,9 +43,9 @@ class ServerFailureTest extends IntegrationTest {
     void unPedidoConUnTokenValido_da500() {
         String token = jwtService.getToken(User.builder().username("ana").build());
 
-        Response response = get("/api/v1/users", token);
+        Response response = get("/api/v1/me", token);
 
         assertProblem(response, 500);
-        assertThat(response.json().get("instance").asString()).isEqualTo("/api/v1/users");
+        assertThat(response.json().get("instance").asString()).isEqualTo("/api/v1/me");
     }
 }

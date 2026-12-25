@@ -5,7 +5,6 @@ import org.nocountry.walam.main.common.error.ConflictException;
 import org.nocountry.walam.main.common.error.NotFoundException;
 import org.nocountry.walam.main.model.dto.AccountDTO;
 import org.nocountry.walam.main.model.dto.CardDTO;
-import org.nocountry.walam.main.model.dto.TransactionDTO;
 import org.nocountry.walam.main.model.dto.UpdateUserDTO;
 import org.nocountry.walam.main.model.dto.UserDTO;
 import org.nocountry.walam.main.model.entity.User;
@@ -28,7 +27,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUser(String username, UpdateUserDTO request) {
+    public UserDTO updateUser(String username, UpdateUserDTO request) {
         User user = find(username);
         if (userRepository.existsByNoIdentidadAndIdNot(request.noIdentidad(), user.getId())) {
             throw new ConflictException("Ese documento ya está registrado en otra cuenta.");
@@ -39,6 +38,7 @@ public class UserServiceImpl implements UserService {
         user.setCountry(request.country());
         user.setPhone(request.phone());
         user.setBirthday(request.birthday());
+        return toDTO(user);
     }
 
     private User find(String username) {
@@ -79,7 +79,6 @@ public class UserServiceImpl implements UserService {
                         .cvu(user.getAccount().getCvu())
                         .balance(user.getAccount().getBalance())
                         .numberAccount(user.getAccount().getNumberAccount())
-                        .transactions(user.getAccount().getTransactions().stream().map(TransactionDTO::from).toList())
                         .build())
                 .build();
     }

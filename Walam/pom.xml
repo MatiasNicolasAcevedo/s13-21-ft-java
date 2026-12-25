@@ -145,7 +145,7 @@
                                     <element>BUNDLE</element>
                                     <limits>
                                         <!-- Trinquete: sube con la cobertura medida, nunca baja (docs/TESTING.md §5). -->
-                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.85</minimum></limit>
+                                        <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.88</minimum></limit>
                                     </limits>
                                 </rule>
                             </rules>
