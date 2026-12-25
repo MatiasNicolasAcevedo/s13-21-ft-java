@@ -9,6 +9,7 @@ spring:
     hikari:
       maximum-pool-size: 1
   jpa:
+    open-in-view: false
     show-sql: false
     properties:
       hibernate:
@@ -31,3 +32,13 @@ springdoc:
 jwt:
   secret: ${JWT_SECRET:}
   expiration-ms: ${JWT_EXPIRATION_MS:10800000}
+
+cors:
+  # Orígenes desde los que puede llamar el front, separados por coma.
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

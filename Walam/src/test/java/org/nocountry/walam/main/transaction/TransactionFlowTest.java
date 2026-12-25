@@ -62,7 +62,7 @@ class TransactionFlowTest extends IntegrationTest {
 
         Response response = withdraw(ana, 100.01);
 
-        assertThat(response.status()).isEqualTo(400);
+        assertProblem(response, 422);
         assertThat(balance(ana)).isEqualTo(100);
         assertThat(movements(ana)).hasSize(1);
     }
@@ -96,7 +96,7 @@ class TransactionFlowTest extends IntegrationTest {
     void transferencia_sinSaldoSuficiente_seRechazaSinTocarNada() {
         deposit(ana, 10);
 
-        assertThat(transfer(ana, beto.account(), 10.01).status()).isEqualTo(400);
+        assertProblem(transfer(ana, beto.account(), 10.01), 422);
 
         assertThat(balance(ana)).isEqualTo(10);
         assertThat(balance(beto)).isZero();
@@ -107,7 +107,7 @@ class TransactionFlowTest extends IntegrationTest {
     void transferencia_aLaPropiaCuenta_seRechaza() {
         deposit(ana, 10);
 
-        assertThat(transfer(ana, ana.account(), 5).status()).isEqualTo(400);
+        assertProblem(transfer(ana, ana.account(), 5), 400);
 
         assertThat(balance(ana)).isEqualTo(10);
     }
@@ -117,7 +117,7 @@ class TransactionFlowTest extends IntegrationTest {
     void transferencia_aUnaCuentaMalEscrita_seRechaza(String account) {
         deposit(ana, 10);
 
-        assertThat(transfer(ana, account, 5).status()).isEqualTo(400);
+        assertProblem(transfer(ana, account, 5), 400);
 
         assertThat(balance(ana)).isEqualTo(10);
     }
@@ -126,7 +126,7 @@ class TransactionFlowTest extends IntegrationTest {
     void transferencia_aUnaCuentaInexistente_seRechaza() {
         deposit(ana, 10);
 
-        assertThat(transfer(ana, "WL99999999", 5).status()).isEqualTo(400);
+        assertProblem(transfer(ana, "WL99999999", 5), 404);
 
         assertThat(balance(ana)).isEqualTo(10);
     }
@@ -136,8 +136,8 @@ class TransactionFlowTest extends IntegrationTest {
     void importeInvalido_seRechazaConElMotivo(String operation, String amount) {
         Response response = post("/api/v1/" + operation, "{\"amount\":" + amount + "}", ana.token());
 
-        assertThat(response.status()).isEqualTo(400);
-        assertThat(response.json().get("errors")).hasSize(1);
+        assertProblem(response, 400);
+        assertThat(response.json().get("errors").fieldNames()).toIterable().containsExactly("amount");
         assertThat(balance(ana)).isZero();
     }
 

@@ -1,32 +1,34 @@
 package org.nocountry.walam.main.model.dto;
 
-import jakarta.validation.constraints.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import org.nocountry.walam.main.model.entity.enums.Country;
 
 import java.util.Date;
 
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-public class UpdateUserDTO {
-    @Min(3)
-    private String firstName;
+public record UpdateUserDTO(
+        @NotNull(message = "Ingresá tu nombre.")
+        @Size(min = 2, max = 25, message = "Usá entre 2 y 25 caracteres.")
+        String firstName,
 
-    @Min(3)
-    private String lastName;
+        @NotNull(message = "Ingresá tu apellido.")
+        @Size(min = 2, max = 20, message = "Usá entre 2 y 20 caracteres.")
+        String lastName,
 
-    @Min(10)
-    private String noIdentidad;
+        @NotNull(message = "Ingresá tu documento.")
+        @Pattern(regexp = "\\d{6,15}", message = "Escribí el documento solo con números, entre 6 y 15.")
+        String noIdentidad,
 
-    @Min(10)
-    @Pattern(regexp = "^[0-9]+$")
-    private String phone;
+        @NotNull(message = "Ingresá tu teléfono.")
+        @Pattern(regexp = "\\d{6,12}", message = "Escribí el teléfono solo con números, entre 6 y 12.")
+        String phone,
 
-    @Past
-    private Date birthday;
+        @NotNull(message = "Ingresá tu fecha de nacimiento.")
+        @Past(message = "La fecha de nacimiento tiene que ser anterior a hoy.")
+        Date birthday,
 
-    private Country country;
+        @NotNull(message = "Elegí tu país.")
+        Country country) {
 }

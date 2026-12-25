@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-25: back **41 tests**, **60 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
+Medido el 2026-12-25: back **84 tests**, **81 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |
@@ -36,7 +36,7 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)). Falta: front [T-021](t
 5. Tests deterministas: sin depender del orden, la hora (`Clock` inyectable), la red ni datos compartidos entre tests.
 
 ## 5. Cobertura como trinquete
-Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral del back: **60 % de líneas** (T-006), en `Walam/pom.xml`; el código que genera Lombok no se cuenta. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
+Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral del back: **81 % de líneas** (T-002), en `Walam/pom.xml`; el código que genera Lombok no se cuenta. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
 
 ## 6. Opcional
 Mutation testing puntual en auditorías: PIT (`org.pitest:pitest-maven`) en `service/impl` y Stryker en el front.

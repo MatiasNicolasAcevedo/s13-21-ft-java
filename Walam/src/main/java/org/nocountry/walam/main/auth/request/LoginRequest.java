@@ -1,17 +1,8 @@
 package org.nocountry.walam.main.auth.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
 
-@Data
-@Builder
-@AllArgsConstructor
-@NoArgsConstructor
-public class LoginRequest {
-
-    String username;
-    String password;
-
+public record LoginRequest(
+        @NotBlank(message = "Ingresá tu usuario.") String username,
+        @NotBlank(message = "Ingresá tu contraseña.") String password) {
 }

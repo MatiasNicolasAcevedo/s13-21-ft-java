@@ -69,7 +69,7 @@ Cada parte tiene un archivo de ejemplo **commiteado**; el archivo real está en 
 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
-| `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS` |
+| `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS`, `CORS_ALLOWED_ORIGINS` |
 | `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL` (⚠️ hoy el código no la usa: [T-021](docs/tasks/T-021-front-toolchain.md)) |
 
 Desde la raíz del repo:
@@ -82,7 +82,7 @@ cp Walam/.env.example Walam/.env
 cp Walam_Front/.env.example Walam_Front/.env.local
 ```
 
-En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y un `JWT_SECRET` propio. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` un `JWT_SECRET` propio y `CORS_ALLOWED_ORIGINS` con la dirección del front. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -95,7 +95,7 @@ docker compose --profile app up -d --build --wait
 **Resultado esperado:** `Container walam-db-1 Healthy`, `walam-server-1` y `walam-client-1` `Started`/`Healthy`. El back tarda ~20 s en responder:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/actuator/health
 ```
 
 **Resultado esperado:** `200`. Front en http://localhost:5173 · Swagger en http://localhost:8080/swagger-ui/index.html.
@@ -144,7 +144,7 @@ docker compose --profile app down -v
    ```
    Chequeo, desde otra terminal:
    ```bash
-   curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs
+   curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/actuator/health
    ```
    Resultado esperado: `200` (tarda ~20 s la primera vez).
 6. **Levantar el front** (otra terminal, desde la raíz).
@@ -188,7 +188,6 @@ docker compose --profile app down -v
 | `port is already allocated` (5432) | hay otro Postgres local | `DB_PORT=5433 docker compose up -d --wait` y en `Walam/.env` usá `localhost:5433` |
 | Puerto 8080 o 5173 ocupado | otro proceso | cerralo o ver "Puertos" en [docs/SETUP.md](docs/SETUP.md) |
 | El front muestra datos de otro lado / "Cargando información..." | el front apunta a producción | conocido: [T-021](docs/tasks/T-021-front-toolchain.md) |
-| Errores devuelven `403` en vez de `400/401/404` | `/error` bloqueado por Spring Security | conocido: [T-002](docs/tasks/T-002-lock-down-api.md) |
 | Los usuarios desaparecen al reiniciar el back | `ddl-auto: create` recrea el esquema | conocido: [T-011](docs/tasks/T-011-flyway-baseline.md); volvé a registrar el demo |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
 

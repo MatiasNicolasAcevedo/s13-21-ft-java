@@ -4,14 +4,12 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-019 · Plan the portfolio closeout · PR #3 → [tarea](tasks/T-019-portfolio-plan.md)
-- T-001 · Remove leaked secrets and dead modules · PR #4 → [tarea](tasks/T-001-externalize-secrets.md)
 - T-006 · Set up backend test infrastructure · PR #5 → [tarea](tasks/T-006-backend-test-infra.md)
+- T-002 · Lock down the API and return correct errors · PR #6 → [tarea](tasks/T-002-lock-down-api.md)
 
 ## ✅ Cola
 
 **Etapa 1 · Segura y verificable**
-- T-002 · M · Lock down the API and return correct errors → [tarea](tasks/T-002-lock-down-api.md)
 - T-021 · L · Rebuild the front toolchain and API client → [tarea](tasks/T-021-front-toolchain.md)
 
 **Etapa 2 · Una billetera creíble**
@@ -57,4 +55,6 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-001 · Remove leaked secrets and dead modules · PR #4
+- T-019 · Plan the portfolio closeout · PR #3
 - T-000 · Bootstrap the agent harness and audit the project · PR #1

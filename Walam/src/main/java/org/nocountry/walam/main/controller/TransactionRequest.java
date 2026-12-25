@@ -15,11 +15,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class TransactionRequest {
 
-    @Pattern(regexp = "^WL\\d{8}$", message = "The format is not valid")
+    @NotNull(message = "Ingresá la cuenta de destino.")
+    @Pattern(regexp = "^WL\\d{8}$", message = "El número de cuenta empieza con WL y sigue con 8 dígitos.")
     String destinyAccount;
 
-    @NotNull(message = "The ammount must be passed")
-    @Positive(message = "The amount must be greater than zero")
+    @NotNull(message = "Ingresá un importe.")
+    @Positive(message = "El importe tiene que ser mayor que cero.")
     Double amount;
 
 

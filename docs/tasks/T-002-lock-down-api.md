@@ -1,5 +1,5 @@
 # T-002 · Lock down the API and return correct errors
-- Estado: Lista · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: En revisión · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `fix/T-002-lock-down-api` (desde `develop` actualizado) · Depende de: T-006 · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 
@@ -19,14 +19,18 @@ Solo el login, el registro, la documentación y el health son públicos; cada us
 - **No incluye:** cambiar el modelo de movimientos (T-023), roles.
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh`: back en verde; front sin problemas nuevos respecto de `develop` (64 de lint hasta T-021) y la cobertura no baja
-- [ ] Los probes de la auditoría §4 repetidos: obtenido igual a esperado
-- [ ] Sin token, todo lo que no es público da 401
-- [ ] Pedir el movimiento de otro usuario da 404
-- [ ] Ninguna respuesta contiene `password`
+- [x] `./scripts/verify.sh`: back en verde; front sin problemas nuevos respecto de `develop` (64 de lint hasta T-021) y la cobertura no baja
+- [x] Los probes de la auditoría §4 repetidos: obtenido igual a esperado
+- [x] Sin token, todo lo que no es público da 401
+- [x] Pedir el movimiento de otro usuario da 404
+- [x] Ninguna respuesta contiene `password`
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Los tests nuevos se escribieron primero: contra el código anterior fallaban 55 de 78.
+- Un token inválido o vencido no corta el pedido: sigue sin sesión, así que las rutas públicas funcionan y el resto da 401.
+- Un movimiento ajeno da 404 y no 403, para no revelar que existe.
+- Se agregó 422 para saldo insuficiente, que ya estaba en la [spec](../specs/wallet.md).
+- Desde esta tarea el front publicado no funciona contra este back (rutas y errores nuevos): se corrige en T-021.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Pendientes → …
+- PR: #6 · Qué cambió: API cerrada, errores `application/problem+json`, respuestas sin contraseña, registro validado, CORS por `CORS_ALLOWED_ORIGINS` y `/actuator/health` · Pendientes → fecha de nacimiento como `LocalDate` y clases sin uso (T-011)

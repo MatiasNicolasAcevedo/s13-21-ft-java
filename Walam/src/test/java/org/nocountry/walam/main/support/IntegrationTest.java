@@ -17,6 +17,8 @@ import java.net.http.HttpResponse;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 /**
  * Base de los tests de integración: la aplicación completa, por HTTP, contra un PostgreSQL descartable.
  * El contenedor se comparte entre todas las clases. Cada test crea sus propios usuarios.
@@ -67,6 +69,10 @@ public abstract class IntegrationTest {
 
     /** @param body un {@code String} se manda tal cual; cualquier otro objeto, como JSON */
     protected Response send(String method, String path, Object body, String token) {
+        return send(method, path, body, token, Map.of());
+    }
+
+    protected Response send(String method, String path, Object body, String token, Map<String, String> headers) {
         try {
             String payload = body == null || body instanceof String ? (String) body : json.writeValueAsString(body);
             HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
@@ -74,6 +80,7 @@ public abstract class IntegrationTest {
                     .method(method, payload == null
                             ? HttpRequest.BodyPublishers.noBody()
                             : HttpRequest.BodyPublishers.ofString(payload));
+            headers.forEach(request::header);
             if (token != null) {
                 request.header("Authorization", "Bearer " + token);
             }
@@ -85,6 +92,15 @@ public abstract class IntegrationTest {
             Thread.currentThread().interrupt();
             throw new AssertionError(e);
         }
+    }
+
+    /** La respuesta es un error con el formato común (RFC 9457) y no filtra detalles internos. */
+    protected static void assertProblem(Response response, int status) {
+        assertThat(response.status()).as(response.body()).isEqualTo(status);
+        assertThat(response.raw().headers().firstValue("Content-Type")).contains("application/problem+json");
+        assertThat(response.json().get("status").asInt()).isEqualTo(status);
+        assertThat(response.json().get("detail").asText()).isNotBlank();
+        assertThat(response.body()).doesNotContain("Exception", "org.", "SQL");
     }
 
     protected static String uniqueUsername() {

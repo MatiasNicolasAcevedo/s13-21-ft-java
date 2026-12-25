@@ -33,6 +33,7 @@ services:
       DB_PASSWORD: walam_local_pw
       # Valor inventado, solo para local (igual a Walam/.env.example). En un despliegue, definí uno propio.
       JWT_SECRET: ${JWT_SECRET:-QgxWUCvqMxmeijB0ze6bzmfQNzNjULRkSmSAR55oolY=}
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
     ports:
       - "8080:8080"
     depends_on:

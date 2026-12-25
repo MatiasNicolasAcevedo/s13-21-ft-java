@@ -13,8 +13,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class WithdrawOrDepositRequest {
 
-    @NotNull(message = "The ammount must be passed")
-    @Positive(message = "The amount must be greater than zero")
+    @NotNull(message = "Ingresá un importe.")
+    @Positive(message = "El importe tiene que ser mayor que cero.")
     Double amount;
 
 
