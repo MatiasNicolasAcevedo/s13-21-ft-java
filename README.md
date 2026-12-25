@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Java 17" src="https://img.shields.io/badge/Java-17-orange">
   <img alt="Spring Boot 3.2" src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F">
-  <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB">
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
   <!-- Licencia: decisión pendiente del dueño. -->
 </p>
@@ -45,7 +45,7 @@ EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico 
 | Parte | Tecnologías |
 |---|---|
 | Back (`Walam/`) | Java 17, Spring Boot 3.2.2 (Web, Data JPA, Security, Validation), JWT (jjwt 0.12.5), PostgreSQL, Lombok, springdoc-openapi 2.3.0, Maven Wrapper |
-| Front (`Walam_Front/`) | React 18.2, Vite 5, React Router 6, Tailwind CSS 3, axios, Formik + Yup, Firebase |
+| Front (`Walam_Front/`) | React 19, Vite 8, React Router 8, Tailwind CSS 4, Formik + Yup; tests con Vitest, Testing Library y MSW |
 | Infra local | Docker Compose: PostgreSQL 17, back y front en contenedores |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -59,7 +59,7 @@ Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECT
 | Git | cualquiera | `git --version` | https://git-scm.com/downloads |
 | Docker + Compose | Docker 24+ con Compose v2 | `docker compose version` | https://docs.docker.com/get-docker/ |
 | JDK (solo opción B) | 17 (también funciona con 21) | `java -version` | [SDKMAN](https://sdkman.io/): `sdk env install` en la raíz (lee `.sdkmanrc`) |
-| Node.js (solo opción B) | 22 (lee `.nvmrc`) | `node -v` | [nvm](https://github.com/nvm-sh/nvm): `nvm install` en la raíz |
+| Node.js (solo opción B) | 24 (lee `.nvmrc`; también funciona con 22.22.2 o posterior) | `node -v` | [nvm](https://github.com/nvm-sh/nvm): `nvm install` en la raíz |
 
 Para la **opción A** alcanza con Git y Docker.
 
@@ -70,7 +70,7 @@ Cada parte tiene un archivo de ejemplo **commiteado**; el archivo real está en 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
 | `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS`, `CORS_ALLOWED_ORIGINS` |
-| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL` (⚠️ hoy el código no la usa: [T-021](docs/tasks/T-021-front-toolchain.md)) |
+| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL`: dirección del back |
 
 Desde la raíz del repo:
 
@@ -124,14 +124,14 @@ docker compose --profile app down -v
    cd s13-21-ft-java
    ```
    Resultado esperado: carpetas `Walam/` y `Walam_Front/`.
-2. **Fijar versiones de Java y Node** (si usás SDKMAN y nvm; si no, alcanza con JDK 17+ y Node 22).
+2. **Fijar versiones de Java y Node** (si usás SDKMAN y nvm; si no, alcanza con JDK 17+ y Node 24).
    ```bash
    sdk env install
    ```
    ```bash
    nvm install
    ```
-   Resultado esperado: `java -version` muestra 17 y `node -v` muestra v22.
+   Resultado esperado: `java -version` muestra 17 y `node -v` muestra v24.
 3. **Copiar los `.example`** (ver la sección anterior). Resultado esperado: existen `Walam/.env` y `Walam_Front/.env.local`.
 4. **Levantar la DB.**
    ```bash
@@ -151,7 +151,7 @@ docker compose --profile app down -v
    ```bash
    cd Walam_Front && npm ci && npm run dev
    ```
-   Resultado esperado: `Local: http://localhost:5173/`. ⚠️ **Hoy falla la conexión con el back local:** el front llama a la API de producción hasta que se complete [T-021](docs/tasks/T-021-front-toolchain.md).
+   Resultado esperado: `Local: http://localhost:5173/`.
 7. **Crear el usuario de prueba e iniciar sesión** (no hay datos seed y la base se recrea en cada arranque del back).
    ```bash
    curl -s -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"demo","password":"Demo1234!","email":"demo@example.com"}'
@@ -164,7 +164,7 @@ docker compose --profile app down -v
    ```bash
    ./scripts/verify.sh
    ```
-   Resultado esperado: `Resumen: server: ✅ build ✅ tests (...) · client: ✅ lint ✅ build ...`. ⚠️ **Hoy falla el lint del front:** ver [T-021](docs/tasks/T-021-front-toolchain.md).
+   Resultado esperado: `Resumen: server: ✅ build ✅ tests (...) · client: ✅ lint ✅ build ✅ tests ...`.
 9. **Apagar y limpiar.** `Ctrl+C` en las terminales del back y del front, y después:
    ```bash
    docker compose down -v
@@ -187,7 +187,7 @@ docker compose --profile app down -v
 | `Connection refused` a `localhost:5432` | la DB no está arriba | `docker compose up -d --wait` |
 | `port is already allocated` (5432) | hay otro Postgres local | `DB_PORT=5433 docker compose up -d --wait` y en `Walam/.env` usá `localhost:5433` |
 | Puerto 8080 o 5173 ocupado | otro proceso | cerralo o ver "Puertos" en [docs/SETUP.md](docs/SETUP.md) |
-| El front muestra datos de otro lado / "Cargando información..." | el front apunta a producción | conocido: [T-021](docs/tasks/T-021-front-toolchain.md) |
+| El front dice «No pudimos conectarnos» | el back no está arriba, o `VITE_API_URL` apunta a otra dirección | revisá `/actuator/health` y `Walam_Front/.env.local`; después de cambiarlo, reiniciá Vite |
 | Los usuarios desaparecen al reiniciar el back | `ddl-auto: create` recrea el esquema | conocido: [T-011](docs/tasks/T-011-flyway-baseline.md); volvé a registrar el demo |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
 

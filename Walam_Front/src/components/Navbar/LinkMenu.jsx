@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
+import { clearSession } from '../../services/session'
 
 export default function LinkMenu () {
   return (
@@ -40,10 +41,6 @@ export default function LinkMenu () {
         <hr className='xl:border-neutral-700' />
       </li>
       <li className='mb-1'>
-        <Link to='#' className='block px-4 py-2 text-sm'>QR</Link>
-        <hr className='xl:border-neutral-700' />
-      </li>
-      <li className='mb-1'>
         <Link to='/Donate' className='block px-4 py-2 text-sm'>Donación</Link>
         <hr className='xl:border-neutral-700' />
       </li>
@@ -52,7 +49,7 @@ export default function LinkMenu () {
         <hr className='xl:border-neutral-700' />
       </li>
       <li className='mb-1'>
-        <Link to='/' className='block px-4 py-2 text-sm'>Cerrar sesión</Link>
+        <button type='button' onClick={clearSession} className='block px-4 py-2 text-sm'>Cerrar sesión</button>
         <hr className='xl:border-neutral-700 hidden xl:block' />
       </li>
     </ul>

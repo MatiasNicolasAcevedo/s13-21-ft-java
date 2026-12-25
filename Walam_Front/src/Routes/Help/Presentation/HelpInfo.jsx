@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { FaArrowLeft } from 'react-icons/fa'
 import { useCollapse } from 'react-collapsed'
 import { IoIosArrowUp, IoIosArrowDown } from 'react-icons/io'
@@ -24,7 +24,7 @@ const HelpInfo = () => {
   return (
     <div className='w-full px-8 flex flex-col'>
       <div className='flex items-center gap-3 self-start py-8 '>
-        <Link to='/DashBoardUser'> <FaArrowLeft /></Link>
+        <Link to='/DashboardUser'> <FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>
           Centro de Ayuda
         </h1>

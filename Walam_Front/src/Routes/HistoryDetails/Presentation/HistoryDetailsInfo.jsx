@@ -1,59 +1,38 @@
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { FaArrowLeft } from 'react-icons/fa'
-import { useState, useEffect } from 'react'
-import axios from 'axios'
+import { Link, useParams } from 'react-router'
+import { FormError } from '../../../components'
+import { getTransaction } from '../../../services/wallet'
+import { formatDateTime, formatMoney } from '../../../utils/format'
 
-export default function HistoryDetailsInfo ({ transactions }) {
+const LABELS = { DEPOSIT: 'Depósito', WITHDRAW: 'Extracción o transferencia' }
+
+export default function HistoryDetailsInfo () {
   const { id } = useParams()
-  const [transaction, setTransaction] = useState()
+  const [result, setResult] = useState({})
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Realizar la petición para obtener la información de la transacción
-        const response = await axios.get(`https://s13-21-ft-java.onrender.com/api/v1/transaction/${id}`)
-        setTransaction(response.data)
-        console.log(response)
-      } catch (error) {
-        console.error('Error al obtener la información:', error)
-      }
-    }
-
-    fetchData()
+    let current = true
+    getTransaction(id).then(
+      (transaction) => current && setResult({ transaction }),
+      (failure) => current && setResult({ error: failure.message })
+    )
+    return () => { current = false }
   }, [id])
 
-  let formattedDate = ''
-  if (transaction) {
-    const date = new Date(transaction.date)
-    formattedDate = date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-  }
+  const { transaction, error } = result
   return (
     <div className='flex flex-col px-8'>
       <div className='flex items-center gap-3'>
-        <Link to='/MovementsHistory' className='mt-[-30px]'><FaArrowLeft /></Link>
-        <h1 className='font-bold text-2xl'>
-          Detalles del
-          <br />
-          movimiento
-        </h1>
+        <Link to='/MovementsHistory' aria-label='Volver'><FaArrowLeft /></Link>
+        <h1 className='font-bold text-2xl'>Detalles del movimiento</h1>
       </div>
+      <FormError>{error}</FormError>
       {transaction && (
-        <div className='flex flex-col px-8'>
-          <div className='shadow-inner rounded-2xl mt-6 p-6 flex flex-col items-center border-2  xl:border xl:rounded-xl bg-zinc-800 xl:shadow-md outline-1 border-neutral-700'>
-            <h2 className='font-medium pb-3'>
-              {transaction.type === 'DEPOSIT'
-                ? 'Depósito'
-                : transaction.type === 'WITHDRAW'
-                  ? 'Extracción'
-                  : 'Transferencia'}
-            </h2>
-            <hr className='border-1 w-[300px]' />
-            <hr className='border-1 w-[300px]' />
-            <div />
-            <p className='font-bold text-3xl py-4'>${transaction.amount},00</p>
-            <hr className=' pt-3 border-1 w-[300px]' />
-            <p>{formattedDate}</p>
-          </div>
+        <div className='rounded-2xl my-6 p-6 flex flex-col items-center border bg-zinc-800 border-neutral-700'>
+          <h2 className='font-medium pb-3 border-b w-[300px] max-w-full text-center'>{LABELS[transaction.type]}</h2>
+          <p className='font-bold text-3xl py-4'>{formatMoney(transaction.amount)}</p>
+          <p className='pt-3 border-t w-[300px] max-w-full text-center'>{formatDateTime(transaction.date)}</p>
         </div>
       )}
     </div>

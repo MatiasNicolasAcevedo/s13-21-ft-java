@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-25 · T-002, API cerrada_
+_Actualizado: 2026-12-25 · T-021, base nueva del front_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-021](tasks/T-021-front-toolchain.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-011](tasks/T-011-flyway-baseline.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -11,10 +11,10 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ❌ | 2026-12-25: back ✅ 99 tests · front ❌ lint, 64 problemas (T-021) |
-| Seguridad | 🔴 | API cerrada: sin sesión solo hay login, registro, documentación y health. Quedan credenciales viejas sin revocar en el historial (T-015). El código ya no las tiene, salvo la clave web de Firebase, que sale con T-021 |
-| Uso en local | 🔴 | el front llama a producción (T-021) |
-| Tests | 🟡 | back: 82 % de líneas, con sesión, permisos, errores, perfil y movimientos; front y punta a punta, ninguno (T-021, T-030) |
+| `verify.sh` | ✅ | 2026-12-25: back 99 tests · front lint, build y 40 tests |
+| Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
+| Uso en local | 🟡 | front y back conectados; los datos se borran al reiniciar el back (T-011) |
+| Tests | 🟡 | back: 82 % de líneas; front: 97 %, con sesión, movimientos, tarjeta y perfil; de punta a punta, ninguno (T-030) |
 | CI | — | no hay minutos de GitHub Actions: el control de calidad corre en local |
 | Última revisión | 2026-12-25 | [revisión para el cierre](audits/2026-12-25-closeout-plan.md) |
 

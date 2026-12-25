@@ -1,27 +1,5 @@
-const formatDate = (dateString) => {
-  const date = new Date(dateString)
-  const day = date.getDate()
-  const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-  const monthIndex = date.getMonth()
-  const year = date.getFullYear()
-  const hour = date.getHours()
-  const minute = date.getMinutes()
-  const second = date.getSeconds()
+import { formatDateTime } from '../../utils/format'
 
-  const formattedSecond = second < 10 ? `0${second}` : second
-
-  const formattedDate = `${day} de ${monthNames[monthIndex]} de ${year} a las ${hour}:${minute}:${formattedSecond}`
-
-  return formattedDate
-}
-
-const DisplayDate = ({ dateString }) => {
-  return (
-    <div className='text-center'>
-      <p>Actualizado el {formatDate(dateString)}</p>
-    </div>
-  )
-}
+const DisplayDate = ({ dateString }) => <p className='text-center'>Actualizado el {formatDateTime(dateString)}</p>
 
 export default DisplayDate

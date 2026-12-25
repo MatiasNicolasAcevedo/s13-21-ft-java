@@ -13,6 +13,7 @@ Identidad visual propia y una estructura que funciona en celular y escritorio, e
 - [Guía visual](../specs/design.md) aplicada: colores, tipografía, espacios, botones, campos, avisos, diálogos y estados de carga, vacío y error.
 - Barra inferior en celular y lateral en escritorio.
 - Rutas privadas, cierre de sesión real y aviso de sesión vencida.
+- «Recuperar contraseña» hoy no hace nada: quitar el enlace y la pantalla, o avisar cómo se resuelve en la demo.
 - **No incluye:** las pantallas de dinero (T-027).
 
 ## Criterios de aceptación

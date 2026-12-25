@@ -64,7 +64,11 @@ verify_client() {
     parts+=("❌ build ($(grep -m1 -iE 'error' "$LOGS/client-build.log" | cut -c1-120))"); ok=0
   fi
   if grep -q '"test"' "$dir/package.json"; then
-    if (cd "$dir" && npm test -- --run) >"$LOGS/client-test.log" 2>&1; then parts+=("✅ tests"); else parts+=("❌ tests (ver log)"); ok=0; fi
+    if (cd "$dir" && npm run test:coverage) >"$LOGS/client-test.log" 2>&1; then
+      parts+=("✅ tests ($(grep -oE '[0-9]+ passed' "$LOGS/client-test.log" | tail -1); $(sed -nE 's/^Lines +: ([0-9.]+)%.*/\1/p' "$LOGS/client-test.log") % de líneas)")
+    else
+      parts+=("❌ tests o cobertura (ver .verify-logs/client-test.log)"); ok=0
+    fi
   else
     parts+=("⚠️ sin tests")
   fi

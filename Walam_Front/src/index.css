@@ -1,79 +1,39 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-.tooltip {
-  @apply invisible absolute;
-}
+@theme {
+  --color-primarygray: #9b9a9a;
+  --color-loginColor: #4b573e;
+  --color-DashboardDesktop: #383d39;
 
-.has-tooltip:hover .tooltip {
-  @apply visible z-50;
-}
-/* :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --background-image-login-pattern: url('/src/assets/Bento_login.jpg');
+  --background-image-dashboard-bg: url('/src/assets/dashboard_bg.jpg');
+  --background-image-OnBoarding-bgImage:
+    url('/img/Group1.png'), url('/img/Group0.png');
+  --background-image-OnBoardingFooter-bgImage: url('/img/GroupFooter.png');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --background-position-right-center: right center;
+  --background-position-OnBoarding-bgPosition: 0px 0px, -146px -115px;
+  --background-position-OnBoardingFooter-bgPosition: right 0px;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
-  a:hover {
-    color: #747bff;
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
+}

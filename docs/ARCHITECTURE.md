@@ -9,9 +9,8 @@ flowchart LR
     server["server<br/>Spring Boot :8080"]
     db[("db<br/>PostgreSQL 17 :5432<br/>volumen walam-db")]
   end
-  client -.->|"hoy: API de producción (Render)<br/>objetivo: VITE_API_URL (T-021)"| server
+  client -->|"VITE_API_URL"| server
   server -->|JDBC| db
-  client -->|Analytics / login Google| firebase[(Firebase)]
   subgraph prod["producción (⚠️ no verificada)"]
     vercel[Vercel: front] --> render[Render: back Docker] --> pg[(PostgreSQL)]
   end
@@ -20,7 +19,7 @@ flowchart LR
 ## Flujo de una request
 ```mermaid
 sequenceDiagram
-  participant F as Front (axios)
+  participant F as Front (services/apiClient)
   participant J as JwtAuthenticationFilter
   participant S as SecurityFilterChain
   participant C as Controller
@@ -111,4 +110,3 @@ Contrato completo: `http://localhost:8080/v3/api-docs`. El contrato al que apunt
 - Tests de integración contra PostgreSQL real con Testcontainers → [ADR 0001](adr/0001-testcontainers-over-h2.md).
 - Migración de versiones en pasos chicos protegidos por tests → [ADR 0002](adr/0002-upgrade-path.md).
 - Esquema versionado con Flyway → T-011.
-- Front con un único cliente HTTP configurado por `VITE_API_URL` → T-021.

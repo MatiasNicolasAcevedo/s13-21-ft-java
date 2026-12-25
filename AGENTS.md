@@ -15,7 +15,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
 
 ## 2. Stack (versiones reales)
-Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate (`ddl-auto: create`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 18.2, Vite 5, JavaScript (sin TS), React Router 6, Tailwind 3, axios, Formik + Yup, ESLint 8. Node 22 (`.nvmrc`).
+Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Security + jjwt 0.12.5, Data JPA/Hibernate (`ddl-auto: create`), PostgreSQL 17 (local), Lombok, springdoc 2.3.0, Maven Wrapper 3.9.5. Front: React 19, Vite 8, JavaScript (sin TS), React Router 8, Tailwind 4 (tema en `src/index.css`), Formik + Yup, ESLint 10, Vitest + Testing Library + MSW. Node 24 (`.nvmrc`; funciona con 22.22.2 o posterior).
 
 ## 3. Comandos verificados
 | Para | Comando (desde la raíz salvo indicación) |
@@ -26,7 +26,8 @@ Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Secu
 | Desarrollo | `./scripts/dev.sh` (`Ctrl+C` corta; `--down` apaga la DB) |
 | **Gate** | `./scripts/verify.sh` (o `--server` / `--client`); logs en `.verify-logs/` |
 | Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
-| Un test de front | todavía no hay infraestructura (T-021); después: `cd Walam_Front && npx vitest run <archivo>` |
+| Un test de front | `cd Walam_Front && npx vitest run src/test/wallet.test.jsx` |
+| Umbral de cobertura del front | `cd Walam_Front && npm run test:coverage` |
 | E2E | todavía no existe (T-030) |
 
 ## 4. Cómo se trabaja
@@ -34,7 +35,7 @@ Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Secu
 2. Primero lo que está en vuelo: cambios pedidos o PR aprobados sin mergear. Después, la primera de la cola que no dependa de algo pendiente. Las 👤 son del dueño y no la frenan.
 3. Implementá con [implementer](docs/agents/implementer.md): una rama y un PR por tarea, con tests y docs. En una falla, primero el test que la reproduce.
 4. Otro agente revisa en una **sesión nueva** con [reviewer](docs/agents/reviewer.md). Mientras tanto, seguí con la próxima tarea, apilada si hace falta.
-5. Un agente puede mergear cuando esa revisión aprobó el último commit y `./scripts/verify.sh` pasó en local sobre él. No hay CI. Excepción hasta T-021: el lint heredado del front ([CONTRIBUTING](CONTRIBUTING.md) §5).
+5. Un agente puede mergear cuando esa revisión aprobó el último commit y `./scripts/verify.sh` pasó en local sobre él. No hay CI.
 6. Una decisión del dueño se pregunta una vez, con recomendación, y se sigue con otra tarea.
 
 ## 5. Configuración
@@ -50,8 +51,8 @@ Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `do
 
 ## 7. Convenciones actuales (no las ideales)
 - Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/TransactionController.java` + `service/impl/TransactionServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
-- Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. Referencia: `src/Routes/Login/`. 2 espacios, sin `;` (estilo standard).
-- Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: llegan con T-021.
+- Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Transfer/`. 2 espacios, sin `;` (estilo standard).
+- Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: `src/test/` (recorridos) y `*.test.js` junto a cada servicio.
 
 ## 8. Git (detalle en [CONTRIBUTING.md](CONTRIBUTING.md))
 Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits en inglés con `Refs: T-NNN`, squash.
@@ -69,7 +70,7 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 - `ddl-auto: create`: cada arranque del back **borra los datos**; el usuario demo se recrea con `./scripts/dev.sh`.
 - Errores de la API: `application/problem+json` con 400, 401, 403, 404, 409, 422 (saldo) y 500 sin detalles. Lanzá las excepciones de `common/error`; no armes respuestas de error en controllers.
 - Todo endpoint nuevo exige sesión salvo que se agregue a `PUBLIC_PATHS` en `SecurityConfig`. Health: `GET /actuator/health`.
-- El front llama a producción (URL hardcodeada) hasta T-021.
+- `VITE_API_URL` se fija al construir el front: si cambia, hay que construir de nuevo o reiniciar Vite.
 - Hay credenciales viejas en el historial de git (T-015): **no las copies** a ningún lado.
 - Docker Hub puede responder 429: `docker login` o reintentar.
 - Nube con proxy: Docker Hub o Maven pueden dar 429 y `docker build` puede fallar con `PKIX path building failed`. Ver [SETUP](docs/SETUP.md) → En la nube.

@@ -1,23 +1,15 @@
-import { useState } from 'react'
-
-export default function MoneyInput ({ value, onChange }) {
-  const [amount, setAmount] = useState(value)
-
-  const handleChange = (event) => {
-    const inputAmount = event.target.value
-    const sanitizedAmount = inputAmount.replace(/\D/g, '')
-    setAmount(sanitizedAmount)
-    onChange(sanitizedAmount) // Notificar al componente padre del cambio
-  }
-
+/** Importe en pesos enteros. `value` son solo dígitos. */
+export default function MoneyInput ({ label, value, onChange }) {
   return (
     <div className='flex items-center'>
       <input
         type='text'
-        value={amount === '' ? '' : '$' + amount}
-        onChange={handleChange}
+        inputMode='numeric'
+        aria-label={label}
+        value={value && `$${value}`}
+        onChange={(event) => onChange(event.target.value.replace(/\D/g, ''))}
         placeholder='$000'
-        className='text-end py-1 w-10 sm:w-20 max-w-48 focus:outline-none bg-transparent'
+        className='text-end py-1 w-12 sm:w-20 focus:outline-hidden bg-transparent'
       />
       <span>.00</span>
     </div>

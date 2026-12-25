@@ -1,9 +1,9 @@
 import { Field, ErrorMessage } from 'formik'
 
-export default function FormInput ({ id, name, type, placeholder, errors, value }) {
+export default function FormInput ({ id, name, type, placeholder, errors, value, step }) {
   const invalid = 'invalid:border-red-600 invalid:text-red-600 invalid:border-red-600 focus:invalid:ring-red-500'
 
-  const normal = 'focus:outline-none  text-white'
+  const normal = 'focus:outline-hidden  text-white'
   return (
     <div className='mb-2 h-[90px] w-full'>
       <label
@@ -17,6 +17,7 @@ export default function FormInput ({ id, name, type, placeholder, errors, value 
           ${errors ? invalid : normal}`}
         id={id}
         type={type}
+        step={step}
         placeholder={placeholder}
         name={id}
         value={value || ''}

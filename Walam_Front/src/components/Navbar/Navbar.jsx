@@ -4,7 +4,7 @@ import { FaCircleQuestion } from 'react-icons/fa6'
 import { FaBell } from 'react-icons/fa'
 import { MdMenu } from 'react-icons/md'
 import whiteIcon from '../../assets/icon_white.png'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)

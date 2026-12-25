@@ -1,4 +1,3 @@
-import Footer from './Footer/Footer'
 import NavBar from './Navbar/Navbar'
 import FormButton from './FormButton/FormButton'
 import FormInput from './FormInput/FormInput'
@@ -11,5 +10,9 @@ import CountrySelect from './CountrySelect/CountrySelect'
 import DisplayDate from './DisplayDate/DisplayDate'
 import ForeignInfo from './ForeingInfo/ForeignInfo'
 import Modal from './Modal/Modal'
+import FormError from './FormError/FormError'
+import EntityTable from './EntityTable/EntityTable'
+import CardRequest from './CardRequest/CardRequest'
+import QuickLinks from './QuickLinks/QuickLinks'
 
-export { Modal, CountrySelect, Footer, NavBar, FormButton, FormInput, PasswordInput, ActionButton, RoundButton, HistoryItem, DashboardDesktop, DisplayDate, ForeignInfo }
+export { Modal, FormError, EntityTable, CardRequest, QuickLinks, CountrySelect, NavBar, FormButton, FormInput, PasswordInput, ActionButton, RoundButton, HistoryItem, DashboardDesktop, DisplayDate, ForeignInfo }
