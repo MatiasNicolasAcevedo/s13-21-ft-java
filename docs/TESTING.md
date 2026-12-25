@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Base medida el 2026-10-10: back **1 test**, cobertura de **línea 11.1 %**, **rama 0 %**; front sin tests; sin E2E. Detalle: [auditoría §6.7](audits/2026-10-10-initial.md).
+Medido el 2026-12-25: back **41 tests**, **60 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. El front y las pruebas de punta a punta llegan con T-021 y T-030.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |
@@ -15,7 +15,7 @@ Base medida el 2026-10-10: back **1 test**, cobertura de **línea 11.1 %**, **ra
 | Front · cobertura | v8 (Vitest) | trinquete |
 | E2E | **Playwright** (desktop + mobile, trazas y screenshots en fallos) | pocos smoke de flujos críticos |
 
-La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) · front [T-021](tasks/T-021-front-toolchain.md) · E2E [T-030](tasks/T-030-e2e-and-accessibility.md). Hasta T-006, los tests de back usan la DB del compose (la levanta `verify.sh`).
+Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)). Falta: front [T-021](tasks/T-021-front-toolchain.md) · E2E [T-030](tasks/T-030-e2e-and-accessibility.md).
 
 ## 2. Qué testear y qué no
 - **Sí:** reglas de negocio, validaciones, permisos (con y sin token, dueño vs. otro usuario), contratos de API (status + cuerpo), estados de UI (cargando/error/vacío), bugs corregidos.
@@ -25,8 +25,8 @@ La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) �
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.
 - Front: `*.test.jsx` junto al componente (`src/Routes/Login/Presentation/LoginInfo.test.jsx`).
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
-- **Archivo de referencia por tipo** (copiá su estilo): contexto `WalamApplicationTests.java` (hoy el único). T-006 agrega el de integración y el de `@WebMvcTest`; T-021 el de componente; T-030 el E2E. Al crearlos, actualizá esta lista.
-- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con la DB arriba) · front (después de T-021) `cd Walam_Front && npx vitest run ruta/al/archivo.test.jsx`.
+- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `transaction/TransactionFlowTest.java`, sobre la base común `support/IntegrationTest.java`. T-021 agrega el de componente y T-030 el E2E.
+- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front (después de T-021) `cd Walam_Front && npx vitest run ruta/al/archivo.test.jsx`.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.
@@ -36,7 +36,7 @@ La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) �
 5. Tests deterministas: sin depender del orden, la hora (`Clock` inyectable), la red ni datos compartidos entre tests.
 
 ## 5. Cobertura como trinquete
-Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral inicial del back al crear JaCoCo (T-006): **línea 10 %**. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
+Medir la base, fijar el umbral en ese valor **redondeado hacia abajo** y **no bajarlo nunca**; cada auditoría lo sube. Umbral del back: **60 % de líneas** (T-006), en `Walam/pom.xml`; el código que genera Lombok no se cuenta. Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
 
 ## 6. Opcional
 Mutation testing puntual en auditorías: PIT (`org.pitest:pitest-maven`) en `service/impl` y Stryker en el front.

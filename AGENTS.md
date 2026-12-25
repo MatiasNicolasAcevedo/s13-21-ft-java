@@ -25,7 +25,7 @@ Back: Java 17 (compila y testea también con 21), Spring Boot 3.2.2, Spring Secu
 | Todo en contenedores | `docker compose --profile app up -d --build --wait` · apagar: `docker compose --profile app down -v` |
 | Desarrollo | `./scripts/dev.sh` (`Ctrl+C` corta; `--down` apaga la DB) |
 | **Gate** | `./scripts/verify.sh` (o `--server` / `--client`); logs en `.verify-logs/` |
-| Un test de back | `cd Walam && ./mvnw -B test -Dtest=WalamApplicationTests#contextLoads` (necesita la DB) |
+| Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
 | Un test de front | todavía no hay infraestructura (T-021); después: `cd Walam_Front && npx vitest run <archivo>` |
 | E2E | todavía no existe (T-030) |
 
@@ -51,7 +51,7 @@ Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `do
 ## 7. Convenciones actuales (no las ideales)
 - Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/TransactionController.java` + `service/impl/TransactionServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
 - Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. Referencia: `src/Routes/Login/`. 2 espacios, sin `;` (estilo standard).
-- Tests: back `src/test/java/...` espejando el paquete, sufijo `Tests`/`Test` (referencia: `WalamApplicationTests.java`; los de unidad/slice llegan con T-006). Front: ver `docs/TESTING.md` (llegan con T-021).
+- Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: llegan con T-021.
 
 ## 8. Git (detalle en [CONTRIBUTING.md](CONTRIBUTING.md))
 Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits en inglés con `Refs: T-NNN`, squash.
@@ -65,7 +65,7 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 
 ## 10. Gotchas del entorno
 - `Walam/.env` se lee **desde el directorio de trabajo**: corré `./mvnw` dentro de `Walam/`.
-- El test de contexto necesita la DB arriba (`docker compose up -d --wait`); `verify.sh` la levanta solo.
+- Los tests del back levantan su propio PostgreSQL: necesitan Docker corriendo, no la DB del compose ni `Walam/.env`.
 - `ddl-auto: create`: cada arranque del back **borra los datos**; el usuario demo se recrea con `./scripts/dev.sh`.
 - Errores HTTP del back salen como `403` (por `/error` bloqueado) hasta T-002.
 - El front llama a producción (URL hardcodeada) hasta T-021.

@@ -97,6 +97,7 @@ public class AuthService {
                 .build();
     }
 
+    private static final int MAX_ALIAS_LENGTH = 25;
     private static final List<String> palabras = Arrays.asList(
             "amarillo", "banana", "cielo", "delfin", "elefante",
             "fuego", "guitarra", "helicoptero", "isla", "jirafa",
@@ -115,11 +116,17 @@ public class AuthService {
             "valiente", "wisdom", "xenial", "yesterday", "zen"
     );
 
-    private static String generateAlias(){
+    /** Dos palabras y "eco": nunca más largo que la columna. */
+    public static String generateAlias() {
         Random random = new Random();
-        String palabra1= palabras.get(random.nextInt(palabras.size()-1));
-        String palabra2= palabras.get(random.nextInt(palabras.size()-1));
+        String alias;
+        do {
+            alias = randomWord(random) + "." + randomWord(random) + ".eco";
+        } while (alias.length() > MAX_ALIAS_LENGTH);
+        return alias;
+    }
 
-        return palabra1+"."+palabra2+"."+"eco";
+    private static String randomWord(Random random) {
+        return palabras.get(random.nextInt(palabras.size()));
     }
 }

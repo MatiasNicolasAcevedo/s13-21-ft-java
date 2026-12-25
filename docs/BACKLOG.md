@@ -5,12 +5,12 @@
 
 ## 🔨 En curso / en revisión
 - T-019 · Plan the portfolio closeout · PR #3 → [tarea](tasks/T-019-portfolio-plan.md)
-- T-001 · Remove leaked secrets and dead modules → [tarea](tasks/T-001-externalize-secrets.md)
+- T-001 · Remove leaked secrets and dead modules · PR #4 → [tarea](tasks/T-001-externalize-secrets.md)
+- T-006 · Set up backend test infrastructure · PR #5 → [tarea](tasks/T-006-backend-test-infra.md)
 
 ## ✅ Cola
 
 **Etapa 1 · Segura y verificable**
-- T-006 · M · Set up backend test infrastructure → [tarea](tasks/T-006-backend-test-infra.md)
 - T-002 · M · Lock down the API and return correct errors → [tarea](tasks/T-002-lock-down-api.md)
 - T-021 · L · Rebuild the front toolchain and API client → [tarea](tasks/T-021-front-toolchain.md)
 
