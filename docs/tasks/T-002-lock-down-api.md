@@ -18,7 +18,7 @@ Solo el login, el registro, la documentación y el health son públicos; cada us
 - **No incluye:** cambiar el modelo de movimientos (T-023), roles.
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
+- [ ] `./scripts/verify.sh`: back en verde; front sin problemas nuevos respecto de `develop` (64 de lint hasta T-021) y la cobertura no baja
 - [ ] Los probes de la auditoría §4 repetidos: obtenido igual a esperado
 - [ ] Sin token, todo lo que no es público da 401
 - [ ] Pedir el movimiento de otro usuario da 404

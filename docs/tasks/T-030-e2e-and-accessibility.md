@@ -1,6 +1,6 @@
 # T-030 · Add end-to-end and accessibility checks
 - Estado: Lista · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
-- Rama: `test/T-030-e2e-and-accessibility` (desde `develop` actualizado) · Depende de: T-028 y T-029 · Spec/ADR: [spec wallet](../specs/wallet.md)
+- Rama: `test/T-030-e2e-and-accessibility` (desde `develop` actualizado) · Depende de: T-025, T-028 y T-029 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
 ## Por qué

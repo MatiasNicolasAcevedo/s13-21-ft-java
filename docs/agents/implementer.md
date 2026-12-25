@@ -30,7 +30,7 @@ Independiente: desde `develop`. Dependiente: desde la rama del PR del que depend
 - Pedí la revisión en una sesión nueva con `reviewer.md`. Mientras tanto, seguí con la próxima tarea.
 
 ## 6. Merge
-- Squash, solo cuando la revisión independiente aprobó el último commit y `verify.sh` pasó en local sobre ese commit. No hay CI: esa corrida es el control.
+- Squash, solo cuando la revisión independiente aprobó el último commit y `verify.sh` pasó en local sobre ese commit. No hay CI: esa corrida es el control. Excepción hasta T-021: [CONTRIBUTING](../../CONTRIBUTING.md) §5.
 - PR apilado: cambiá su base a `develop`, incorporá `develop` con **merge** (sin force push) y volvé a correr `verify.sh`.
 - La tarea mergeada pasa a "Hecho" en el PR siguiente.
 
