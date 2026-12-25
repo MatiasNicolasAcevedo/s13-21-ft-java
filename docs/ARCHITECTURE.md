@@ -9,7 +9,7 @@ flowchart LR
     server["server<br/>Spring Boot :8080"]
     db[("db<br/>PostgreSQL 17 :5432<br/>volumen walam-db")]
   end
-  client -.->|"hoy: API de producción (Render)<br/>objetivo: VITE_API_URL (T-004)"| server
+  client -.->|"hoy: API de producción (Render)<br/>objetivo: VITE_API_URL (T-021)"| server
   server -->|JDBC| db
   server -->|SMTP| gmail[(Gmail)]
   client -->|Analytics / login Google| firebase[(Firebase)]
@@ -113,4 +113,4 @@ Contrato completo: `http://localhost:8080/v3/api-docs` (springdoc).
 - Migración de versiones en pasos chicos protegidos por tests → [ADR 0002](adr/0002-upgrade-path.md).
 - JWT stateless con secreto por entorno, `/api/**` autenticado, DTOs de respuesta (nunca entidades), errores `ProblemDetail` → T-001, T-002.
 - Esquema versionado con Flyway → T-011.
-- Front con un único cliente HTTP configurado por `VITE_API_URL` → T-004.
+- Front con un único cliente HTTP configurado por `VITE_API_URL` → T-021.

@@ -1,5 +1,5 @@
 # T-013 · Enable Dependabot for Maven, npm and GitHub Actions
-- Estado: Bloqueada · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
+- Estado: En pausa (2026-12-25): no hay minutos de GitHub Actions; el control de calidad corre en local
 - Fase: P0 Estabilizar
 - Rama: `ci/T-013-dependabot` (desde `develop` actualizado) · Depende de: T-007 (CI en verde) · Spec/ADR: [ADR 0002](../adr/0002-upgrade-path.md)
 - Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño

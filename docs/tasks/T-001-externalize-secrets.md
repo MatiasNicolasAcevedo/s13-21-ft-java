@@ -1,44 +1,29 @@
-# T-001 · Move hardcoded secrets to environment configuration
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
-- Fase: P0 Estabilizar
-- Rama: `fix/T-001-externalize-secrets` (crearla desde `develop` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
-- Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño
+# T-001 · Remove leaked secrets and dead modules
+- Estado: Lista · Etapa: 1 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Rama: `fix/T-001-externalize-secrets` (desde `develop` actualizado) · Depende de: — · Spec/ADR: —
+- Revisa: 🧠 sesión nueva
 
 ## Por qué
-🔴 Secretos commiteados: secreto JWT en `Walam/src/main/java/org/nocountry/walam/main/auth/service/JwtService.java:25`; usuario y app password de Gmail en `Walam/src/main/resources/application.yaml:34-35` y como default en `email/config/EmailConfig.java:16,19`. Auditoría §6.6.
+🔴 El secreto del JWT está en `auth/service/JwtService.java:25` y una app password de Gmail en `application.yaml:34-35` y `email/config/EmailConfig.java:16,19`. El módulo de mail no tiene ningún flujo que lo use, y `googleauth/` es un `main` suelto con un `while (true)`.
 
 ## Objetivo
-El back lee el secreto JWT y las credenciales SMTP **solo** de variables de entorno; el árbol actual no contiene esos valores.
+El back lee el secreto del JWT solo del entorno y ya no tiene el código muerto que traía las otras credenciales.
 
 ## Alcance
-- Incluye: propiedades `jwt.secret` (← `JWT_SECRET`), `jwt.expiration-ms` (← `JWT_EXPIRATION_MS`, default 3 h), `email.username`/`email.password` (← `MAIL_USERNAME`/`MAIL_PASSWORD`, sin default), host/port con default; fallo rápido al arrancar si falta `JWT_SECRET`; `Walam/.env.example` y `docker-compose.yml` con valores **nuevos e inventados** (`openssl rand -base64 32` para el JWT; mail vacío o de prueba); `docs/SETUP.md` (tabla de variables); README §"Configurar variables" (lista de prod).
-- **No incluye:** rotar los secretos reales (lo hace el 👤 en T-015), reescribir el historial de git, cambiar el algoritmo/firma del JWT, autorización de endpoints (T-002).
-
-## Leer antes
-- `auth/service/JwtService.java` (completo, 139 líneas) · `email/config/EmailConfig.java:13-45` · `application.yaml` · `Walam/.env.example` · `docs/SETUP.md` §Variables.
-
-## Archivos previstos
-- modificar: `JwtService.java`, `EmailConfig.java`, `application.yaml`, `Walam/.env.example`, `docker-compose.yml`, `docs/SETUP.md`, `README.md` · crear: `src/test/java/.../auth/service/JwtServiceTest.java`, `src/test/resources/application-test.yaml` o propiedades de test equivalentes.
-
-## Tests
-- Unitario `JwtServiceTest`: genera token para un `UserDetails` y lo valida; token con otra clave → inválido; token expirado (expiración configurable) → inválido.
-- El test de contexto sigue pasando con `JWT_SECRET` definido para tests (sin valor real).
-
-## Pasos sugeridos
-1. Inyectar `@Value("${jwt.secret}")` (o `@ConfigurationProperties`) en `JwtService`; quitar la constante.
-2. Quitar los defaults literales de `EmailConfig` y los valores de `application.yaml:34-35` (dejar `${MAIL_USERNAME:}`).
-3. Generar valores locales nuevos para el `.example` y el compose; documentar.
-4. `git grep` de los prefijos de los valores viejos (sin pegarlos en ningún archivo) → 0 resultados.
+- `JWT_SECRET` obligatorio y `JWT_EXPIRATION_MS` opcional (3 h); el back no arranca sin el primero y el mensaje dice qué falta.
+- Valor local nuevo e inventado en `Walam/.env.example` y `docker-compose.yml`; tabla de SETUP y README al día.
+- Borrar `email/`, `googleauth/`, `DemoController`, `AccountController`, sus plantillas y dependencias (mail, thymeleaf, zxing, totp).
+- Quitar el estado compartido `userDetails` de `AuthService` (mezcla usuarios si dos entran a la vez).
+- **No incluye:** rotar las credenciales reales (T-015, dueño), reescribir el historial de git, autorización de endpoints (T-002).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh --server` pasa (y el resumen muestra más tests que antes)
-- [ ] `git grep -n "SECRET_KEY =" Walam/` no devuelve nada y `application.yaml` no tiene credenciales
-- [ ] Sin `JWT_SECRET` el back no arranca y el log dice qué falta; con `cp Walam/.env.example Walam/.env` arranca sin editar nada
-- [ ] `docker compose --profile app up -d --build --wait` + register/login del README siguen funcionando
-- [ ] `.example`, compose, SETUP y README actualizados
+- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
+- [ ] Los valores viejos no aparecen en el árbol (`git grep`)
+- [ ] Sin `JWT_SECRET` el back no arranca y el log lo explica; con el `.example` copiado arranca sin editar nada
+- [ ] `JwtServiceTest`: token válido, de otra clave y vencido
 
 ## Notas de implementación
 - Hecho: … · Pendiente: … · Próximo paso: …
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → nuevas tareas: …
+- PR: #N · Qué cambió: … · Pendientes → …

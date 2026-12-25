@@ -15,7 +15,7 @@ Base medida el 2026-10-10: back **1 test**, cobertura de **línea 11.1 %**, **ra
 | Front · cobertura | v8 (Vitest) | trinquete |
 | E2E | **Playwright** (desktop + mobile, trazas y screenshots en fallos) | pocos smoke de flujos críticos |
 
-La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) · front [T-008](tasks/T-008-frontend-test-infra.md) · E2E [T-014](tasks/T-014-e2e-infra.md). Hasta T-006, los tests de back usan la DB del compose (la levanta `verify.sh`).
+La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) · front [T-021](tasks/T-021-front-toolchain.md) · E2E [T-030](tasks/T-030-e2e-and-accessibility.md). Hasta T-006, los tests de back usan la DB del compose (la levanta `verify.sh`).
 
 ## 2. Qué testear y qué no
 - **Sí:** reglas de negocio, validaciones, permisos (con y sin token, dueño vs. otro usuario), contratos de API (status + cuerpo), estados de UI (cargando/error/vacío), bugs corregidos.
@@ -25,8 +25,8 @@ La infraestructura se crea en: back [T-006](tasks/T-006-backend-test-infra.md) �
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.
 - Front: `*.test.jsx` junto al componente (`src/Routes/Login/Presentation/LoginInfo.test.jsx`).
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
-- **Archivo de referencia por tipo** (copiá su estilo): contexto `WalamApplicationTests.java` (hoy el único). T-006 agrega el de integración y el de `@WebMvcTest`; T-008 el de componente; T-014 el E2E. Al crearlos, actualizá esta lista.
-- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con la DB arriba) · front (después de T-008) `cd Walam_Front && npx vitest run ruta/al/archivo.test.jsx`.
+- **Archivo de referencia por tipo** (copiá su estilo): contexto `WalamApplicationTests.java` (hoy el único). T-006 agrega el de integración y el de `@WebMvcTest`; T-021 el de componente; T-030 el E2E. Al crearlos, actualizá esta lista.
+- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con la DB arriba) · front (después de T-021) `cd Walam_Front && npx vitest run ruta/al/archivo.test.jsx`.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.

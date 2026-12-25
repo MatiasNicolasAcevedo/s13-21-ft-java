@@ -1,29 +1,26 @@
 # Roadmap
 
-Una tarea a la vez, en el orden de [BACKLOG.md](BACKLOG.md). Cada fase cierra con un tag `v0.x.0` ([CONTRIBUTING §7](../CONTRIBUTING.md)).
+Destino: una billetera de demo completa, que se abre con un clic, se recorre en pocos minutos y muestra buen trabajo de back y front. El recorrido está en la [spec](specs/wallet.md) y el aspecto en la [guía visual](specs/design.md).
 
-## P0 · Estabilizar → `v0.1.0`
-**Objetivo:** seguro, verificable y levantable por cualquiera.
-**Criterio de salida (verificable):**
-- [ ] `git grep` no encuentra los secretos de la auditoría en el árbol actual y fueron rotados (T-001, T-015).
-- [ ] Sin token, `GET /api/v1/users-all` y `/api/v1/transactions` devuelven 401; ninguna respuesta incluye `password` (T-002).
-- [ ] `./scripts/verify.sh` en verde en `develop` y **CI en verde** (T-003, T-007).
-- [ ] El front local habla con el back local (`VITE_API_URL`) (T-004).
-- [ ] README verificado de punta a punta en ambos modos, sin ⚠️.
-- [ ] Infra de tests back (JaCoCo con umbral + Testcontainers), front (Vitest+RTL+MSW) y E2E smoke (T-006, T-008, T-014).
-- [ ] Flujos críticos 1–6 de la auditoría caracterizados (T-009, T-010).
-- [ ] Esquema con Flyway, sin `ddl-auto: create` (T-011).
-- [ ] Rama por defecto protegida (T-016).
-**Tareas:** T-001 … T-016.
+## Etapa 1 · Segura y verificable
+Tareas: T-001, T-006, T-002, T-021.
+- [ ] Sin credenciales en el código; nadie accede a datos ajenos.
+- [ ] `./scripts/verify.sh` en verde, con tests de los flujos de dinero.
+- [ ] El front habla con el back local y no miente sobre el resultado.
 
-## P1 · Actualizar → `v0.2.0`
-**Objetivo:** versiones vigentes en pasos chicos, protegidos por la red de P0 ([ADR 0002](adr/0002-upgrade-path.md)).
-**Criterio de salida:** Boot 3.5 (luego 4.x) y Java 21+; Node 24, Vite 8, React 19, ESLint flat; `npm audit` sin críticas/altas; Dependabot activo (T-013); CI en verde.
+## Etapa 2 · Una billetera creíble
+Tareas: T-011, T-022, T-023, T-024, T-025.
+- [ ] Esquema versionado, importes exactos y operaciones seguras ante reintentos.
+- [ ] Donaciones con impacto, tarjeta y una cuenta de demo con historia.
+- [ ] Java 21 y Spring Boot 4.
 
-## P2 · Terminar → `v0.3.0`
-**Objetivo:** cerrar la funcionalidad a medias, cada feature con spec y tests.
-**Criterio de salida:** recuperar contraseña, logout real, decisión sobre login Google/2FA/divisas/soporte implementada o eliminada; dinero en `BigDecimal`; errores `ProblemDetail`; sin código muerto (`googleauth/`, endpoints de prueba).
+## Etapa 3 · Diseño nuevo, celular y escritorio
+Tareas: T-026, T-027, T-028, T-029.
+- [ ] Todas las pantallas según la guía visual, sin scroll horizontal desde 360 px.
+- [ ] Ninguna opción sin función.
 
-## P3 · Pulir para portfolio → `v1.0.0`
-**Objetivo:** presentable.
-**Criterio de salida:** sin scroll horizontal en 375/768/1280 px; accesibilidad básica (labels, un `h1` por página, foco); cobertura ≥ 70 % en servicios y lógica de front; README con capturas actuales, badges de CI/cobertura y licencia; demo online verificada; release `v1.0.0`.
+## Etapa 4 · Portfolio → `v1.0.0`
+Tareas: T-030, T-031, T-032, T-033, T-034.
+- [ ] Pruebas de punta a punta y de accesibilidad.
+- [ ] Docker listo para desplegar y demo online publicada.
+- [ ] README con capturas, tráiler y recorrido narrado.

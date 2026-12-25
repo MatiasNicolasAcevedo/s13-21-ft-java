@@ -15,7 +15,7 @@ Ninguna credencial presente en el historial sigue siendo válida.
 2. **Ya:** en https://console.cloud.google.com/apis/credentials (proyecto de Firebase `ecopay-…`) → la API key del navegador → **Application restrictions: HTTP referrers** con tu dominio de Vercel y `localhost:5173`; o rotala (Regenerate key) y actualizá Vercel cuando exista `VITE_FIREBASE_*`.
 3. **Después de mergear T-001:** generá un secreto nuevo con `openssl rand -base64 32` y cargalo en Render → servicio del back → Environment → `JWT_SECRET` (y `MAIL_USERNAME`/`MAIL_PASSWORD` con una app password nueva si querés mantener el mail). Redeploy. Todos los tokens viejos dejan de servir (es lo esperado).
 4. Opcional: activá *Secret scanning* y *Push protection* en GitHub → Settings → Code security.
-5. Opcional (decisión): reescribir el historial con `git filter-repo` no es necesario si rotaste todo; si igual lo querés, pedí una tarea 🧠 (rompe los clones existentes).
+5. Opcional (decisión): reescribir el historial con `git filter-repo` no es necesario si rotaste todo; si igual lo querés, pedí una tarea (rompe los clones existentes).
 
 ## Criterios de aceptación
 - [ ] La app password vieja figura como revocada

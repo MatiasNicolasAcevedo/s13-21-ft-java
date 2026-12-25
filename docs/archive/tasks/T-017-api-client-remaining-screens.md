@@ -1,5 +1,5 @@
 # T-017 · Use the shared API client in the remaining screens (part 2)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-021](../../tasks/T-021-front-toolchain.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `refactor/T-017-api-client-remaining-screens` (desde `develop` actualizado) · Depende de: T-004 · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo)

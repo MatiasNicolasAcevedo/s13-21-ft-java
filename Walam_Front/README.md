@@ -8,7 +8,7 @@ Interfaz de EcoPay. Visión general y modo "todo en contenedores": [README raíz
    ```bash
    cp .env.example .env.local
    ```
-   Resultado esperado: existe `.env.local`. ⚠️ Hoy `VITE_API_URL` no se usa: todas las llamadas van a producción hasta [T-004](../docs/tasks/T-004-api-base-url-from-env.md).
+   Resultado esperado: existe `.env.local`. ⚠️ Hoy `VITE_API_URL` no se usa: todas las llamadas van a producción hasta [T-021](../docs/tasks/T-021-front-toolchain.md).
 3. **Dependencias:**
    ```bash
    npm ci
@@ -25,10 +25,10 @@ Interfaz de EcoPay. Visión general y modo "todo en contenedores": [README raíz
 |---|---|
 | Gate del front (lint + build + tests) | `../scripts/verify.sh --client` |
 | Desarrollo | `npm run dev` |
-| Lint | `npm run lint` (⚠️ hoy falla: [T-003](../docs/tasks/T-003-fix-frontend-lint.md)) |
+| Lint | `npm run lint` (⚠️ hoy falla: [T-021](../docs/tasks/T-021-front-toolchain.md)) |
 | Build | `npm run build` → `dist/` |
 | Preview del build | `npm run preview` |
-| Tests / un solo test | todavía no hay ([T-008](../docs/tasks/T-008-frontend-test-infra.md)); después: `npx vitest run src/.../X.test.jsx` |
+| Tests / un solo test | todavía no hay ([T-021](../docs/tasks/T-021-front-toolchain.md)); después: `npx vitest run src/.../X.test.jsx` |
 | Imagen Docker local | `docker build -t walam-client .` (nginx; no es la de Vercel) |
 
 ## Estructura

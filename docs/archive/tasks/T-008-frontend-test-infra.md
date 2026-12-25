@@ -1,5 +1,5 @@
 # T-008 · Set up frontend test infrastructure (Vitest + RTL + MSW)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Reemplazada por [T-021](../../tasks/T-021-front-toolchain.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `test/T-008-frontend-test-infra` (desde `develop` actualizado) · Depende de: T-004 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño

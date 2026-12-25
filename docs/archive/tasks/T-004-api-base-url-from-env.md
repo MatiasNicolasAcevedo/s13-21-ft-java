@@ -1,5 +1,5 @@
 # T-004 · Read the API base URL from VITE_API_URL (shared client, part 1)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🤖 agente gratuito
+- Estado: Reemplazada por [T-021](../../tasks/T-021-front-toolchain.md) (2026-12-25)
 - Fase: P0 Estabilizar
 - Rama: `refactor/T-004-api-base-url-from-env` (desde `develop` actualizado) · Depende de: T-003 · Spec/ADR: —
 - Revisa: 🧠 modelo de frontera (toca configuración)

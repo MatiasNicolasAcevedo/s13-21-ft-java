@@ -13,7 +13,7 @@
   <img alt="Spring Boot 3.2" src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB">
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
-  <!-- Badges de CI y cobertura: se agregan con T-007 y T-006. Licencia: decisión pendiente del dueño. -->
+  <!-- Licencia: decisión pendiente del dueño. -->
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@ Cada parte tiene un archivo de ejemplo **commiteado**; el archivo real está en 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
 | `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` |
-| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL` (⚠️ hoy el código no la usa: [T-004](docs/tasks/T-004-api-base-url-from-env.md)) |
+| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL` (⚠️ hoy el código no la usa: [T-021](docs/tasks/T-021-front-toolchain.md)) |
 
 Desde la raíz del repo:
 
@@ -151,7 +151,7 @@ docker compose --profile app down -v
    ```bash
    cd Walam_Front && npm ci && npm run dev
    ```
-   Resultado esperado: `Local: http://localhost:5173/`. ⚠️ **Hoy falla la conexión con el back local:** el front llama a la API de producción hasta que se complete [T-004](docs/tasks/T-004-api-base-url-from-env.md).
+   Resultado esperado: `Local: http://localhost:5173/`. ⚠️ **Hoy falla la conexión con el back local:** el front llama a la API de producción hasta que se complete [T-021](docs/tasks/T-021-front-toolchain.md).
 7. **Crear el usuario de prueba e iniciar sesión** (no hay datos seed y la base se recrea en cada arranque del back).
    ```bash
    curl -s -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"demo","password":"Demo1234!","email":"demo@example.com"}'
@@ -164,7 +164,7 @@ docker compose --profile app down -v
    ```bash
    ./scripts/verify.sh
    ```
-   Resultado esperado: `Resumen: server: ✅ build ✅ tests (...) · client: ✅ lint ✅ build ...`. ⚠️ **Hoy falla el lint del front:** ver [T-003](docs/tasks/T-003-fix-frontend-lint.md).
+   Resultado esperado: `Resumen: server: ✅ build ✅ tests (...) · client: ✅ lint ✅ build ...`. ⚠️ **Hoy falla el lint del front:** ver [T-021](docs/tasks/T-021-front-toolchain.md).
 9. **Apagar y limpiar.** `Ctrl+C` en las terminales del back y del front, y después:
    ```bash
    docker compose down -v
@@ -186,7 +186,7 @@ docker compose --profile app down -v
 | `Connection refused` a `localhost:5432` | la DB no está arriba | `docker compose up -d --wait` |
 | `port is already allocated` (5432) | hay otro Postgres local | `DB_PORT=5433 docker compose up -d --wait` y en `Walam/.env` usá `localhost:5433` |
 | Puerto 8080 o 5173 ocupado | otro proceso | cerralo o ver "Puertos" en [docs/SETUP.md](docs/SETUP.md) |
-| El front muestra datos de otro lado / "Cargando información..." | el front apunta a producción | conocido: [T-004](docs/tasks/T-004-api-base-url-from-env.md) |
+| El front muestra datos de otro lado / "Cargando información..." | el front apunta a producción | conocido: [T-021](docs/tasks/T-021-front-toolchain.md) |
 | Errores devuelven `403` en vez de `400/401/404` | `/error` bloqueado por Spring Security | conocido: [T-002](docs/tasks/T-002-lock-down-api.md) |
 | Los usuarios desaparecen al reiniciar el back | `ddl-auto: create` recrea el esquema | conocido: [T-011](docs/tasks/T-011-flyway-baseline.md); volvé a registrar el demo |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
@@ -203,11 +203,11 @@ Opciones `--server` y `--client`; los logs quedan en `.verify-logs/`. Hoy hay 1 
 
 ## Cómo se trabaja
 
-GitHub Flow con Conventional Commits y un PR por tarea: [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)): 🤖 el agente gratuito de IntelliJ para tareas chicas y 🧠 un modelo de frontera para lo complejo, con el tablero en [docs/BACKLOG.md](docs/BACKLOG.md).
+GitHub Flow con Conventional Commits y un PR por tarea: [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)), con la cola en [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## Estado y roadmap
 
-[docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md) · [Auditoría inicial](docs/audits/2026-10-10-initial.md)
+[docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md) · [Revisión para el cierre](docs/audits/2026-12-25-closeout-plan.md)
 
 Recursos originales del equipo: [prototipo en Figma](https://www.figma.com/proto/JqeVizlLMPgJSF8Hi4iWQM/s13-21-ft-Java-Dise%C3%B1o?node-id=1166-989&scaling=scale-down) · [colección de Postman](https://drive.google.com/file/d/1V16jwVYbMnqIDw6iH2M6pC28MOALSR4A/view?usp=drive_link) · [DER](https://i.ibb.co/tYnTpxz/ingenieria-inversa-der.png) · [diagrama en draw.io](https://app.diagrams.net/#G1F_qXfrsFEWTUob3Hx7nafSsru8PtKZfG).
 
