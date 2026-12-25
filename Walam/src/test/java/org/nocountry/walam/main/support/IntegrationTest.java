@@ -81,7 +81,7 @@ public abstract class IntegrationTest {
                     .method(method, payload == null
                             ? HttpRequest.BodyPublishers.noBody()
                             : HttpRequest.BodyPublishers.ofString(payload));
-            headers.forEach(request::header);
+            headers.forEach(request::setHeader);
             if (token != null) {
                 request.header("Authorization", "Bearer " + token);
             }

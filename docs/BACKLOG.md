@@ -38,13 +38,12 @@
 ## 📥 Backlog (sin refinar)
 - Recuperar contraseña por mail, con un servidor de correo local en compose
 - `Ana` y `ana` se pueden registrar como usuarios distintos
-- Un login con un carácter nulo (`\u0000`) en el usuario da 500; debería dar 400
+- Un login con un carácter nulo (`\u0000`) en el usuario y un `multipart/form-data` sin `boundary` dan 500; deberían dar 400
 - Límite de intentos de login (antes de publicar el back)
 - E2E en Firefox y WebKit
 - TypeScript en el front
 - Formateador en el back (Spotless)
 - Licencia: MIT sugerida; la decide el dueño con el equipo original
-- La API acepta y devuelve YAML además de JSON desde Spring Boot 4 (lo activa una dependencia de Swagger): dejar solo JSON
 
 ## ⏸️ En pausa
 - T-007 (CI) y T-013 (Dependabot): sin minutos de GitHub Actions → [archivo](archive/tasks/)
