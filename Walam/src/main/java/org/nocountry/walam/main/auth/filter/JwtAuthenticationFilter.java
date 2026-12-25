@@ -5,8 +5,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import org.nocountry.walam.main.auth.service.JwtService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -17,18 +17,28 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
+
 @Component
-@RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
+    private final HandlerExceptionResolver errors;
+
+    public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService,
+                                   @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) {
+        this.jwtService = jwtService;
+        this.userDetailsService = userDetailsService;
+        this.errors = errors;
+    }
 
     /**
      * Si el token sirve, deja al usuario autenticado. Si no, el pedido sigue sin sesión:
-     * lo público funciona igual y lo privado responde 401.
+     * lo público funciona igual y lo privado responde 401. Una falla del servidor, como la base caída,
+     * no es un problema del token: corta el pedido y responde 500.
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -38,6 +48,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 authenticate(token, request);
             } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
                 logger.debug("Token rechazado: " + e.getMessage());
+            } catch (RuntimeException e) {
+                errors.resolveException(request, response, null, e);
+                return;
             }
         }
         filterChain.doFilter(request, response);

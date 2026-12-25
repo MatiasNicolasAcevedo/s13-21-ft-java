@@ -82,7 +82,7 @@ cp Walam/.env.example Walam/.env
 cp Walam_Front/.env.example Walam_Front/.env.local
 ```
 
-En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` un `JWT_SECRET` propio y `CORS_ALLOWED_ORIGINS` con la dirección del front. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, un `JWT_SECRET` propio y `CORS_ALLOWED_ORIGINS` con la dirección del front. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 

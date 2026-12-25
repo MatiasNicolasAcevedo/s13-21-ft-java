@@ -40,6 +40,7 @@
 
 ## 📥 Backlog (sin refinar)
 - Recuperar contraseña por mail, con un servidor de correo local en compose
+- `Ana` y `ana` se pueden registrar como usuarios distintos
 - Límite de intentos de login (antes de publicar el back)
 - E2E en Firefox y WebKit
 - TypeScript en el front

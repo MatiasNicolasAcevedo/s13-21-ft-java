@@ -132,7 +132,8 @@ class TransactionFlowTest extends IntegrationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"deposit,0", "deposit,-5", "deposit,null", "withdraw,0", "withdraw,-5", "withdraw,null"})
+    @CsvSource({"deposit,0", "deposit,-5", "deposit,null", "withdraw,0", "withdraw,-5", "withdraw,null",
+            "deposit,1e999", "deposit,10000000.01", "deposit,'\"NaN\"'", "withdraw,1e999"})
     void importeInvalido_seRechazaConElMotivo(String operation, String amount) {
         Response response = post("/api/v1/" + operation, "{\"amount\":" + amount + "}", ana.token());
 
@@ -142,7 +143,7 @@ class TransactionFlowTest extends IntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"0", "-5", "null"})
+    @ValueSource(strings = {"0", "-5", "null", "1e999", "\"NaN\""})
     void transferencia_conImporteInvalido_seRechazaSinTocarNada(String amount) {
         deposit(ana, 10);
         deposit(beto, 10);

@@ -29,6 +29,8 @@ Solo el login, el registro, la documentación y el health son públicos; cada us
 - Un token inválido o vencido no corta el pedido: sigue sin sesión, así que las rutas públicas funcionan y el resto da 401.
 - Un movimiento ajeno da 404 y no 403, para no revelar que existe.
 - Se agregó 422 para saldo insuficiente, que ya estaba en la [spec](../specs/wallet.md).
+- Una falla del servidor, como la base caída, da 500 y no 401: así el front no la confunde con una sesión vencida.
+- Se agregó un tope de $ 10.000.000 por operación: antes `1e999` se aceptaba como infinito y rompía los saldos.
 - Desde esta tarea el front publicado no funciona contra este back (rutas y errores nuevos): se corrige en T-021.
 
 ## Resultado

@@ -9,6 +9,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -18,6 +19,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.sql.SQLException;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -25,6 +27,9 @@ import java.util.TreeMap;
 @Slf4j
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+
+    private static final String UNIQUE_VIOLATION = "23505";
+    private static final String INTERNAL_ERROR = "Algo salió mal de nuestro lado. Probá de nuevo en un rato.";
 
     @ExceptionHandler
     ProblemDetail handle(NotFoundException e) {
@@ -46,11 +51,13 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.UNPROCESSABLE_ENTITY, e.getMessage());
     }
 
-    /** Dos pedidos a la vez con el mismo dato único: la base rechaza el segundo. */
+    /** Dos pedidos a la vez con el mismo dato único: la base rechaza el segundo. Cualquier otra causa es un dato inválido. */
     @ExceptionHandler
     ProblemDetail handle(DataIntegrityViolationException e) {
         log.warn("Restricción de la base: {}", e.getMostSpecificCause().getMessage());
-        return problem(HttpStatus.CONFLICT, "Alguno de los datos ya está en uso.");
+        return e.getMostSpecificCause() instanceof SQLException sql && UNIQUE_VIOLATION.equals(sql.getSQLState())
+                ? problem(HttpStatus.CONFLICT, "Alguno de los datos ya está en uso.")
+                : problem(HttpStatus.BAD_REQUEST, "Alguno de los datos no es válido.");
     }
 
     /** No distingue usuario inexistente de clave incorrecta, para no revelar qué usuarios existen. */
@@ -61,6 +68,12 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 : "Iniciá sesión para continuar.");
     }
 
+    /** No se pudo comprobar la clave, por ejemplo porque la base no responde: es una falla nuestra, no del usuario. */
+    @ExceptionHandler
+    ProblemDetail handle(AuthenticationServiceException e) {
+        return handle((Exception) e);
+    }
+
     @ExceptionHandler
     ProblemDetail handle(AccessDeniedException e) {
         return problem(HttpStatus.FORBIDDEN, "No tenés permiso para hacer esto.");
@@ -69,7 +82,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler
     ProblemDetail handle(Exception e) {
         log.error("Error no previsto", e);
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "Algo salió mal de nuestro lado. Probá de nuevo en un rato.");
+        return problem(HttpStatus.INTERNAL_SERVER_ERROR, INTERNAL_ERROR);
     }
 
     @Override
@@ -94,6 +107,25 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             NoResourceFoundException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         return handleExceptionInternal(
                 e, problem(HttpStatus.NOT_FOUND, "Esa dirección no existe."), headers, status, request);
+    }
+
+    /** Los demás errores de Spring traen el texto en inglés: se cambia por uno para el usuario. */
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception e, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        boolean ownText = e instanceof MethodArgumentNotValidException
+                || e instanceof HttpMessageNotReadableException
+                || e instanceof NoResourceFoundException;
+        return super.handleExceptionInternal(e, ownText ? body : generic(status), headers, status, request);
+    }
+
+    static ProblemDetail generic(HttpStatusCode status) {
+        return ProblemDetail.forStatusAndDetail(status, switch (status.value()) {
+            case 404 -> "Esa dirección no existe.";
+            case 405 -> "Esa operación no está disponible en esta dirección.";
+            case 415 -> "Los datos tienen que enviarse como JSON.";
+            default -> status.is5xxServerError() ? INTERNAL_ERROR : "El pedido no es válido.";
+        });
     }
 
     private static ProblemDetail problem(HttpStatus status, String detail) {

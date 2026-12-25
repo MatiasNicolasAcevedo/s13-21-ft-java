@@ -18,7 +18,7 @@ class ApiSecurityTest extends IntegrationTest {
             "GET,/api/v1/users", "PUT,/api/v1/user-update", "GET,/api/v1/transaction/1",
             "POST,/api/v1/deposit", "POST,/api/v1/withdraw", "POST,/api/v1/transfer", "POST,/api/v1/card/create",
             "GET,/api/v1/users-all", "GET,/api/v1/user/1", "GET,/api/v1/transactions",
-            "GET,/actuator/env", "GET,/cualquier-cosa"})
+            "GET,/actuator/env", "GET,/cualquier-cosa", "GET,/error"})
     void sinSesion_todoLoQueNoEsPublicoDa401(String method, String path) {
         Response response = send(method, path, null, null);
 
@@ -42,6 +42,17 @@ class ApiSecurityTest extends IntegrationTest {
     @ValueSource(strings = {"/api/v1/users-all", "/api/v1/user/1", "/api/v1/transactions"})
     void listadosDeTodosLosUsuarios_yaNoExisten(String path) {
         assertProblem(get(path, registerUser().token()), 404);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"GET,/api//v1/users,400", "GET,/api/v1/transaction/abc,400", "GET,/error,404",
+            "DELETE,/api/v1/users,405", "GET,/cualquier-cosa,404"})
+    void conSesion_unPedidoMalArmadoDiceQuePasaEnEspaniol(String method, String path, int status) {
+        Response response = send(method, path, null, registerUser().token());
+
+        assertProblem(response, status);
+        assertThat(response.json().get("detail").asText()).endsWith(".").matches(".*(pedido|dirección|operación).*");
+        assertThat(response.json().get("instance").asText()).endsWith(path.substring(path.lastIndexOf('/')));
     }
 
     @Test
