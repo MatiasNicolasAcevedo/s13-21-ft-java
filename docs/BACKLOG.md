@@ -4,7 +4,6 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-006 · Set up backend test infrastructure · PR #5 → [tarea](tasks/T-006-backend-test-infra.md)
 - T-002 · Lock down the API and return correct errors · PR #6 → [tarea](tasks/T-002-lock-down-api.md)
 
 ## ✅ Cola
@@ -55,6 +54,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-006 · Set up backend test infrastructure · PR #5
 - T-001 · Remove leaked secrets and dead modules · PR #4
 - T-019 · Plan the portfolio closeout · PR #3
 - T-000 · Bootstrap the agent harness and audit the project · PR #1

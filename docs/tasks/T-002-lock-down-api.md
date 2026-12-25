@@ -14,7 +14,6 @@ Solo el login, el registro, la documentación y el health son públicos; cada us
 - Borrar `users-all`, `user/{id}`, `/transactions` y los ocho `PATCH user/update-*`, que ninguna pantalla usa. `transaction/{id}` solo para su dueño.
 - DTO de respuesta sin contraseña; ninguna entidad JPA sale por la API.
 - `application/problem+json` para 400, 401, 403, 404, 409 y 500 sin detalles internos; registro validado y usuario repetido → 409.
-- Alias generado: puede medir hasta 27 caracteres y la columna admite 25, así que algunos registros fallan al azar.
 - Orígenes de CORS por variable y cabeceras de seguridad activas; Actuator con `/actuator/health`.
 - **No incluye:** cambiar el modelo de movimientos (T-023), roles.
 
