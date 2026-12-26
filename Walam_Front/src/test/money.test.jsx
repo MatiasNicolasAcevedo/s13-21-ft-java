@@ -79,6 +79,19 @@ describe('cargar y retirar', () => {
     expect(screen.getByRole('button', { name: 'Cargar $\u00a0100.000,00' })).toBeInTheDocument()
   })
 
+  it('al volver con Tab queda todo seleccionado: lo que se escribe reemplaza al importe', async () => {
+    const app = renderApp('/cargar')
+    const amount = await screen.findByLabelText('Importe')
+
+    await app.user.type(amount, '1000')
+    await app.user.tab()
+    await app.user.tab({ shift: true })
+    expect(amount).toHaveFocus()
+    await app.user.keyboard('500')
+
+    expect(screen.getByRole('button', { name: 'Cargar $\u00a0500,00' })).toBeInTheDocument()
+  })
+
   it('un importe escrito con punto de miles también se puede corregir', async () => {
     const app = renderApp('/retirar')
     const amount = await screen.findByLabelText('Importe')

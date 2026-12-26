@@ -11,7 +11,7 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ✅ | 2026-12-25: back 196 tests · front lint, build y 109 tests |
+| `verify.sh` | ✅ | 2026-12-25: back 196 tests · front lint, build y 110 tests |
 | Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
 | Uso en local | ✅ | front y back conectados, con cuentas de demo; los datos se conservan al reiniciar |
 | Tests | 🟡 | back: 98 % de líneas; front: 97 %, con sesión, movimientos, donaciones, tarjeta y perfil; de punta a punta, ninguno (T-030) |
