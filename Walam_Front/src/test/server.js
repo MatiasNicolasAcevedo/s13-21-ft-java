@@ -27,8 +27,8 @@ export const resetApi = () => {
     card: null
   }
   movements = [
-    { receipt: 'EP0000000002', type: 'TRANSFER_OUT', income: false, amount: 500, counterparty: 'Beto Paz', note: 'Cena', createdAt: '2026-12-21T12:00:00Z' },
-    { receipt: 'EP0000000001', type: 'TOP_UP', income: true, amount: 1500, counterparty: 'Banco Demo', note: null, createdAt: '2026-12-20T18:30:00Z' }
+    { receipt: 'EP0000000002', type: 'TRANSFER_OUT', income: false, amount: 500, counterparty: 'Beto Paz', counterpartyAlias: 'luna.mar.eco', note: 'Cena', createdAt: '2026-12-21T12:00:00Z' },
+    { receipt: 'EP0000000001', type: 'TOP_UP', income: true, amount: 1500, counterparty: 'Banco Demo', counterpartyAlias: null, note: null, createdAt: '2026-12-20T18:30:00Z' }
   ]
 }
 
@@ -36,10 +36,21 @@ const PAGE_SIZE = 2
 
 const move = (sign) => async ({ request }) => {
   if (!request.headers.get('Idempotency-Key')) return problem(400, 'El pedido no es válido.')
-  const { amount } = await request.json()
+  const { amount, to, entity, note = null } = await request.json()
   if (sign < 0 && amount > me.account.balance) return problem(422, 'Tu saldo no alcanza para esta operación.')
   me.account.balance += sign * amount
-  return HttpResponse.json({ receipt: 'EP0000000003', amount }, { status: 201 })
+  const movement = {
+    receipt: 'EP0000000003',
+    type: to ? 'TRANSFER_OUT' : sign > 0 ? 'TOP_UP' : 'WITHDRAWAL',
+    income: sign > 0,
+    amount,
+    counterparty: to ? 'Beto Paz' : entity,
+    counterpartyAlias: to ?? null,
+    note,
+    createdAt: '2026-12-25T15:00:00Z'
+  }
+  movements.unshift(movement)
+  return HttpResponse.json(movement, { status: 201 })
 }
 
 export const server = setupServer(
@@ -63,8 +74,9 @@ export const server = setupServer(
   http.get(`${API}/api/v1/movements`, ({ request }) => {
     const params = new URL(request.url).searchParams
     const page = Number(params.get('page'))
-    const found = movements.filter(({ counterparty, note }) =>
-      `${counterparty} ${note ?? ''}`.toLowerCase().includes(params.get('q').toLowerCase()))
+    const types = params.get('type')?.split(',')
+    const found = movements.filter(({ type, counterparty, note }) => (!types || types.includes(type)) &&
+      `${counterparty} ${note ?? ''}`.toLowerCase().includes((params.get('q') ?? '').toLowerCase()))
     return HttpResponse.json({
       items: found.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE),
       page,
@@ -72,6 +84,19 @@ export const server = setupServer(
       totalItems: found.length
     })
   }),
+  http.get(`${API}/api/v1/movements/summary`, ({ request }) => HttpResponse.json({
+    month: new URL(request.url).searchParams.get('month'),
+    income: 1500,
+    expense: 800,
+    byType: [
+      { type: 'TOP_UP', total: 1500, count: 1 },
+      { type: 'TRANSFER_OUT', total: 500, count: 1 },
+      { type: 'DONATION', total: 300, count: 1 }
+    ]
+  })),
+  http.get(`${API}/api/v1/recipients`, ({ request }) => new URL(request.url).searchParams.get('q') === 'luna.mar.eco'
+    ? HttpResponse.json({ name: 'Beto Paz', alias: 'luna.mar.eco' })
+    : problem(404, 'No encontramos esa cuenta.')),
   http.get(`${API}/api/v1/movements/:receipt`, ({ params }) => {
     const movement = movements.find(({ receipt }) => receipt === params.receipt)
     return movement ? HttpResponse.json(movement) : problem(404, 'No encontramos ese movimiento.')

@@ -3,7 +3,8 @@ import { LuEllipsis, LuLogOut } from 'react-icons/lu'
 import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import Logo from '../components/Logo'
 import { UserProvider } from '../Context/UserProvider'
-import { Loading } from '../components/States'
+import { useUser } from '../Context/useUser'
+import { LoadError, Loading } from '../components/States'
 import { clearSession, getToken, sessionExpired, subscribeToSession } from '../services/session'
 import { ACTIVITY, CARD, HOME, SECONDARY, TRANSFER } from './sections'
 import { useFocusOnChange } from './useFocusOnChange'
@@ -27,11 +28,19 @@ const Tab = ({ to, label, Icon, main = false }) => (
   </li>
 )
 
+/** Hay un saldo a la vista, pero puede ser viejo. Si no hay ninguno, el error lo muestra cada pantalla. */
+function StaleBalance () {
+  const { user, error, refresh } = useUser()
+  if (!user || !error) return null
+  return <div className='pb-6'><LoadError onRetry={refresh}>No pudimos actualizar tu saldo: el que ves puede ser viejo.</LoadError></div>
+}
+
 /** Pantallas con sesión: barra inferior en celular y lateral en escritorio. Sin sesión, lleva a entrar. */
 export default function UserLayout () {
   const token = useSyncExternalStore(subscribeToSession, getToken)
-  const { pathname, search } = useLocation()
-  const main = useFocusOnChange(pathname)
+  const { pathname, search, state } = useLocation()
+  // En una operación con pasos, cada paso cuenta como otra pantalla.
+  const main = useFocusOnChange(`${pathname} ${state?.step ?? ''}`)
 
   if (!token) {
     const expired = sessionExpired()
@@ -59,6 +68,7 @@ export default function UserLayout () {
           <p className='rounded-full border border-line px-3 py-1 text-sm text-muted lg:rounded-none lg:border-0'>Dinero ficticio</p>
         </header>
         <main id='contenido' ref={main} tabIndex={-1} className='px-5 pt-6 pb-28 outline-none lg:px-10 lg:py-10'>
+          <StaleBalance />
           <Suspense fallback={<Loading />}><Outlet /></Suspense>
         </main>
         <nav aria-label='Barra inferior' className='fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden'>

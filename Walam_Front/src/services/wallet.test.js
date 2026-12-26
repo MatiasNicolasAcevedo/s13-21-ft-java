@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { API, problem, server } from '../test/server'
+import { saveToken } from './session'
 import { topUp } from './wallet'
 
 describe('clave de las operaciones', () => {
@@ -28,6 +29,52 @@ describe('clave de las operaciones', () => {
     expect(keys[1]).toBe(keys[0])
     expect(keys[2]).not.toBe(keys[0])
     expect(keys[0]).toMatch(/^[0-9a-f]{32}$/)
+  })
+
+  /** Lo que queda después de recargar: el módulo arranca de cero y el almacenamiento sigue. */
+  const reload = async () => {
+    vi.resetModules()
+    return import('./wallet')
+  }
+  /** Token con la forma de los del back. */
+  const tokenOf = (username, issuedAt = 1) => `x.${btoa(JSON.stringify({ sub: username, iat: issuedAt }))}.x`
+  afterEach(() => vi.useRealTimers())
+
+  it('después de recargar, repetir la que quedó sin respuesta usa la misma clave', async () => {
+    const keys = answer(() => HttpResponse.error(), ok, ok)
+    await expect(topUp(10, 'Banco')).rejects.toThrow()
+
+    const reloaded = await reload()
+    await reloaded.topUp(10, 'Banco')
+    await reloaded.topUp(10, 'Banco')
+
+    expect(keys[1]).toBe(keys[0])
+    expect(keys[2]).not.toBe(keys[0])
+  })
+
+  it('la clave es de la persona: sigue si vuelve a entrar y otra no la usa', async () => {
+    const keys = answer(() => HttpResponse.error(), ok, ok)
+    saveToken(tokenOf('ana'))
+    await expect(topUp(10, 'Banco')).rejects.toThrow()
+
+    saveToken(tokenOf('beto'))
+    await topUp(10, 'Banco')
+    saveToken(tokenOf('ana', 2))
+    await topUp(10, 'Banco')
+
+    expect(keys[1]).not.toBe(keys[0])
+    expect(keys[2]).toBe(keys[0])
+  })
+
+  it('pasada una hora, la misma operación es otra nueva', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    const keys = answer(() => HttpResponse.error(), ok)
+    await expect(topUp(10, 'Banco')).rejects.toThrow()
+
+    vi.setSystemTime(Date.now() + 61 * 60 * 1000)
+    await topUp(10, 'Banco')
+
+    expect(keys[1]).not.toBe(keys[0])
   })
 
   it('con la sesión vencida, la clave se conserva para después de entrar', async () => {
