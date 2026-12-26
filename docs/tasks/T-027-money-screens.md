@@ -1,5 +1,5 @@
 # T-027 · Build home, transfers and activity
-- Estado: Lista · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: En revisión · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-027-money-screens` (desde `develop` actualizado) · Depende de: T-026 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
@@ -18,12 +18,16 @@ Inicio, cargar, retirar, transferir, historial y comprobante, completos.
 - **No incluye:** donaciones, tarjeta y QR (T-028).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
-- [ ] Recorridos 1 a 4 y 6 de la spec probados a 375 y 1280 px contra el back
-- [ ] Cada pantalla tiene carga, vacío y error
+- [x] `./scripts/verify.sh` pasa y la cobertura no baja
+- [x] Recorridos 1 a 4 y 6 de la spec probados a 375 y 1280 px contra el back
+- [x] Cada pantalla tiene carga, vacío y error
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Toda operación termina en el mismo comprobante, `/actividad/{receipt}`: también se puede volver a abrir desde el historial.
+- Los pasos de una transferencia van en el historial del navegador: «atrás» vuelve al paso anterior.
+- Los importes aceptan `12.500,50` y también `100.50`; lo dudoso (`1,234`) se rechaza con un ejemplo.
+- Los días y los meses se calculan con la hora de Argentina, como en el back.
+- Los bancos son inventados: salieron los logos de billeteras reales. También salió Divisas, que mostraba cotizaciones fijas de 2024.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Pendientes → …
+- PR: #14 · Qué cambió: inicio, cargar, retirar, transferir en tres pasos, actividad con filtros y resumen, comprobante · Pendientes → donaciones, tarjeta, QR y perfil (T-028)

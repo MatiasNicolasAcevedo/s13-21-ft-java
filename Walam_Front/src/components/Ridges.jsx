@@ -7,10 +7,10 @@ const LAYERS = [
   ['#0e4a34', 'M0 540c80 4 130-34 206-28s110 42 188 34 118-58 196-54 138 38 210 24V600H0Z']
 ]
 
-/** Dibujo decorativo de la marca. Ocupa todo su contenedor, apoyado en el borde de abajo. */
+/** Dibujo decorativo de la marca. Se estira hasta ocupar todo su contenedor, sin recortar ninguna capa. */
 export default function Ridges ({ className = '' }) {
   return (
-    <svg viewBox='0 0 800 600' preserveAspectRatio='xMidYMax slice' aria-hidden='true' className={className}>
+    <svg viewBox='0 0 800 600' preserveAspectRatio='none' aria-hidden='true' className={className}>
       {LAYERS.map(([color, path]) => <path key={color} fill={color} d={path} />)}
     </svg>
   )

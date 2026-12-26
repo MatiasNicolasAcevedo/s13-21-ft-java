@@ -8,7 +8,7 @@ export default function NotFound () {
       <h1 className='text-4xl'>No encontramos esa página</h1>
       <p>Puede que el enlace esté mal escrito o que ya no exista.</p>
       <Button to='/'>Ir al inicio</Button>
-      <Ridges className='absolute inset-x-0 top-[45%] aspect-[4/3] min-h-full w-full' />
+      <Ridges className='absolute inset-x-0 bottom-0 h-1/2 w-full' />
     </main>
   )
 }

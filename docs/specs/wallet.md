@@ -17,7 +17,7 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 8. **Cobrar y pagar con QR**: genero un código con importe; la otra persona lo abre y paga.
 
 ## Criterios de aceptación (→ tests)
-- [ ] Un importe inválido (cero, negativo, más de dos decimales, mayor al saldo) se rechaza con un mensaje que dice cómo seguir, y el saldo no cambia.
+- [x] Un importe inválido (cero, negativo, más de dos decimales, mayor al saldo) se rechaza con un mensaje que dice cómo seguir, y el saldo no cambia.
 - [ ] La pantalla dice que una operación salió bien solo si el back la confirmó.
 - [x] Repetir un envío (doble clic, reintento de red) no mueve el dinero dos veces.
 - [ ] Nadie puede ver movimientos, tarjeta ni datos de otra cuenta.

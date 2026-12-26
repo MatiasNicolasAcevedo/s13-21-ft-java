@@ -13,7 +13,7 @@ function Row ({ movement }) {
         </span>
         <span className='min-w-0 grow'>
           <span className='block font-semibold wrap-anywhere'>{describeMovement(movement)}</span>
-          <span className='block text-sm text-muted wrap-anywhere'>{formatTime(createdAt)}{note && ` · ${note}`}</span>
+          <span className='line-clamp-2 text-sm text-muted wrap-anywhere'>{formatTime(createdAt)}{note && ` · ${note}`}</span>
         </span>
         <span className={`shrink-0 font-semibold tabular-nums ${income ? 'text-hoja' : ''}`}>
           {income ? '+' : '−'} {formatMoney(amount)}

@@ -4,13 +4,12 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-026 · Build the design system, shell and auth screens · PR #13 → [tarea](tasks/T-026-design-system-and-auth.md)
+- T-027 · Build home, transfers and activity · PR #14 → [tarea](tasks/T-027-money-screens.md)
 
 ## ✅ Cola
 
 **Etapa 3 · Diseño nuevo**
 
-- T-027 · L · Build home, transfers and activity → [tarea](tasks/T-027-money-screens.md)
 - T-028 · L · Build donations, card, QR, profile and help → [tarea](tasks/T-028-donations-card-qr-screens.md)
 - T-029 · M · Redesign the landing page → [tarea](tasks/T-029-landing.md)
 
@@ -44,6 +43,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-026 · Build the design system, shell and auth screens · PR #13 → [tarea](tasks/T-026-design-system-and-auth.md)
 - T-025 · Seed a believable demo account · PR #12 → [tarea](tasks/T-025-demo-seed.md)
 - T-024 · Add donations, a manageable card and QR payment requests · PR #11 → [tarea](tasks/T-024-donations-and-card.md)
 - T-023 · Model wallet movements properly · PR #10 → [tarea](tasks/T-023-wallet-movements.md)

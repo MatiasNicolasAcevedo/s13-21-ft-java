@@ -98,12 +98,12 @@ export default function Activity () {
     <Page title='Actividad' wide>
       <div className='grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]'>
         <Panel className='order-2 lg:order-1'>
-          <search className='grid gap-3 sm:grid-cols-3'>
-            <label className='flex flex-col gap-1 text-sm font-semibold sm:col-span-3'>
+          <search className='grid gap-3 sm:grid-cols-2'>
+            <label className='flex flex-col gap-1 text-sm font-semibold sm:col-span-2'>
               Buscar por nombre o concepto
               <input type='search' maxLength={60} value={typed} onChange={(event) => setTyped(event.target.value)} className={`${CONTROL} font-normal`} />
             </label>
-            <label className='flex flex-col gap-1 text-sm font-semibold sm:col-span-2'>
+            <label className='flex flex-col gap-1 text-sm font-semibold'>
               Tipo
               <select value={kind} onChange={(event) => change('tipo', event.target.value)} className={`${CONTROL} font-normal`}>
                 <option value=''>Todos</option>

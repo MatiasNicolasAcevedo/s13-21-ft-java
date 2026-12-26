@@ -87,7 +87,7 @@ function AmountStep ({ draft, balance, onNext }) {
     <Page title='¿Cuánto?' back='/transferir'>
       <Panel>
         <div className='flex items-center gap-3 pb-5'><Person {...draft.recipient} /></div>
-        <Formik initialValues={{ amount: '', note: '' }} validationSchema={schema} onSubmit={onNext}>
+        <Formik initialValues={{ amount: draft.amount ?? '', note: draft.note ?? '' }} validationSchema={schema} onSubmit={onNext}>
           <Form noValidate className='flex flex-col gap-5'>
             <AmountField hint={`Tenés ${formatMoney(balance)} disponibles.`} />
             <TextField name='note' label='Concepto (opcional)' autoComplete='off' />
@@ -125,7 +125,7 @@ function ConfirmStep ({ draft: { recipient, amount: text, note }, onDone }) {
         <div className='flex flex-col gap-3'>
           <Notice>{error}</Notice>
           <Button busy={busy} onClick={confirm}>Transferir {formatMoney(amount)}</Button>
-          <Button variant='secondary' to='/transferir' replace state={{ step: 'importe', recipient }}>Cambiar el importe</Button>
+          <Button variant='secondary' to='/transferir' replace state={{ step: 'importe', recipient, amount: text, note }}>Cambiar el importe</Button>
         </div>
       </Panel>
     </Page>

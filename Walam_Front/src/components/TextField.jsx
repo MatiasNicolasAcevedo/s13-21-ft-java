@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { useField } from 'formik'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 
-const CONTROL = 'w-full min-h-12 rounded-control border bg-surface px-3.5 text-base text-ink placeholder:text-muted'
+const CONTROL = 'w-full min-h-12 rounded-control border bg-surface px-3.5 text-ink placeholder:text-muted'
 
 /** Campo de un formulario de Formik, con su etiqueta, ayuda y error. `format` acomoda lo escrito al salir del campo. */
 export default function TextField ({ label, hint, type = 'text', options, format, big = false, ...props }) {
@@ -22,7 +22,7 @@ export default function TextField ({ label, hint, type = 'text', options, format
     id,
     'aria-invalid': failed ? true : undefined,
     'aria-describedby': failed ? `${id}-error` : hint ? `${id}-hint` : undefined,
-    className: `${CONTROL} ${failed ? 'border-danger' : 'border-muted/60'} ${isPassword ? 'pr-12' : ''} ${big ? 'min-h-16 font-display text-3xl font-semibold tabular-nums' : ''}`
+    className: `${CONTROL} ${failed ? 'border-danger' : 'border-muted/60'} ${isPassword ? 'pr-12' : ''} ${big ? 'min-h-16 font-display text-3xl font-semibold tabular-nums' : 'text-base'}`
   }
 
   return (

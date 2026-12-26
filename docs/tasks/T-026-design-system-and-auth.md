@@ -1,5 +1,5 @@
 # T-026 · Build the design system, shell and auth screens
-- Estado: En revisión · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-026-design-system-and-auth` (desde `develop` actualizado) · Depende de: T-021 y T-023 · Spec/ADR: [guía visual](../specs/design.md)
 - Revisa: 🧠 sesión nueva
 

@@ -125,10 +125,10 @@ El front manda la misma clave al reintentar una operación que quedó sin respue
 |---|---|---|
 | `POST /auth/register` · `POST /auth/login` | no | Registro, Login |
 | `GET /api/v1/me` (perfil, cuenta y tarjeta) · `PUT /api/v1/me` | sí | Inicio, CVU, Tarjeta, Datos |
-| `POST /api/v1/movements/top-up` · `/withdrawal` · `/transfer` · `/donation` | sí | Cajero, Transferir, Donaciones |
-| `GET /api/v1/movements` (filtros `type`, `q`, `from`, `to`; páginas) · `/movements/{receipt}` | sí | Inicio, Historial, Detalle |
-| `GET /api/v1/movements/summary?month=2026-12` | sí | todavía ninguna (T-027) |
-| `GET /api/v1/recipients?q=` (alias, CVU o cuenta exactos) | sí | todavía ninguna (T-027) |
+| `POST /api/v1/movements/top-up` · `/withdrawal` · `/transfer` · `/donation` | sí | Cargar, Retirar, Transferir, Donar |
+| `GET /api/v1/movements` (filtros `type`, `q`, `from`, `to`; páginas) · `/movements/{receipt}` | sí | Inicio, Actividad, Comprobante |
+| `GET /api/v1/movements/summary?month=2026-12` | sí | Inicio, Actividad |
+| `GET /api/v1/recipients?q=` (alias, CVU o cuenta exactos) | sí | Transferir |
 | `GET /api/v1/projects` | sí | Donaciones |
 | `GET /api/v1/impact` | sí | todavía ninguna (T-028) |
 | `POST /api/v1/card` (la pide o devuelve la que hay) · `PATCH /api/v1/card` (pausa) · `GET /api/v1/card/secrets` (número y CVV) | sí | Inicio, Tarjeta |
