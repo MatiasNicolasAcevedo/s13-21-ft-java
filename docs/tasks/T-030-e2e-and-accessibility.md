@@ -12,6 +12,7 @@ Sin CI, las pruebas locales son la única red antes de mergear.
 ## Alcance
 - Playwright con los ocho recorridos de la spec y axe en cada pantalla.
 - **No incluye:** otros navegadores (Backlog).
+- Casos que jsdom no reproduce: volver a un importe con Tab y escribir otro lo reemplaza (1000 → 500 carga $ 500), y la barra inferior no tapa el foco.
 
 ## Criterios de aceptación
 - [ ] Todos los recorridos pasan a 375 y 1280 px

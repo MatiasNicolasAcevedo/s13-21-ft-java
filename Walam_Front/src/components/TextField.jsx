@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useField } from 'formik'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 
@@ -15,6 +15,18 @@ export default function TextField ({ label, hint, type = 'text', options, format
   const id = useId()
   const failed = touched && error
   const isPassword = type === 'password'
+  const input = useRef(null)
+  const wasSelected = useRef(false)
+
+  // Al llegar con Tab el navegador selecciona todo; al cambiar a lo que se edita, esa selección se pierde.
+  useLayoutEffect(() => {
+    if (focused && wasSelected.current) input.current.select()
+  }, [focused])
+
+  const enter = ({ target }) => {
+    wasSelected.current = Boolean(format) && target.value !== '' && target.selectionStart === 0 && target.selectionEnd === target.value.length
+    setFocused(true)
+  }
   const leave = (event) => {
     field.onBlur(event)
     setFocused(false)
@@ -24,7 +36,7 @@ export default function TextField ({ label, hint, type = 'text', options, format
     ...props,
     ...field,
     value: format && !focused ? format(field.value) : field.value,
-    onFocus: () => setFocused(true),
+    onFocus: enter,
     onBlur: leave,
     id,
     'aria-invalid': failed ? true : undefined,
@@ -38,7 +50,7 @@ export default function TextField ({ label, hint, type = 'text', options, format
       <div className='relative'>
         {options
           ? <select {...control}>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select>
-          : <input {...control} type={isPassword && visible ? 'text' : type} />}
+          : <input ref={input} {...control} type={isPassword && visible ? 'text' : type} />}
         {isPassword && (
           <button
             type='button'
