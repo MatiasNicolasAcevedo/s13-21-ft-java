@@ -60,6 +60,12 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     color-scheme: light;
+    /* Al avanzar con Tab, la barra inferior de celular no tapa el elemento con foco. */
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+
+    @media (width >= 64rem) {
+      scroll-padding-bottom: 0;
+    }
   }
 
   h1,

@@ -4,11 +4,13 @@ import Logo from '../components/Logo'
 import Ridges from '../components/Ridges'
 import { Loading } from '../components/States'
 import { getToken, subscribeToSession } from '../services/session'
+import { useFocusOnChange } from './useFocusOnChange'
 
 /** Registro e ingreso. Con sesión no hay nada que hacer acá: sigue a la pantalla que se había pedido. */
 export default function AuthLayout () {
   const token = useSyncExternalStore(subscribeToSession, getToken)
-  const { state } = useLocation()
+  const { pathname, state } = useLocation()
+  const main = useFocusOnChange(pathname)
   if (token) return <Navigate to={state?.from ?? '/inicio'} replace />
 
   return (
@@ -19,7 +21,7 @@ export default function AuthLayout () {
           <Logo />
         </Link>
       </header>
-      <main className='flex justify-center px-5 py-8 lg:items-center lg:px-10'>
+      <main ref={main} tabIndex={-1} className='flex justify-center px-5 py-8 outline-none lg:items-center lg:px-10'>
         <div className='flex w-full max-w-md flex-col gap-6'>
           <Suspense fallback={<Loading />}><Outlet /></Suspense>
           <p className='border-t border-line pt-4 text-sm text-muted'>EcoPay es un proyecto de portfolio. El dinero es ficticio: no uses datos ni contraseñas reales.</p>

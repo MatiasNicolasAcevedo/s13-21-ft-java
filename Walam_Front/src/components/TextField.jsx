@@ -22,7 +22,7 @@ export default function TextField ({ label, hint, type = 'text', options, format
     id,
     'aria-invalid': failed ? true : undefined,
     'aria-describedby': failed ? `${id}-error` : hint ? `${id}-hint` : undefined,
-    className: `${CONTROL} ${failed ? 'border-danger' : 'border-muted/60'} ${isPassword ? 'pr-12' : ''} ${big ? 'min-h-16 font-display text-3xl font-semibold tabular-nums' : 'text-base'}`
+    className: `${CONTROL} ${failed ? 'border-danger' : 'border-muted/75'} ${isPassword ? 'pr-12' : ''} ${big ? 'min-h-16 font-display text-3xl font-semibold tabular-nums' : 'text-base'}`
   }
 
   return (

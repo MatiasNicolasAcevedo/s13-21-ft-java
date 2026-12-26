@@ -20,7 +20,7 @@ import {
 } from '../Routes'
 
 /** Pantallas que todavía tienen el diseño anterior, hechas para fondo oscuro. Salen con T-028. */
-const legacy = (screen) => <div className='rounded-surface bg-DashboardDesktop py-4 text-white'>{screen}</div>
+const legacy = (screen) => <div className='rounded-surface bg-DashboardDesktop py-4 text-white [&_:focus-visible]:outline-white'>{screen}</div>
 
 export const routes = [
   { path: '/', element: <Suspense><OnBoarding /></Suspense> },

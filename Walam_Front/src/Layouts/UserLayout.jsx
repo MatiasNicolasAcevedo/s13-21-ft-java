@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useSyncExternalStore } from 'react'
+import { Suspense, useSyncExternalStore } from 'react'
 import { LuEllipsis, LuLogOut } from 'react-icons/lu'
 import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import Logo from '../components/Logo'
@@ -6,6 +6,7 @@ import { UserProvider } from '../Context/UserProvider'
 import { Loading } from '../components/States'
 import { clearSession, getToken, sessionExpired, subscribeToSession } from '../services/session'
 import { ACTIVITY, CARD, HOME, SECONDARY, TRANSFER } from './sections'
+import { useFocusOnChange } from './useFocusOnChange'
 
 const SIDE_LINK = 'flex min-h-11 items-center gap-3 rounded-control px-3 font-semibold text-muted hover:bg-hoja-soft hover:text-monte aria-[current=page]:bg-hoja-soft aria-[current=page]:text-monte'
 const TAB = 'group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current=page]:text-hoja'
@@ -31,15 +32,7 @@ export default function UserLayout () {
   const token = useSyncExternalStore(subscribeToSession, getToken)
   const { pathname, search, state } = useLocation()
   // En una operación con pasos, cada paso cuenta como otra pantalla.
-  const screen = `${pathname} ${state?.step ?? ''}`
-  const main = useRef(null)
-  const previous = useRef(screen)
-
-  // Al cambiar de pantalla, el foco pasa al contenido nuevo: el lector de pantalla lo anuncia.
-  useEffect(() => {
-    if (previous.current !== screen) main.current?.focus({ preventScroll: true })
-    previous.current = screen
-  }, [screen])
+  const main = useFocusOnChange(`${pathname} ${state?.step ?? ''}`)
 
   if (!token) {
     const expired = sessionExpired()
@@ -49,7 +42,7 @@ export default function UserLayout () {
 
   return (
     <UserProvider key={token}>
-      <a href='#contenido' className='sr-only z-20 rounded-control bg-hoja px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>Ir al contenido</a>
+      <a href='#contenido' className='sr-only z-20 rounded-control bg-hoja px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-3'>Ir al contenido</a>
       <div className='min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]'>
         <header className='flex items-center justify-between gap-4 px-5 pt-4 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:items-stretch lg:justify-start lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-line lg:bg-surface lg:px-4 lg:py-6'>
           <Link to='/inicio' className='rounded-control text-hoja lg:px-3'><Logo /></Link>
