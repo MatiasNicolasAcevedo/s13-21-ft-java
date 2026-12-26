@@ -92,7 +92,7 @@ export default function EntityTable ({ entities, actionLabel, ActionIcon, succes
           </tbody>
         </table>
       </div>
-      <Modal titulo={successTitle} texto='¡Operación exitosa!' isOpen={done} closeModal={() => navigate('/DashboardUser')} />
+      <Modal titulo={successTitle} texto='¡Operación exitosa!' isOpen={done} closeModal={() => navigate('/inicio')} />
     </section>
   )
 }

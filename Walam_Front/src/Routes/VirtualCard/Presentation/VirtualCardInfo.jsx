@@ -47,7 +47,7 @@ const VirtualCardInfo = () => {
   return (
     <div className='w-full px-8 flex flex-col'>
       <div className='flex items-center gap-3 self-start py-8'>
-        <Link to='/DashboardUser' aria-label='Volver'><FaArrowLeft /></Link>
+        <Link to='/inicio' aria-label='Volver'><FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>Tarjeta virtual</h1>
       </div>
       <FormError>{loadError || error}</FormError>

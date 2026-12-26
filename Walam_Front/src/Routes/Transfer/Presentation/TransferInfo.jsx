@@ -34,7 +34,7 @@ export default function TransferInfo () {
   return (
     <div className='flex flex-col px-8'>
       <div className='flex gap-3'>
-        <Link to='/DashboardUser' className='pt-3 xl:hidden' aria-label='Volver'>
+        <Link to='/inicio' className='pt-3 xl:hidden' aria-label='Volver'>
           <FaArrowLeft />
         </Link>
         <div>
@@ -62,7 +62,7 @@ export default function TransferInfo () {
                 className='bg-black text-white xl:bg-black xl:border-lime-400 disabled:bg-gray-400 cursor-pointer text-sm border border-gray-700 font-semibold mt-3 py-4 px-4 rounded-lg focus:outline-hidden focus:shadow-outline w-full'
                 value='Transferir'
               />
-              <Modal titulo='Transferencia realizada' texto='¡Operación exitosa!' isOpen={done} closeModal={() => navigate('/DashboardUser')} />
+              <Modal titulo='Transferencia realizada' texto='¡Operación exitosa!' isOpen={done} closeModal={() => navigate('/inicio')} />
             </div>
           </Form>
         )}

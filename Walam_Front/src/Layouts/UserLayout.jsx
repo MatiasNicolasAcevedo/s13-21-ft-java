@@ -1,58 +1,83 @@
-import { useSyncExternalStore } from 'react'
-import { Link, Navigate, Outlet } from 'react-router'
-import { FaCircleQuestion } from 'react-icons/fa6'
-import { FaBell } from 'react-icons/fa'
-import { NavBar, DashboardDesktop } from '../components'
+import { Suspense, useEffect, useRef, useSyncExternalStore } from 'react'
+import { LuEllipsis, LuLogOut } from 'react-icons/lu'
+import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import Logo from '../components/Logo'
 import { UserProvider } from '../Context/UserProvider'
-import { getToken, subscribeToSession } from '../services/session'
+import { Loading } from '../components/States'
+import { clearSession, getToken, sessionExpired, subscribeToSession } from '../services/session'
+import { ACTIVITY, CARD, HOME, SECONDARY, TRANSFER } from './sections'
 
-const UserLayout = () => {
+const SIDE_LINK = 'flex min-h-11 items-center gap-3 rounded-control px-3 font-semibold text-muted hover:bg-hoja-soft hover:text-monte aria-[current=page]:bg-hoja-soft aria-[current=page]:text-monte'
+const TAB = 'group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current=page]:text-hoja'
+
+const SideLink = ({ to, label, Icon }) => (
+  <li>
+    <NavLink to={to} className={SIDE_LINK}>
+      <Icon aria-hidden='true' className='text-xl' />{label}
+    </NavLink>
+  </li>
+)
+
+const Tab = ({ to, label, Icon, main = false }) => (
+  <li>
+    <NavLink to={to} className={TAB}>
+      <Icon aria-hidden='true' className={main ? 'size-8 rounded-full bg-hoja p-1.5 text-white' : 'h-8 text-2xl'} />{label}
+    </NavLink>
+  </li>
+)
+
+/** Pantallas con sesión: barra inferior en celular y lateral en escritorio. Sin sesión, lleva a entrar. */
+export default function UserLayout () {
   const token = useSyncExternalStore(subscribeToSession, getToken)
-  if (!token) return <Navigate to='/Login' replace />
+  const { pathname, search } = useLocation()
+  const main = useRef(null)
+  const previous = useRef(pathname)
+
+  // Al cambiar de pantalla, el foco pasa al contenido nuevo: el lector de pantalla lo anuncia.
+  useEffect(() => {
+    if (previous.current !== pathname) main.current?.focus({ preventScroll: true })
+    previous.current = pathname
+  }, [pathname])
+
+  if (!token) {
+    const expired = sessionExpired()
+    // Si la cerró a propósito, al volver a entrar empieza desde el inicio.
+    return <Navigate to='/ingresar' replace state={expired === false ? null : { from: pathname + search, expired }} />
+  }
 
   return (
     <UserProvider key={token}>
-      <div className='
-      box-border
-      w-full
-      h-full
-      justify-self-center
-      items-center
-      grid-cols-1
-      grid-rows-[1fr_auto_1fr]
-      lg:grid-rows-[1r_auto_1fr]'
-      >
-        <header>
-          <div className='w-full xl:hidden box-border'>
-            <NavBar />
-          </div>
+      <a href='#contenido' className='sr-only z-20 rounded-control bg-hoja px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>Ir al contenido</a>
+      <div className='min-h-dvh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]'>
+        <header className='flex items-center justify-between gap-4 px-5 pt-4 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:items-stretch lg:justify-start lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-line lg:bg-surface lg:px-4 lg:py-6'>
+          <Link to='/inicio' className='rounded-control text-hoja lg:px-3'><Logo /></Link>
+          <nav aria-label='Secciones' className='hidden grow flex-col gap-6 lg:flex'>
+            <ul className='flex flex-col gap-1'>
+              {[HOME, ACTIVITY, TRANSFER, CARD].map((section) => <SideLink key={section.to} {...section} />)}
+            </ul>
+            <ul className='flex flex-col gap-1 border-t border-line pt-6'>
+              {SECONDARY.map((section) => <SideLink key={section.to} {...section} />)}
+            </ul>
+            <button type='button' onClick={() => clearSession()} className={`${SIDE_LINK} mt-auto`}>
+              <LuLogOut aria-hidden='true' className='text-xl' />Cerrar sesión
+            </button>
+          </nav>
+          <p className='rounded-full border border-line px-3 py-1 text-sm text-muted lg:rounded-none lg:border-0'>Dinero ficticio</p>
         </header>
-        <main className='flex flex-col gap-4  items-center xl:justify-center  bg-DashboardDesktop xl:bg-dashboard-bg xl:bg-cover xl:bg-center xl:bg-no-repeat  h-screen'>
-          <div className='w-full hidden xl:flex bg-transparent pl-12'>
-            <Link to='/'><img src='/img/Logox2.png' alt='Logo EcoPay' className='w-[200px] p-4' /></Link>
-          </div>
-          <div className='flex items-center justify-center h-screen overflow-hidden '>
-            <div className='hidden xl:flex xl:w-[15%]'>
-              <NavBar />
-            </div>
-            <div className='flex p-6 flex-col xl:border xl:rounded-xl text-white border-neutral-700 h-screen xl:h-[720px] xl:w-[70%] xl:gap-4'>
-              <div className='hidden xl:flex xl:justify-end gap-3'>
-                <FaBell />
-                <Link to='/Help' className='flex gap-1'>
-                  <FaCircleQuestion />
-                  <p className='mt-[-5px]'>Ayuda</p>
-                </Link>
-              </div>
-              <div className='flex xl:gap-4'>
-                <DashboardDesktop />
-                <Outlet />
-              </div>
-            </div>
-          </div>
+        <main id='contenido' ref={main} tabIndex={-1} className='px-5 pt-6 pb-28 outline-none lg:px-10 lg:py-10'>
+          <Suspense fallback={<Loading />}><Outlet /></Suspense>
         </main>
+        <nav aria-label='Barra inferior' className='fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden'>
+          <ul className='mx-auto grid max-w-lg grid-cols-5'>
+            <Tab {...HOME} />
+            <Tab {...ACTIVITY} />
+            <Tab {...TRANSFER} main />
+            <Tab {...CARD} />
+            <Tab to='/mas' label='Más' Icon={LuEllipsis} />
+          </ul>
+        </nav>
       </div>
+      <ScrollRestoration />
     </UserProvider>
   )
 }
-
-export default UserLayout

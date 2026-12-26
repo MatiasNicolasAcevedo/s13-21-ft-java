@@ -49,7 +49,7 @@ export default function HistoryItem ({ searchTerm }) {
           const color = income ? 'text-green-500' : 'text-red-500'
           return (
             <li key={receipt}>
-              <Link to={`/HistoryDetails/${receipt}`} className='flex justify-between items-center gap-3 py-1'>
+              <Link to={`/actividad/${receipt}`} className='flex justify-between items-center gap-3 py-1'>
                 <span className='grow min-w-0 break-words'>{describeMovement(movement)}</span>
                 <Icon className={`shrink-0 ${color}`} />
                 <span className={color}>{formatMoney(amount)}</span>

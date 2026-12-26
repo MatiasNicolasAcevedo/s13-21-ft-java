@@ -1,16 +1,35 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/familjen-grotesk';
+@import '@fontsource-variable/figtree';
 
+/* Guía visual: docs/specs/design.md */
 @theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Familjen Grotesk Variable', 'Figtree Variable', system-ui, sans-serif;
+
+  --color-canvas: #f4f7f2;
+  --color-surface: #ffffff;
+  --color-line: #d5dfd2;
+  --color-ink: #12261d;
+  --color-muted: #4d6358;
+  --color-monte: #0e4a34;
+  --color-hoja: #1b7f46;
+  --color-hoja-soft: #e3f1e4;
+  --color-sol: #f6c445;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeae8;
+
+  --radius-control: 8px;
+  --radius-surface: 16px;
+  --radius-card: 24px;
+
+  /* Pantallas viejas: salen con T-027 a T-029. */
   --color-primarygray: #9b9a9a;
   --color-loginColor: #4b573e;
   --color-DashboardDesktop: #383d39;
-
-  --background-image-login-pattern: url('/src/assets/Bento_login.jpg');
-  --background-image-dashboard-bg: url('/src/assets/dashboard_bg.jpg');
   --background-image-OnBoarding-bgImage:
     url('/img/Group1.png'), url('/img/Group0.png');
   --background-image-OnBoardingFooter-bgImage: url('/img/GroupFooter.png');
-
   --background-position-right-center: right center;
   --background-position-OnBoarding-bgPosition: 0px 0px, -146px -115px;
   --background-position-OnBoardingFooter-bgPosition: right 0px;
@@ -35,5 +54,33 @@
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: light;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-hoja);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::after,
+    ::before {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

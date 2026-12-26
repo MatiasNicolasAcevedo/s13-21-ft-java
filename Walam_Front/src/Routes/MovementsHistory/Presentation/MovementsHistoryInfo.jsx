@@ -12,7 +12,7 @@ const MovementsHistoryInfo = () => {
   return (
     <div className='w-full px-8 flex flex-col items-center'>
       <div className='flex items-center gap-3 self-start py-8 '>
-        <Link to='/DashboardUser'> <FaArrowLeft /></Link>
+        <Link to='/inicio'> <FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>
           Historial de
           movimientos
