@@ -1,31 +1,25 @@
 import { request } from './apiClient'
+import { keyFor } from './pendingKeys'
 import { clearSession, saveToken } from './session'
 
 const post = (path, body) => request(path, { method: 'POST', body })
-
-const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('')
-
-/** Clave de cada operación que quedó sin respuesta. */
-const unanswered = new Map()
 
 /** Errores con los que la API asegura que no la hizo. Con otros, como un 401, pudo hacerse en un intento anterior. */
 const REJECTED = [400, 404, 409, 422]
 
 /**
  * Operación que mueve dinero. Si no llegó la respuesta (sin conexión o falla del servidor) puede haberse hecho
- * igual: al reintentar la misma va la misma clave, y la API devuelve el comprobante sin moverlo otra vez.
+ * igual: al reintentar la misma, también después de recargar, va la misma clave y la API devuelve el comprobante sin moverlo otra vez.
  */
 const operate = async (operation, body) => {
   const path = `/api/v1/movements/${operation}`
-  const id = path + JSON.stringify(body)
-  const key = unanswered.get(id) ?? newKey()
-  unanswered.set(id, key)
+  const { key, forget } = keyFor(path + JSON.stringify(body))
   try {
     const receipt = await request(path, { method: 'POST', body, headers: { 'Idempotency-Key': key } })
-    unanswered.delete(id)
+    forget()
     return receipt
   } catch (failure) {
-    if (REJECTED.includes(failure.status)) unanswered.delete(id)
+    if (REJECTED.includes(failure.status)) forget()
     throw failure
   }
 }

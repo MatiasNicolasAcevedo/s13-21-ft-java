@@ -62,6 +62,74 @@ describe('cargar y retirar', () => {
     expect(screen.getByRole('button', { name: 'Cargar $\u00a050.000,00' })).toBeInTheDocument()
   })
 
+  it('corregir un importe con separadores no lo cambia por mil', async () => {
+    const app = renderApp('/cargar')
+    const amount = await screen.findByLabelText('Importe')
+
+    await app.user.click(screen.getByRole('button', { name: '$ 100.000' }))
+    await app.user.click(amount)
+    expect(amount).toHaveValue('100000')
+    await app.user.keyboard('{Backspace}')
+    expect(screen.getByRole('button', { name: 'Cargar $\u00a010.000,00' })).toBeInTheDocument()
+
+    await app.user.tab()
+    expect(amount).toHaveValue('10.000')
+    await app.user.click(amount)
+    await app.user.keyboard('0')
+    expect(screen.getByRole('button', { name: 'Cargar $\u00a0100.000,00' })).toBeInTheDocument()
+  })
+
+  it('un importe escrito con punto de miles también se puede corregir', async () => {
+    const app = renderApp('/retirar')
+    const amount = await screen.findByLabelText('Importe')
+
+    await app.user.type(amount, '5.000,50')
+    await app.user.tab()
+    expect(amount).toHaveValue('5.000,50')
+    await app.user.click(amount)
+    expect(amount).toHaveValue('5000,50')
+  })
+
+  it('usa el saldo de ahora, no el que había al abrir la app', async () => {
+    const app = renderApp('/inicio')
+    expect(await screen.findByText('$ 1.000,00')).toBeInTheDocument()
+    me.account.balance = 3000
+
+    await app.user.click(screen.getByRole('link', { name: 'Retirar' }))
+    expect(await screen.findByText('Tenés $ 3.000,00 disponibles.')).toBeInTheDocument()
+    me.account.balance = 4000
+    await app.user.click(screen.getAllByRole('link', { name: 'Inicio' })[0])
+    expect(await screen.findByText('$ 4.000,00')).toBeInTheDocument()
+  })
+
+  it('si se corta la respuesta, actualiza el saldo', async () => {
+    server.use(http.post(`${API}/api/v1/movements/withdrawal`, () => {
+      me.account.balance = 900
+      return HttpResponse.error()
+    }))
+    const app = renderApp('/retirar')
+
+    await app.user.type(await screen.findByLabelText('Importe'), '100')
+    await app.user.click(screen.getByRole('button', { name: /Retirar/ }))
+
+    expect(await screen.findByText('Tenés $ 900,00 disponibles.')).toBeInTheDocument()
+  })
+
+  it('si no se pudo actualizar el saldo, lo avisa y se puede reintentar', async () => {
+    const app = renderApp('/cargar')
+    await app.user.type(await screen.findByLabelText('Importe'), '300')
+    server.use(http.get(`${API}/api/v1/me`, () => problem(500, 'x')))
+    await app.user.click(screen.getByRole('button', { name: /Cargar/ }))
+    await app.user.click(await screen.findByRole('link', { name: 'Volver al inicio' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos actualizar tu saldo')
+    server.resetHandlers()
+    await app.user.click(screen.getByRole('button', { name: 'Reintentar' }))
+
+    expect(await screen.findByText('$ 1.300,00')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('no se puede retirar más que el saldo', async () => {
     const app = renderApp('/retirar')
 
@@ -213,6 +281,19 @@ describe('actividad', () => {
     server.events.removeAllListeners()
   })
 
+  it('volver a «Actividad» desde el menú también borra la búsqueda', async () => {
+    const app = renderApp('/actividad')
+    await app.user.type(await screen.findByLabelText('Buscar por nombre o concepto'), 'BANCO')
+    await waitFor(() => expect(app.router.state.location.search).toBe('?buscar=BANCO'))
+
+    await app.user.click(screen.getAllByRole('link', { name: 'Actividad' })[0])
+
+    expect(await screen.findByRole('link', { name: /Beto Paz/ })).toBeInTheDocument()
+    expect(screen.getByLabelText('Buscar por nombre o concepto')).toHaveValue('')
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    expect(app.router.state.location.search).toBe('')
+  })
+
   it('sin resultados deja quitar los filtros', async () => {
     const app = renderApp('/actividad?buscar=nada')
 
@@ -236,7 +317,7 @@ describe('actividad', () => {
 
     await app.user.click(await screen.findByRole('button', { name: 'Ver más' }))
 
-    expect(await screen.findByRole('link', { name: /Caro Díaz/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Caro Díaz/ })).toHaveFocus()
     expect(screen.getByRole('link', { name: /Beto Paz/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Ver más' })).not.toBeInTheDocument()
   })

@@ -12,7 +12,7 @@ const plain = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 0, maximum
  */
 export const parseAmount = (text) => {
   const typed = text.replace(/[\s$]/g, '')
-  const grouped = /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(typed)
+  const grouped = /^[1-9]\d{0,2}(\.\d{3})+(,\d{1,2})?$/.test(typed)
   const normal = grouped ? typed.replaceAll('.', '').replace(',', '.') : typed.replace(',', '.')
   return /^\d+(\.\d{1,2})?$/.test(normal) ? Number(normal) : NaN
 }
@@ -22,6 +22,16 @@ export const formatAmount = (text) => {
   const amount = parseAmount(text)
   if (Number.isNaN(amount)) return text
   return Number.isInteger(amount) ? plain.format(amount) : formatMoney(amount).replace(/[^\d.,]/g, '')
+}
+
+/**
+ * `12.500,50` → `12500,50`, para escribir. Sin puntos de miles, borrar un dígito no cambia qué se entiende:
+ * «100.000» menos un cero sería «100.00», cien pesos.
+ */
+export const plainAmount = (text) => {
+  const amount = parseAmount(text)
+  if (Number.isNaN(amount)) return text
+  return Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace('.', ',')
 }
 
 const problemWith = (text, balance) => {

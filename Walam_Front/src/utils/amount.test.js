@@ -14,7 +14,7 @@ describe('importes', () => {
     expect(parseAmount(text)).toBe(amount)
   })
 
-  it.each(['', 'mil', '1,234', '1.23.456', '12,', '-5', '1e3', '10.5000'])('«%s» no se entiende', (text) => {
+  it.each(['', 'mil', '1,234', '1.23.456', '12,', '-5', '1e3', '10.5000', '0.500'])('«%s» no se entiende', (text) => {
     expect(parseAmount(text)).toBeNaN()
   })
 

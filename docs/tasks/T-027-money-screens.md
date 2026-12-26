@@ -26,6 +26,9 @@ Inicio, cargar, retirar, transferir, historial y comprobante, completos.
 - Toda operación termina en el mismo comprobante, `/actividad/{receipt}`: también se puede volver a abrir desde el historial.
 - Los pasos de una transferencia van en el historial del navegador: «atrás» vuelve al paso anterior.
 - Los importes aceptan `12.500,50` y también `100.50`; lo dudoso (`1,234`) se rechaza con un ejemplo.
+- Dentro del campo el importe va sin puntos de miles: con ellos, borrar un cero de «100.000» dejaba cien pesos.
+- La clave de una operación sin respuesta queda en `sessionStorage`, por persona y durante una hora: recargar y confirmar de nuevo no mueve el dinero dos veces.
+- El saldo se pide en cada pantalla y después de una operación fallida; si no se puede actualizar, se avisa.
 - Los días y los meses se calculan con la hora de Argentina, como en el back.
 - Los bancos son inventados: salieron los logos de billeteras reales. También salió Divisas, que mostraba cotizaciones fijas de 2024.
 

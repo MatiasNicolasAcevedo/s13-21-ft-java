@@ -50,9 +50,10 @@ export default function ExternalMovement ({ kind }) {
     setError('')
     try {
       const { receipt } = await operate(parseAmount(values.amount), values.entity)
-      refresh()
       navigate(`/actividad/${receipt}`, { replace: true, state: { done: true } })
     } catch (failure) {
+      // Pudo hacerse igual, o el saldo cambió en otro lado.
+      refresh()
       setErrors(failure.fields)
       setError(failure.message)
     }
@@ -75,7 +76,7 @@ export default function ExternalMovement ({ kind }) {
                 <AmountField hint={`Tenés ${formatMoney(balance)} disponibles.`} />
                 <div className='flex flex-wrap gap-2'>
                   {SHORTCUTS.map((amount) => (
-                    <Button key={amount} variant='secondary' className='text-sm' onClick={() => setFieldValue('amount', formatAmount(amount))}>
+                    <Button key={amount} variant='secondary' className='text-sm' onClick={() => setFieldValue('amount', amount)}>
                       $ {formatAmount(amount)}
                     </Button>
                   ))}

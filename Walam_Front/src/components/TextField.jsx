@@ -4,20 +4,27 @@ import { LuEye, LuEyeOff } from 'react-icons/lu'
 
 const CONTROL = 'w-full min-h-12 rounded-control border bg-surface px-3.5 text-ink placeholder:text-muted'
 
-/** Campo de un formulario de Formik, con su etiqueta, ayuda y error. `format` acomoda lo escrito al salir del campo. */
-export default function TextField ({ label, hint, type = 'text', options, format, big = false, ...props }) {
+/**
+ * Campo de un formulario de Formik, con su etiqueta, ayuda y error. `format` acomoda lo que se ve fuera de foco;
+ * `unformat`, lo que se edita y se envía.
+ */
+export default function TextField ({ label, hint, type = 'text', options, format, unformat, big = false, ...props }) {
   const [field, { touched, error }, { setValue }] = useField(props.name)
+  const [focused, setFocused] = useState(false)
   const [visible, setVisible] = useState(false)
   const id = useId()
   const failed = touched && error
   const isPassword = type === 'password'
   const leave = (event) => {
     field.onBlur(event)
-    if (format) setValue(format(event.target.value))
+    setFocused(false)
+    if (unformat) setValue(unformat(field.value))
   }
   const control = {
     ...props,
     ...field,
+    value: format && !focused ? format(field.value) : field.value,
+    onFocus: () => setFocused(true),
     onBlur: leave,
     id,
     'aria-invalid': failed ? true : undefined,

@@ -11,6 +11,16 @@ const notify = () => listeners.forEach((listener) => listener())
 
 export const getToken = () => window.localStorage.getItem(KEY)
 
+/** Usuario de la sesión según su token, o `''` si no se puede leer. Solo para separar datos locales: no prueba quién es. */
+export const sessionOwner = () => {
+  try {
+    const payload = getToken().split('.')[1].replaceAll('-', '+').replaceAll('_', '/')
+    return JSON.parse(atob(payload)).sub ?? ''
+  } catch {
+    return ''
+  }
+}
+
 export const saveToken = (token) => {
   expired = null
   window.localStorage.setItem(KEY, token)
