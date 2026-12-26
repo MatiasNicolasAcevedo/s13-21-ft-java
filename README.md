@@ -34,7 +34,7 @@ EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico 
 | Tarjeta virtual: pedirla, ver sus datos y pausarla | ✅ |
 | Donaciones a proyectos ficticios | ✅ |
 | Cobrar y pagar con QR | 🟡 lista en la API, sin pantalla todavía |
-| Recuperar contraseña, login con Google, divisas, soporte | 🚧 en progreso ([ROADMAP](docs/ROADMAP.md)) |
+| Diseño nuevo en todas las pantallas | 🟡 listo en registro, ingreso y navegación |
 
 | Escritorio | Mobile |
 |---|---|
@@ -71,7 +71,7 @@ Cada parte tiene un archivo de ejemplo **commiteado**; el archivo real está en 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
 | `Walam/.env.example` | `Walam/.env` | back (spring-dotenv, desde el directorio `Walam/`) | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MS`, `CORS_ALLOWED_ORIGINS` |
-| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL`: dirección del back |
+| `Walam_Front/.env.example` | `Walam_Front/.env.local` | front (Vite) | `VITE_API_URL`: dirección del back · `VITE_DEMO_LOGIN`: botón para entrar con la cuenta de demo |
 
 Desde la raíz del repo:
 
@@ -159,7 +159,7 @@ docker compose --profile app down -v
    ```bash
    ./scripts/seed-demo.sh
    ```
-   Resultado esperado: `✅ cuentas de demo listas`. Entrá con cualquiera de las dos; la contraseña es `Demo1234!`:
+   Resultado esperado: `✅ cuentas de demo listas`. En el ingreso, «Probar con la cuenta de demo» entra como `demo`. También podés usar cualquiera de las dos; la contraseña es `Demo1234!`:
 
    | Usuario | Quién es | Alias para transferirle |
    |---|---|---|

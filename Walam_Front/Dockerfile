@@ -7,6 +7,9 @@ COPY . .
 # URL del back. Vite la fija al construir: para cambiarla hay que construir de nuevo.
 ARG VITE_API_URL=http://localhost:8080
 ENV VITE_API_URL=${VITE_API_URL}
+# «true» ofrece entrar con la cuenta de demo.
+ARG VITE_DEMO_LOGIN=
+ENV VITE_DEMO_LOGIN=${VITE_DEMO_LOGIN}
 RUN npm run build
 
 FROM nginx:1.27-alpine

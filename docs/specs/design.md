@@ -29,6 +29,7 @@ Las tipografías se sirven desde la app, sin pedirlas a otro sitio. Se mantienen
 - Importes: `$ 12.500,00`. El signo y la palabra acompañan al color; nunca color solo.
 - Cada pantalla tiene cuatro estados: cargando, con datos, vacía (con la acción para empezar) y error (con reintento).
 - Un botón dice lo que hace («Transferir $ 5.000,00») y se deshabilita mientras se envía.
+- Se ofrece entrar con la cuenta de demo solo si `VITE_DEMO_LOGIN` lo habilita.
 - Contraste AA, foco visible, objetivos de 44 px, un `h1` por página, etiqueta en cada campo.
 - Movimiento corto (hasta 200 ms) y nulo con `prefers-reduced-motion`.
 - Sin logos de bancos, billeteras ni ONG reales, y sin fotos que simulen usuarios.

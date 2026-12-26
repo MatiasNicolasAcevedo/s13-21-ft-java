@@ -52,7 +52,7 @@ Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `do
 
 ## 7. Convenciones actuales (no las ideales)
 - Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/MovementController.java` + `service/impl/MovementServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
-- Front: `src/Routes/<Pantalla>/{Component,Presentation}/` (contenedor + vistas `*Layout.jsx`/`*Info.jsx`), componentes reutilizables en `src/components/<Nombre>/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Transfer/`. 2 espacios, sin `;` (estilo standard).
+- Front: una pantalla por archivo, `src/Routes/<Pantalla>/<Pantalla>.jsx`, y componentes en `src/components/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Login/Login.jsx`. Las carpetas `Component/` y `Presentation/` son del diseño anterior. 2 espacios, sin `;` (estilo standard).
 - Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: `src/test/` (recorridos) y `*.test.js` junto a cada servicio.
 
 ## 8. Git (detalle en [CONTRIBUTING.md](CONTRIBUTING.md))

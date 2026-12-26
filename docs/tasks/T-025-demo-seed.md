@@ -1,5 +1,5 @@
 # T-025 · Seed a believable demo account
-- Estado: En revisión · Etapa: 2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 2 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-025-demo-seed` (desde `develop` actualizado) · Depende de: T-024 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
