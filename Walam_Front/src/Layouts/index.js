@@ -1,4 +1,2 @@
-import MainLayout from './MainLayout'
-import UserLayout from './UserLayout'
-
-export { MainLayout, UserLayout }
+export { default as AuthLayout } from './AuthLayout'
+export { default as UserLayout } from './UserLayout'

@@ -1,5 +1,5 @@
 # T-026 · Build the design system, shell and auth screens
-- Estado: Lista · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: En revisión · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-026-design-system-and-auth` (desde `develop` actualizado) · Depende de: T-021 y T-023 · Spec/ADR: [guía visual](../specs/design.md)
 - Revisa: 🧠 sesión nueva
 
@@ -17,13 +17,18 @@ Identidad visual propia y una estructura que funciona en celular y escritorio, e
 - **No incluye:** las pantallas de dinero (T-027).
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` pasa y la cobertura no baja
-- [ ] Sin scroll horizontal a 360, 768 y 1280 px
-- [ ] Todo se puede usar con teclado y con foco visible
-- [ ] Entrar sin sesión a una ruta privada lleva al login y vuelve
+- [x] `./scripts/verify.sh` pasa y la cobertura no baja
+- [x] Sin scroll horizontal a 360, 768 y 1280 px
+- [x] Todo se puede usar con teclado y con foco visible
+- [x] Entrar sin sesión a una ruta privada lleva al login y vuelve
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- «Recuperar contraseña» no hacía nada: salió. Si alguna vez vuelve, está en el Backlog con un servidor de correo local.
+- Registrarse deja la sesión abierta: antes había que escribir los mismos datos otra vez.
+- Con la sesión vencida se avisa, y al entrar se vuelve a la pantalla de antes. Si la cerró la persona, empieza desde el inicio.
+- Las rutas pasaron a español (`/inicio`, `/actividad`, `/transferir`). Las pantallas de dinero siguen con el diseño anterior, sobre un panel oscuro, hasta T-027 y T-028.
+- No se hizo un diálogo: la guía pide páginas con pasos y ninguna pantalla nueva lo necesita.
+- Tipografías servidas desde la app (`@fontsource-variable`, licencia OFL).
 
 ## Resultado
-- PR: #N · Qué cambió: … · Pendientes → …
+- PR: #13 · Qué cambió: identidad visual, navegación de celular y escritorio, registro e ingreso · Pendientes → resto de las pantallas (T-027 a T-029)

@@ -40,7 +40,7 @@ export async function request (path, { method = 'GET', body, headers } = {}) {
   const content = isJson ? await response.json().catch(() => null) : await response.text()
   if (response.ok) return content
 
-  if (response.status === 401 && token && token === getToken()) clearSession()
+  if (response.status === 401 && token && token === getToken()) clearSession({ expired: true })
   const { detail, errors } = content ?? {}
   throw new ApiError(response.status >= 500 || !detail ? UNEXPECTED_ERROR : detail, {
     status: response.status,

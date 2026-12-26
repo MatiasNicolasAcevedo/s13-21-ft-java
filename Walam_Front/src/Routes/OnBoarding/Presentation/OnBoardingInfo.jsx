@@ -1,3 +1,4 @@
+import Logo from '../../../components/Logo'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { IoIosApps, IoIosCloseCircle, IoLogoLinkedin, IoLogoGithub, IoLogoFacebook, IoLogoInstagram, IoLogoYoutube } from 'react-icons/io'
@@ -33,13 +34,13 @@ const OnBoardingInfo = () => {
         <nav className='z-10  max-w-full rounded-none px-8 py-[14px] backdrop-blur-sm bg-[#1E1E1E99]'>
           <div className='h-[62px] flex items-center justify-between text-blue-gray-900'>
             <a href='#home' className='mr-4 ml-10 cursor-pointer py-1.5 '>
-              <img src='/img/Logox2.png' alt='Logo EcoPay' width={200} />
+              <Logo className='text-green-500' />
             </a>
             <div className='flex items-center gap-4'>
               <div className='mr-4 hidden lg:block'>{navList}</div>
               <div className='flex items-center gap-x-2 text-center'>
-                <Link to='/Register' className='text-base bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm hidden lg:inline-block'> Registrarse</Link>
-                <Link to='/Login' className='text-base bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm hidden lg:inline-block'> Iniciar sesión</Link>
+                <Link to='/registro' className='text-base bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm hidden lg:inline-block'> Registrarse</Link>
+                <Link to='/ingresar' className='text-base bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm hidden lg:inline-block'> Iniciar sesión</Link>
               </div>
               <button
                 className='ml-auto h-6 w-6 text-inherit hover:bg-transparent focus:bg-transparent active:bg-transparent lg:hidden'
@@ -52,8 +53,8 @@ const OnBoardingInfo = () => {
           <nav className={openNav ? 'flex flex-col items-center w-full h-[180px]' : 'hidden'}>
             {navList}
             <div className='flex items-center gap-x-2 text-center'>
-              <Link to='/Register' className='text-sm bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm'> Registrarse</Link>
-              <Link to='/Login' className='text-sm bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm'> Iniciar sesión</Link>
+              <Link to='/registro' className='text-sm bg-black py-2 px-8 rounded-lg border-2 border-[#B2FA5B] shadow-sm'> Registrarse</Link>
+              <Link to='/ingresar' className='text-sm bg-transparent py-2 px-8 rounded-lg border-2 border-white shadow-sm'> Iniciar sesión</Link>
             </div>
           </nav>
         </nav>

@@ -40,7 +40,7 @@ export default function UsersDataFormInfo () {
     try {
       await updateProfile(values)
       await refresh()
-      navigate('/DashboardUser')
+      navigate('/inicio')
     } catch (failure) {
       setErrors(failure.fields)
       setError(failure.message)
@@ -50,7 +50,7 @@ export default function UsersDataFormInfo () {
   return (
     <section className='text-white rounded-xl xl:max-h-[550px] overflow-auto py-2'>
       <div className='flex items-center gap-3 self-start p-2'>
-        <Link to='/DashboardUser' aria-label='Volver'><FaArrowLeft /></Link>
+        <Link to='/inicio' aria-label='Volver'><FaArrowLeft /></Link>
         <h2 className='text-xl font-semibold'>Perfil</h2>
       </div>
       <div className='w-full flex flex-col h-full overflow-y-auto'>
@@ -90,7 +90,7 @@ export default function UsersDataFormInfo () {
               <div className='flex flex-col items-center pb-3'>
                 <FormError>{error}</FormError>
                 <FormButton text='Guardar datos' disabled={isSubmitting} />
-                <Link to='/DashboardUser' className='m-3 mb-16'>Cancelar</Link>
+                <Link to='/inicio' className='m-3 mb-16'>Cancelar</Link>
               </div>
             </Form>
           )}

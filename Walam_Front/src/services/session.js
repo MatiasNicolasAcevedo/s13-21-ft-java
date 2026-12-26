@@ -2,16 +2,23 @@
 const KEY = 'token'
 const listeners = new Set()
 
+/** Cómo terminó la última sesión de esta pestaña: `true` si venció, `false` si se cerró y `null` si no hubo. */
+let expired = null
+
+export const sessionExpired = () => expired
+
 const notify = () => listeners.forEach((listener) => listener())
 
 export const getToken = () => window.localStorage.getItem(KEY)
 
 export const saveToken = (token) => {
+  expired = null
   window.localStorage.setItem(KEY, token)
   notify()
 }
 
-export const clearSession = () => {
+export const clearSession = ({ expired: isExpired = false } = {}) => {
+  expired = isExpired
   window.localStorage.removeItem(KEY)
   notify()
 }

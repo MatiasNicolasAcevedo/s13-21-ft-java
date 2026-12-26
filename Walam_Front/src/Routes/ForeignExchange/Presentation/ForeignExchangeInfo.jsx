@@ -51,7 +51,7 @@ export default function ForeignExchangeInfo () {
   return (
     <div className='overflow-auto'>
       <div className='flex items-center gap-2 xl:gap-0 '>
-        <Link to='/DashboardUser' className='pl-4 self-start pt-2'>            <FaArrowLeft />
+        <Link to='/inicio' className='pl-4 self-start pt-2'>            <FaArrowLeft />
         </Link>
         <h2 className='text-center pb-3 font-bold text-2xl'>Tipo de cambio de moneda a pesos argentinos:</h2>
       </div>

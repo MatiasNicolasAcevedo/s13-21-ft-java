@@ -33,7 +33,7 @@ export default function CardRequest () {
       <div className='flex gap-3 items-center'>
         <div className='flex flex-col items-end py-3'>
           {user?.card
-            ? <Link to='/VirtualCard' className={text}>Ver tu tarjeta virtual EcoPay</Link>
+            ? <Link to='/tarjeta' className={text}>Ver tu tarjeta virtual EcoPay</Link>
             : <button type='button' className={text} disabled={sending} onClick={submit}>Pedí tu tarjeta virtual EcoPay</button>}
           <img src='/img/Top Estate Agent.png' alt='' className='w-[160px]' />
         </div>

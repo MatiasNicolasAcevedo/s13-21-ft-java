@@ -17,7 +17,7 @@ const DonateInfo = () => {
   return (
     <div className='w-full max-w-xl mt-4 flex flex-col justify-center items-center gap-3 pl-2'>
       <section className='flex items-center gap-3 self-start'>
-        <Link to='/DashboardUser' aria-label='Volver'><FaArrowLeft /></Link>
+        <Link to='/inicio' aria-label='Volver'><FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>Donaciones</h1>
       </section>
       <p className='self-start'>Los proyectos son ficticios y su impacto es ilustrativo.</p>

@@ -30,13 +30,19 @@ const operate = async (operation, body) => {
   }
 }
 
-export const register = ({ username, email, password }) => post('/auth/register', { username, email, password })
+/** Cuentas que carga `scripts/seed-demo.sh`. */
+export const DEMO_ACCOUNT = { username: 'demo', password: 'Demo1234!' }
 
-export const login = async ({ username, password }) => {
+const enter = async (path, body) => {
   clearSession()
-  const { token } = await post('/auth/login', { username, password })
+  const { token } = await post(path, body)
   saveToken(token)
 }
+
+/** Crea la cuenta y deja la sesión abierta. */
+export const register = ({ username, email, password }) => enter('/auth/register', { username, email, password })
+
+export const login = ({ username, password }) => enter('/auth/login', { username, password })
 
 /** Datos del usuario con sesión: perfil, cuenta y tarjeta. */
 export const getMe = () => request('/api/v1/me')

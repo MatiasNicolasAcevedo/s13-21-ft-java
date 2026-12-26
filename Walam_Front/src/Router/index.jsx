@@ -1,16 +1,15 @@
 import { Suspense } from 'react'
 import { createBrowserRouter } from 'react-router'
-import Loader from '../components/Loader/Loader'
-import { MainLayout, UserLayout } from '../Layouts'
+import { AuthLayout, UserLayout } from '../Layouts'
 import {
   CVUUser,
   DashboardUser,
   Donate,
   ForeignExchange,
-  ForgotPassword,
   Help,
   HistoryDetails,
   Login,
+  More,
   MovementsHistory,
   NotFound,
   OnBoarding,
@@ -21,34 +20,38 @@ import {
   VirtualCashier
 } from '../Routes'
 
+/** Pantallas que todavía tienen el diseño anterior, hechas para fondo oscuro. Salen con T-027 y T-028. */
+const legacy = (screen) => <div className='rounded-surface bg-DashboardDesktop py-4 text-white [&_:focus-visible]:outline-white'>{screen}</div>
+
 export const routes = [
+  { path: '/', element: <Suspense><OnBoarding /></Suspense> },
   {
-    element: <Suspense fallback={<Loader />}><MainLayout /></Suspense>,
+    element: <AuthLayout />,
     children: [
-      { path: '/', element: <OnBoarding /> },
-      { path: '/Register', element: <Register /> },
-      { path: '/Login', element: <Login /> },
-      { path: '/ForgotPassword', element: <ForgotPassword /> },
-      {
-        // Exige sesión: sin ella, lleva al login.
-        element: <UserLayout />,
-        children: [
-          { path: '/DashboardUser', element: <DashboardUser /> },
-          { path: '/Transfer', element: <Transfer /> },
-          { path: '/MovementsHistory', element: <MovementsHistory /> },
-          { path: '/HistoryDetails/:receipt', element: <HistoryDetails /> },
-          { path: '/CVUUser', element: <CVUUser /> },
-          { path: '/VirtualCashier', element: <VirtualCashier /> },
-          { path: '/UsersDataForm', element: <UsersDataForm /> },
-          { path: '/ForeignExchange', element: <ForeignExchange /> },
-          { path: '/Help', element: <Help /> },
-          { path: '/VirtualCard', element: <VirtualCard /> },
-          { path: '/Donate', element: <Donate /> }
-        ]
-      },
-      { path: '*', element: <NotFound /> }
+      { path: '/ingresar', element: <Login /> },
+      { path: '/registro', element: <Register /> }
     ]
-  }
+  },
+  {
+    // Exige sesión: sin ella, lleva a entrar.
+    element: <UserLayout />,
+    children: [
+      { path: '/inicio', element: legacy(<DashboardUser />) },
+      { path: '/transferir', element: legacy(<Transfer />) },
+      { path: '/actividad', element: legacy(<MovementsHistory />) },
+      { path: '/actividad/:receipt', element: legacy(<HistoryDetails />) },
+      { path: '/cuenta', element: legacy(<CVUUser />) },
+      { path: '/cargar', element: legacy(<VirtualCashier />) },
+      { path: '/retirar', element: legacy(<VirtualCashier />) },
+      { path: '/perfil', element: legacy(<UsersDataForm />) },
+      { path: '/divisas', element: legacy(<ForeignExchange />) },
+      { path: '/ayuda', element: legacy(<Help />) },
+      { path: '/tarjeta', element: legacy(<VirtualCard />) },
+      { path: '/donar', element: legacy(<Donate />) },
+      { path: '/mas', element: <More /> }
+    ]
+  },
+  { path: '*', element: <Suspense><NotFound /></Suspense> }
 ]
 
 export const router = createBrowserRouter(routes)

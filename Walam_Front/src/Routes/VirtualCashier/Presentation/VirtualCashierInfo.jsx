@@ -1,6 +1,6 @@
 import { FaArrowLeft } from 'react-icons/fa'
 import { TiMinus, TiPlus } from 'react-icons/ti'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import applepay from '../../../assets/applepay.png'
 import googlewallet from '../../../assets/googlewallet.png'
 import mercadopago from '../../../assets/mercadopago.png'
@@ -25,13 +25,12 @@ const ACTIONS = {
 }
 
 const VirtualCashierInfo = () => {
-  const [params] = useSearchParams()
-  const action = params.get('action') === 'withdraw' ? 'withdraw' : 'deposit'
+  const action = useLocation().pathname === '/retirar' ? 'withdraw' : 'deposit'
 
   return (
     <div className='w-full max-w-xl mt-4 flex flex-col justify-center items-center gap-3 pl-2'>
       <section className='flex items-center gap-3 self-start'>
-        <Link to='/DashboardUser' aria-label='Volver'><FaArrowLeft /></Link>
+        <Link to='/inicio' aria-label='Volver'><FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>Depósitos y extracciones</h1>
       </section>
       <EntityTable key={action} entities={ENTITIES} {...ACTIONS[action]} />

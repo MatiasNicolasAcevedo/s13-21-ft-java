@@ -9,9 +9,9 @@ const fail = (path, detail = 'Algo salió mal.') =>
 
 describe('depósitos, extracciones y donaciones', () => {
   it.each([
-    ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'Depósito realizado', '1.200,00'],
-    ['/VirtualCashier?action=withdraw', 'Extraer: PayPal', 'Importe para PayPal', 'Extracción realizada', '800,00'],
-    ['/Donate', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'Donación realizada', '800,00']
+    ['/cargar', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'Depósito realizado', '1.200,00'],
+    ['/retirar', 'Extraer: PayPal', 'Importe para PayPal', 'Extracción realizada', '800,00'],
+    ['/donar', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'Donación realizada', '800,00']
   ])('%s: confirma y actualiza el saldo', async (path, button, input, title, balance) => {
     const app = renderApp(path)
 
@@ -20,14 +20,14 @@ describe('depósitos, extracciones y donaciones', () => {
 
     expect(await screen.findByRole('dialog', { name: title })).toBeInTheDocument()
     await app.user.click(screen.getByRole('button', { name: 'Cerrar' }))
-    expect(app.path()).toBe('/DashboardUser')
+    expect(app.path()).toBe('/inicio')
     expect((await screen.findAllByText((text) => text.includes(balance))).length).toBeGreaterThan(0)
   })
 
   it.each([
-    ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'movements/top-up'],
-    ['/VirtualCashier?action=withdraw', 'Extraer: Mercado Pago', 'Importe para Mercado Pago', 'movements/withdrawal'],
-    ['/Donate', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'movements/donation']
+    ['/cargar', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'movements/top-up'],
+    ['/retirar', 'Extraer: Mercado Pago', 'Importe para Mercado Pago', 'movements/withdrawal'],
+    ['/donar', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'movements/donation']
   ])('%s: si la API falla, no dice que salió bien', async (path, button, input, endpoint) => {
     fail(endpoint)
     const app = renderApp(path)
@@ -43,13 +43,13 @@ describe('depósitos, extracciones y donaciones', () => {
 
   it('si no llegan los proyectos, avisa', async () => {
     server.use(http.get(`${API}/api/v1/projects`, () => problem(500, 'Algo salió mal.')))
-    renderApp('/Donate')
+    renderApp('/donar')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
   })
 
   it('sin saldo suficiente muestra el motivo', async () => {
-    const app = renderApp('/VirtualCashier?action=withdraw')
+    const app = renderApp('/retirar')
 
     await app.user.type(await screen.findByLabelText('Importe para Mercado Pago'), '1001')
     await app.user.click(screen.getByRole('button', { name: 'Extraer: Mercado Pago' }))
@@ -58,7 +58,7 @@ describe('depósitos, extracciones y donaciones', () => {
   })
 
   it('sin importe no llama a la API', async () => {
-    const app = renderApp('/VirtualCashier?action=deposit')
+    const app = renderApp('/cargar')
 
     await app.user.click(await screen.findByRole('button', { name: 'Depositar: Mercado Pago' }))
 
@@ -66,7 +66,7 @@ describe('depósitos, extracciones y donaciones', () => {
   })
 
   it('cada entidad tiene su propio importe', async () => {
-    const app = renderApp('/VirtualCashier?action=deposit')
+    const app = renderApp('/cargar')
 
     await app.user.type(await screen.findByLabelText('Importe para PayPal'), '50')
 
@@ -88,7 +88,7 @@ describe('transferencias', () => {
       body = await request.json()
       return HttpResponse.json({ receipt: 'EP0000000003' }, { status: 201 })
     }))
-    const app = renderApp('/Transfer')
+    const app = renderApp('/transferir')
     await app.user.type(await screen.findByLabelText('Concepto (opcional)'), 'Cena')
     await send(app, 'sol.rio.eco', '100.5')
 
@@ -98,7 +98,7 @@ describe('transferencias', () => {
 
   it('si la cuenta no existe, lo dice y no confirma', async () => {
     server.use(http.post(`${API}/api/v1/movements/transfer`, () => problem(404, 'No encontramos esa cuenta.')))
-    await send(renderApp('/Transfer'), 'WL99999999', '10')
+    await send(renderApp('/transferir'), 'WL99999999', '10')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos esa cuenta.')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -107,7 +107,7 @@ describe('transferencias', () => {
   it('marca en el campo lo que rechaza la API', async () => {
     server.use(http.post(`${API}/api/v1/movements/transfer`, () =>
       problem(400, 'Revisá los datos marcados.', { to: 'Revisá el alias, CVU o número de cuenta.' })))
-    await send(renderApp('/Transfer'), 'cualquiera', '10')
+    await send(renderApp('/transferir'), 'cualquiera', '10')
 
     expect(await screen.findByText('Revisá el alias, CVU o número de cuenta.')).toBeInTheDocument()
   })
@@ -115,7 +115,7 @@ describe('transferencias', () => {
 
 describe('movimientos', () => {
   it('se pueden buscar y abrir', async () => {
-    const app = renderApp('/MovementsHistory')
+    const app = renderApp('/actividad')
     expect(await screen.findByText('Transferencia a Beto Paz')).toBeInTheDocument()
 
     await app.user.type(screen.getByLabelText('Buscar movimientos'), 'BANCO')
@@ -129,7 +129,7 @@ describe('movimientos', () => {
   })
 
   it('sin resultados lo dice', async () => {
-    const app = renderApp('/MovementsHistory')
+    const app = renderApp('/actividad')
 
     await app.user.type(await screen.findByLabelText('Buscar movimientos'), 'nada')
 
@@ -138,7 +138,7 @@ describe('movimientos', () => {
 
   it('«Ver más» suma la página siguiente', async () => {
     movements.push({ receipt: 'EP0000000000', type: 'TRANSFER_IN', income: true, amount: 5, counterparty: 'Caro Díaz', createdAt: '2026-12-01T12:00:00Z' })
-    const app = renderApp('/MovementsHistory')
+    const app = renderApp('/actividad')
 
     await app.user.click(await screen.findByRole('button', { name: 'Ver más' }))
 
@@ -149,7 +149,7 @@ describe('movimientos', () => {
 
   it('si falla «Ver más», quedan los movimientos y se puede reintentar', async () => {
     movements.push({ receipt: 'EP0000000000', type: 'TRANSFER_IN', income: true, amount: 5, counterparty: 'Caro Díaz', createdAt: '2026-12-01T12:00:00Z' })
-    const app = renderApp('/MovementsHistory')
+    const app = renderApp('/actividad')
     const more = await screen.findByRole('button', { name: 'Ver más' })
     server.use(http.get(`${API}/api/v1/movements`, () => problem(500, 'x'), { once: true }))
 
@@ -164,13 +164,13 @@ describe('movimientos', () => {
 
   it('si no se puede cargar, muestra el motivo', async () => {
     server.use(http.get(`${API}/api/v1/movements`, () => problem(500, 'x')))
-    renderApp('/MovementsHistory')
+    renderApp('/actividad')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
   })
 
   it('un movimiento que no existe muestra el motivo', async () => {
-    renderApp('/HistoryDetails/EP9999999999')
+    renderApp('/actividad/EP9999999999')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos ese movimiento.')
   })
@@ -178,7 +178,7 @@ describe('movimientos', () => {
 
 describe('tarjeta', () => {
   it('se pide una vez y después se puede ver', async () => {
-    const app = renderApp('/DashboardUser')
+    const app = renderApp('/inicio')
 
     await app.user.click((await screen.findAllByRole('button', { name: 'Pedí tu tarjeta virtual EcoPay' }))[0])
     expect(await screen.findByRole('dialog', { name: '¡Tarjeta lista!' })).toBeInTheDocument()
@@ -196,7 +196,7 @@ describe('tarjeta', () => {
 
   it('se puede pausar y reactivar', async () => {
     me.card = { lastDigits: '3333', holder: 'Ana Paz', expiration: '2031-12', active: true }
-    const app = renderApp('/VirtualCard')
+    const app = renderApp('/tarjeta')
 
     await app.user.click(await screen.findByRole('button', { name: 'Pausar tarjeta' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Tu tarjeta está pausada')
@@ -207,7 +207,7 @@ describe('tarjeta', () => {
   it('si no se pudo pausar, lo dice y sigue activa', async () => {
     me.card = { lastDigits: '3333', holder: 'Ana Paz', expiration: '2031-12', active: true }
     server.use(http.patch(`${API}/api/v1/card`, () => problem(500, 'Algo salió mal.')))
-    const app = renderApp('/VirtualCard')
+    const app = renderApp('/tarjeta')
 
     await app.user.click(await screen.findByRole('button', { name: 'Pausar tarjeta' }))
 
@@ -217,7 +217,7 @@ describe('tarjeta', () => {
 
   it('si la API falla, no dice que está lista', async () => {
     fail('card')
-    const app = renderApp('/DashboardUser')
+    const app = renderApp('/inicio')
 
     await app.user.click((await screen.findAllByRole('button', { name: 'Pedí tu tarjeta virtual EcoPay' }))[0])
 
@@ -228,7 +228,7 @@ describe('tarjeta', () => {
 
 describe('perfil', () => {
   it('guarda los datos y vuelve al inicio', async () => {
-    const app = renderApp('/UsersDataForm')
+    const app = renderApp('/perfil')
 
     await app.user.type(await screen.findByLabelText('Nombres'), 'Ana')
     await app.user.type(screen.getByLabelText('Apellidos'), 'Paz')
@@ -237,7 +237,7 @@ describe('perfil', () => {
     await app.user.selectOptions(screen.getByLabelText('Pais'), 'Argentina')
     await app.user.click(screen.getByRole('button', { name: 'Guardar datos' }))
 
-    await waitFor(() => expect(app.path()).toBe('/DashboardUser'))
+    await waitFor(() => expect(app.path()).toBe('/inicio'))
     expect(me).toMatchObject({ firstName: 'Ana', phone: '1122334455', birthday: '1990-05-20', country: 'Argentina' })
   })
 })
@@ -245,10 +245,9 @@ describe('perfil', () => {
 describe('pantallas sin acciones', () => {
   it.each([
     ['/', 'Green FinTech'],
-    ['/CVUUser', '0000003100012345678901'],
-    ['/ForeignExchange', 'USD'],
-    ['/Help', 'Centro de Ayuda'],
-    ['/ForgotPassword', 'Recuperar Contraseña'],
+    ['/cuenta', '0000003100012345678901'],
+    ['/divisas', 'USD'],
+    ['/ayuda', 'Centro de Ayuda'],
     ['/no-existe', 'No encontramos esa página']
   ])('%s abre', async (path, text) => {
     renderApp(path)

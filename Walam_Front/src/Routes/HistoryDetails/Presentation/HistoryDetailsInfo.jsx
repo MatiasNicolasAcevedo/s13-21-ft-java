@@ -23,7 +23,7 @@ export default function HistoryDetailsInfo () {
   return (
     <div className='flex flex-col px-8'>
       <div className='flex items-center gap-3'>
-        <Link to='/MovementsHistory' aria-label='Volver'><FaArrowLeft /></Link>
+        <Link to='/actividad' aria-label='Volver'><FaArrowLeft /></Link>
         <h1 className='font-bold text-2xl'>Detalles del movimiento</h1>
       </div>
       <FormError>{error}</FormError>
