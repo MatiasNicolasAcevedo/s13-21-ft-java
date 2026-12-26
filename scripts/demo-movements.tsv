@@ -1,0 +1,28 @@
+# Actividad de demo, de la más vieja a la más nueva: agregar solo al final, el orden define la clave de cada operación.
+# días atrás	hora	usuario	operación	importe	contraparte	concepto
+44	09:12	demo	top-up	620000	Banco del Puerto	
+43	18:40	demo2	top-up	480000	Banco del Puerto	
+42	10:05	demo	transfer	185000	demo2	Alquiler, mi parte
+40	19:22	demo	qr	18400	demo2	Verdulería del barrio
+38	21:47	demo2	transfer	12500	demo	Pizza del viernes
+36	12:30	demo	donation	15000	monte-nativo	
+33	17:15	demo	withdrawal	40000	Cajero Banco del Puerto	
+31	20:08	demo	qr	9800.50	demo2	Panadería
+29	09:03	demo	top-up	640000	Banco del Puerto	
+27	22:10	demo	transfer	8900	demo2	Entradas de cine
+26	11:35	demo2	top-up	150000	Billetera Andina	
+25	10:18	demo	transfer	185000	demo2	Alquiler, mi parte
+23	16:42	demo	donation	8000	costa-limpia	
+21	13:27	demo	qr	23650	demo2	Almuerzo de la oficina
+19	20:55	demo2	transfer	31200.75	demo	Regalo de Caro
+17	18:20	demo	withdrawal	30000	Cajero Banco del Puerto	
+15	08:50	demo	top-up	95000	Billetera Andina	
+14	21:33	demo	transfer	14750	demo2	Partido y cancha
+12	19:05	demo	qr	27300	demo2	Feria orgánica
+10	12:12	demo	donation	12500	humedal-vivo	
+9	15:40	demo2	qr	42000	demo	Bici usada
+7	20:26	demo	transfer	16800	demo2	Cumple de Juli
+5	11:08	demo	qr	7450	demo2	Café y medialunas
+4	18:59	demo2	transfer	9600	demo	Nafta del viaje
+2	10:31	demo	donation	6000	escuela-solar	
+1	19:44	demo	qr	21900	demo2	Verdulería del barrio

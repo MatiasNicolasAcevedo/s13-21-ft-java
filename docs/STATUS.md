@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-25 · T-024, donaciones, tarjeta y QR_
+_Actualizado: 2026-12-25 · T-025, cuentas de demo_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-025](tasks/T-025-demo-seed.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-026](tasks/T-026-design-system-and-auth.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -13,7 +13,7 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 |---|---|---|
 | `verify.sh` | ✅ | 2026-12-25: back 196 tests · front lint, build y 51 tests |
 | Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
-| Uso en local | ✅ | front y back conectados; los datos se conservan al reiniciar |
+| Uso en local | ✅ | front y back conectados, con cuentas de demo; los datos se conservan al reiniciar |
 | Tests | 🟡 | back: 98 % de líneas; front: 97 %, con sesión, movimientos, donaciones, tarjeta y perfil; de punta a punta, ninguno (T-030) |
 | CI | — | no hay minutos de GitHub Actions: el control de calidad corre en local |
 | Última revisión | 2026-12-25 | [revisión para el cierre](audits/2026-12-25-closeout-plan.md) |

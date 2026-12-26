@@ -9,8 +9,6 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOGS="$ROOT/.dev-logs"
 BACK_URL="http://localhost:8080"
 FRONT_URL="http://localhost:5173"
-DEMO_USER="demo"
-DEMO_PASS="Demo1234!"
 
 if [ "${1:-}" = "--down" ]; then
   cd "$ROOT" && docker compose down
@@ -63,18 +61,15 @@ wait_for() { # url, nombre, segundos
 wait_for "$BACK_URL/actuator/health" "back" 180
 wait_for "$FRONT_URL" "front" 60
 
-# 4. Usuario demo (la primera vez; después ya existe).
-code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BACK_URL/auth/register" \
-  -H 'Content-Type: application/json' \
-  -d "{\"username\":\"$DEMO_USER\",\"password\":\"$DEMO_PASS\",\"email\":\"demo@example.com\"}")
-[ "$code" = 200 ] && echo "  ✅ usuario demo creado" || echo "  • usuario demo ya existía (HTTP $code)"
+# 4. Cuentas de demo con actividad.
+"$ROOT/scripts/seed-demo.sh" || echo "  ⚠️  no se pudieron cargar los datos de demo; la app anda igual"
 
 cat <<EOF
 
   Front:    $FRONT_URL
   Back:     $BACK_URL    (Swagger: $BACK_URL/swagger-ui/index.html)
   DB:       localhost:5432 · db/usuario walam
-  Demo:     $DEMO_USER / $DEMO_PASS (solo en tu back local)
+  Demo:     demo y demo2 / Demo1234! (solo en tu back local)
 
   Ctrl+C para cortar back y front.
 EOF
