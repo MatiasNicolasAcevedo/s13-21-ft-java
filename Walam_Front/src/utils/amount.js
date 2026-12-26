@@ -32,6 +32,15 @@ const problemWith = (text, balance) => {
   if (amount > balance) return `Tu saldo no alcanza: tenés ${formatMoney(balance)}.`
 }
 
+/** Botón con el importe ya escrito, si se entiende: «Cargar $ 5.000,00». */
+export const actionLabel = (verb, text) => {
+  const amount = parseAmount(text)
+  return amount > 0 ? `${verb} ${formatMoney(amount)}` : verb
+}
+
+/** Concepto de una transferencia o un cobro. */
+export const NOTE_RULE = Yup.string().max(80, 'Usá hasta 80 caracteres.')
+
 /** Regla de Yup para un importe. Con `balance`, además no puede superarlo. */
 export const amountRule = (balance = Infinity) => Yup.string()
   .required('Ingresá un importe.')

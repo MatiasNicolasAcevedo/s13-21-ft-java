@@ -23,10 +23,8 @@
   --radius-surface: 16px;
   --radius-card: 24px;
 
-  /* Pantallas viejas: salen con T-027 a T-029. */
+  /* Portada vieja: sale con T-029. */
   --color-primarygray: #9b9a9a;
-  --color-loginColor: #4b573e;
-  --color-DashboardDesktop: #383d39;
   --background-image-OnBoarding-bgImage:
     url('/img/Group1.png'), url('/img/Group0.png');
   --background-image-OnBoardingFooter-bgImage: url('/img/GroupFooter.png');

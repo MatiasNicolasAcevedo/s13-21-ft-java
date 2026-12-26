@@ -8,11 +8,12 @@ import Button from '../../components/Button'
 import Notice from '../../components/Notice'
 import Page from '../../components/Page'
 import Panel from '../../components/Panel'
+import Person from '../../components/Person'
 import { LoadError, Loading } from '../../components/States'
 import TextField from '../../components/TextField'
 import { useUser } from '../../Context/useUser'
 import { findRecipient, getMovements, transfer } from '../../services/wallet'
-import { amountRule, parseAmount } from '../../utils/amount'
+import { amountRule, NOTE_RULE, parseAmount } from '../../utils/amount'
 import { formatMoney } from '../../utils/format'
 import { useLoad } from '../../utils/useLoad'
 
@@ -40,16 +41,6 @@ function RecentRecipients ({ onChoose }) {
     </Panel>
   )
 }
-
-const Person = ({ name, alias }) => (
-  <>
-    <span aria-hidden='true' className='grid size-10 shrink-0 place-items-center rounded-full bg-hoja-soft font-semibold text-monte'>{name[0].toUpperCase()}</span>
-    <span className='min-w-0 grow'>
-      <span className='block font-semibold wrap-anywhere'>{name}</span>
-      <span className='block text-sm text-muted wrap-anywhere'>{alias}</span>
-    </span>
-  </>
-)
 
 function RecipientStep ({ onNext }) {
   const [error, setError] = useState('')
@@ -82,7 +73,7 @@ function RecipientStep ({ onNext }) {
 }
 
 function AmountStep ({ draft, balance, onNext }) {
-  const schema = Yup.object({ amount: amountRule(balance), note: Yup.string().max(80, 'Usá hasta 80 caracteres.') })
+  const schema = Yup.object({ amount: amountRule(balance), note: NOTE_RULE })
   return (
     <Page title='¿Cuánto?' back='/transferir'>
       <Panel>

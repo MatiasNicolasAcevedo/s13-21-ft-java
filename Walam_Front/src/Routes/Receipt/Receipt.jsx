@@ -60,7 +60,8 @@ export default function Receipt () {
           </Panel>
           <div className='flex flex-col gap-3 sm:flex-row'>
             {done && <Button to='/inicio'>Volver al inicio</Button>}
-            {!income && type === 'TRANSFER_OUT' && (
+            {done && type === 'DONATION' && <Button variant='secondary' to='/donar'>Ver mi impacto</Button>}
+            {type === 'TRANSFER_OUT' && (
               <Button variant='secondary' to='/transferir' state={{ step: 'importe', recipient: { name: counterparty, alias: counterpartyAlias } }}>
                 Transferir de nuevo
               </Button>

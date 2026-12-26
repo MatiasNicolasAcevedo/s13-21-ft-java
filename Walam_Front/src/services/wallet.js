@@ -15,8 +15,7 @@ const REJECTED = [400, 404, 409, 422]
  * Operación que mueve dinero. Si no llegó la respuesta (sin conexión o falla del servidor) puede haberse hecho
  * igual: al reintentar la misma va la misma clave, y la API devuelve el comprobante sin moverlo otra vez.
  */
-const operate = async (operation, body) => {
-  const path = `/api/v1/movements/${operation}`
+const operate = async (path, body) => {
   const id = path + JSON.stringify(body)
   const key = unanswered.get(id) ?? newKey()
   unanswered.set(id, key)
@@ -49,12 +48,12 @@ export const getMe = () => request('/api/v1/me')
 
 export const updateProfile = (profile) => request('/api/v1/me', { method: 'PUT', body: profile })
 
-export const topUp = (amount, entity) => operate('top-up', { amount, entity })
+export const topUp = (amount, entity) => operate('/api/v1/movements/top-up', { amount, entity })
 
-export const withdraw = (amount, entity) => operate('withdrawal', { amount, entity })
+export const withdraw = (amount, entity) => operate('/api/v1/movements/withdrawal', { amount, entity })
 
 /** `to`: alias, CVU o número de cuenta. */
-export const transfer = ({ to, amount, note }) => operate('transfer', { to, amount, note })
+export const transfer = ({ to, amount, note }) => operate('/api/v1/movements/transfer', { to, amount, note })
 
 /** Lo único que se muestra de otra persona: `{ name, alias }`. */
 export const findRecipient = (q) => request(`/api/v1/recipients?${new URLSearchParams({ q })}`)
@@ -76,8 +75,11 @@ export const getMovement = (receipt) => request(`/api/v1/movements/${encodeURICo
 /** Proyectos ficticios, con el costo ilustrativo de cada unidad de impacto. */
 export const getProjects = () => request('/api/v1/projects')
 
+/** Lo donado: `{ total, projects: [{ slug, name, total, donations, units, unit }] }`. */
+export const getImpact = () => request('/api/v1/impact')
+
 /** `project`: su `slug`. */
-export const donate = (amount, project) => operate('donation', { amount, project })
+export const donate = (amount, project) => operate('/api/v1/movements/donation', { amount, project })
 
 /** Pedirla de nuevo devuelve la misma. */
 export const requestCard = () => post('/api/v1/card')
@@ -86,3 +88,10 @@ export const requestCard = () => post('/api/v1/card')
 export const getCardSecrets = () => request('/api/v1/card/secrets')
 
 export const setCardActive = (active) => request('/api/v1/card', { method: 'PATCH', body: { active } })
+
+/** Cobro con QR: `{ code, status, amount, note, to, mine, expiresAt }`; `status` es `PENDING`, `PAID` o `EXPIRED`. */
+export const createPaymentRequest = (amount, note) => post('/api/v1/payment-requests', { amount, note })
+
+export const getPaymentRequest = (code) => request(`/api/v1/payment-requests/${encodeURIComponent(code)}`)
+
+export const payRequest = (code) => operate(`/api/v1/payment-requests/${encodeURIComponent(code)}/pay`)
