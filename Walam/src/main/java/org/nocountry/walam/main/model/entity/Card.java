@@ -5,37 +5,33 @@ import lombok.*;
 
 import java.time.LocalDate;
 
-@Entity
-@Table(name="cards")
+/** Tarjeta virtual de demostración: no paga nada. */
+@Getter
 @Builder
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Entity
+@Table(name = "cards")
 public class Card {
 
     @Id
-    @Setter(AccessLevel.NONE)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "card_holder")
-    private String cardHolder;
-
-    @Column(name = "card_number")
+    @Column(name = "card_number", nullable = false, unique = true, length = 16)
     private String cardNumber;
 
-    @Column(name = "cvv")
-    private int cvv;
+    @Column(nullable = false, length = 3)
+    private String cvv;
 
-    @Column(name = "creation_date")
+    @Column(name = "creation_date", nullable = false)
     private LocalDate creationDate;
 
-    @Column(name = "expiration_date")
+    @Column(name = "expiration_date", nullable = false)
     private LocalDate expirationDate;
 
-    @Column(name = "active")
+    /** {@code false}: pausada por su dueño. */
+    @Setter
+    @Column(nullable = false)
     private boolean active;
-
-    @OneToOne(mappedBy = "card")
-    private User user;
 }

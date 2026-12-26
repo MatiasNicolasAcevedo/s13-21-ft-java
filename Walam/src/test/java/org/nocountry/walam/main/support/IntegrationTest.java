@@ -15,10 +15,17 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -162,5 +169,26 @@ public abstract class IntegrationTest {
         profile.put("firstName", firstName);
         profile.put("lastName", lastName);
         assertThat(send("PUT", "/api/v1/me", profile, user.token()).status()).isEqualTo(200);
+    }
+
+    protected interface Operation {
+        Response run(int index);
+    }
+
+    /** Manda {@code times} pedidos desde varios hilos y devuelve el código de cada respuesta. */
+    protected static List<Integer> atOnce(int times, Operation operation) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(10);
+        try {
+            List<Callable<Integer>> calls = IntStream.range(0, times)
+                    .<Callable<Integer>>mapToObj(i -> () -> operation.run(i).status())
+                    .toList();
+            List<Integer> statuses = new ArrayList<>();
+            for (Future<Integer> result : pool.invokeAll(calls)) {
+                statuses.add(result.get());
+            }
+            return statuses;
+        } finally {
+            pool.shutdown();
+        }
     }
 }

@@ -17,7 +17,9 @@ class ApiSecurityTest extends IntegrationTest {
     @CsvSource({
             "GET,/api/v1/me", "PUT,/api/v1/me", "GET,/api/v1/movements",
             "GET,/api/v1/movements/EP0000000000", "GET,/api/v1/movements/summary", "GET,/api/v1/recipients?q=a",
-            "POST,/api/v1/movements/top-up", "POST,/api/v1/movements/withdrawal", "POST,/api/v1/movements/transfer", "POST,/api/v1/card/create",
+            "POST,/api/v1/movements/top-up", "POST,/api/v1/movements/withdrawal", "POST,/api/v1/movements/transfer", "POST,/api/v1/movements/donation",
+            "POST,/api/v1/card", "GET,/api/v1/card/secrets", "PATCH,/api/v1/card", "GET,/api/v1/projects", "GET,/api/v1/impact",
+            "POST,/api/v1/payment-requests", "GET,/api/v1/payment-requests/ABC", "POST,/api/v1/payment-requests/ABC/pay",
             "GET,/api/v1/users-all", "GET,/api/v1/user/1", "GET,/api/v1/transactions",
             "GET,/actuator/env", "GET,/cualquier-cosa", "GET,/error"})
     void sinSesion_todoLoQueNoEsPublicoDa401(String method, String path) {

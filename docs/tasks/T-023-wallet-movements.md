@@ -1,5 +1,5 @@
 # T-023 · Model wallet movements properly
-- Estado: En revisión · Etapa: 2 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 2 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-023-wallet-movements` (desde `develop` actualizado) · Depende de: T-011 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 

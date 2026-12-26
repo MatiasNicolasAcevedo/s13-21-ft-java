@@ -1,8 +1,9 @@
 package org.nocountry.walam.main.service;
 
-import org.nocountry.walam.main.model.repository.CardRepository;
+import org.nocountry.walam.main.model.dto.CardDTO;
 
 public interface CardService {
-
-    void createCard(String username);
+    CardDTO request(String username);
+    CardDTO.Secrets getSecrets(String username);
+    CardDTO setActive(String username, boolean active);
 }

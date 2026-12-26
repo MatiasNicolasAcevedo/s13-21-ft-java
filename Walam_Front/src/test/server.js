@@ -56,6 +56,10 @@ export const server = setupServer(
   http.post(`${API}/api/v1/movements/top-up`, move(1)),
   http.post(`${API}/api/v1/movements/withdrawal`, move(-1)),
   http.post(`${API}/api/v1/movements/transfer`, move(-1)),
+  http.post(`${API}/api/v1/movements/donation`, move(-1)),
+  http.get(`${API}/api/v1/projects`, () => HttpResponse.json([
+    { slug: 'monte-nativo', name: 'Raíces del Monte', unitCost: 1500, unitSingular: 'árbol nativo' }
+  ])),
   http.get(`${API}/api/v1/movements`, ({ request }) => {
     const params = new URL(request.url).searchParams
     const page = Number(params.get('page'))
@@ -72,8 +76,13 @@ export const server = setupServer(
     const movement = movements.find(({ receipt }) => receipt === params.receipt)
     return movement ? HttpResponse.json(movement) : problem(404, 'No encontramos ese movimiento.')
   }),
-  http.post(`${API}/api/v1/card/create`, () => {
-    me.card = { cardNumber: '4000 1111 2222 3333', cvv: 123, expirationDate: '2031-12-20', cardHolder: 'Ana Paz' }
-    return HttpResponse.text('ok')
-  })
+  http.post(`${API}/api/v1/card`, () => {
+    me.card = { lastDigits: '3333', holder: 'Ana Paz', expiration: '2031-12', active: true }
+    return HttpResponse.json(me.card)
+  }),
+  http.patch(`${API}/api/v1/card`, async ({ request }) => {
+    Object.assign(me.card, await request.json())
+    return HttpResponse.json(me.card)
+  }),
+  http.get(`${API}/api/v1/card/secrets`, () => HttpResponse.json({ number: '9990111122223333', cvv: '012' }))
 )

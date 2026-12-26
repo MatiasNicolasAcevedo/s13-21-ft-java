@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import cardImg from '../../assets/cardImg.png'
 import { useUser } from '../../Context/useUser'
-import { createCard } from '../../services/wallet'
+import { requestCard } from '../../services/wallet'
 import FormError from '../FormError/FormError'
 import Modal from '../Modal/Modal'
 
@@ -13,11 +13,11 @@ export default function CardRequest () {
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
 
-  const requestCard = async () => {
+  const submit = async () => {
     setError('')
     setSending(true)
     try {
-      await createCard()
+      await requestCard()
       await refresh()
       setDone(true)
     } catch (failure) {
@@ -34,7 +34,7 @@ export default function CardRequest () {
         <div className='flex flex-col items-end py-3'>
           {user?.card
             ? <Link to='/VirtualCard' className={text}>Ver tu tarjeta virtual EcoPay</Link>
-            : <button type='button' className={text} disabled={sending} onClick={requestCard}>Pedí tu tarjeta virtual EcoPay</button>}
+            : <button type='button' className={text} disabled={sending} onClick={submit}>Pedí tu tarjeta virtual EcoPay</button>}
           <img src='/img/Top Estate Agent.png' alt='' className='w-[160px]' />
         </div>
         <img src={cardImg} alt='' className='rounded-3xl w-[45%] max-w-[240px]' />

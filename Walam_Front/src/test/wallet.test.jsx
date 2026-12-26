@@ -11,7 +11,7 @@ describe('depósitos, extracciones y donaciones', () => {
   it.each([
     ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'Depósito realizado', '1.200,00'],
     ['/VirtualCashier?action=withdraw', 'Extraer: PayPal', 'Importe para PayPal', 'Extracción realizada', '800,00'],
-    ['/Donate', 'Donar: WWF', 'Importe para WWF', 'Donación realizada', '800,00']
+    ['/Donate', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'Donación realizada', '800,00']
   ])('%s: confirma y actualiza el saldo', async (path, button, input, title, balance) => {
     const app = renderApp(path)
 
@@ -27,7 +27,7 @@ describe('depósitos, extracciones y donaciones', () => {
   it.each([
     ['/VirtualCashier?action=deposit', 'Depositar: Mercado Pago', 'Importe para Mercado Pago', 'movements/top-up'],
     ['/VirtualCashier?action=withdraw', 'Extraer: Mercado Pago', 'Importe para Mercado Pago', 'movements/withdrawal'],
-    ['/Donate', 'Donar: WWF', 'Importe para WWF', 'movements/withdrawal']
+    ['/Donate', 'Donar: Raíces del Monte', 'Importe para Raíces del Monte', 'movements/donation']
   ])('%s: si la API falla, no dice que salió bien', async (path, button, input, endpoint) => {
     fail(endpoint)
     const app = renderApp(path)
@@ -39,6 +39,13 @@ describe('depósitos, extracciones y donaciones', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     // En el celular la lista puede estar desplazada: el aviso no puede quedar adentro.
     expect(screen.getByRole('region', { name: 'Entidades' })).not.toContainElement(screen.getByRole('alert'))
+  })
+
+  it('si no llegan los proyectos, avisa', async () => {
+    server.use(http.get(`${API}/api/v1/projects`, () => problem(500, 'Algo salió mal.')))
+    renderApp('/Donate')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
   })
 
   it('sin saldo suficiente muestra el motivo', async () => {
@@ -178,12 +185,38 @@ describe('tarjeta', () => {
     await app.user.click(screen.getByRole('button', { name: 'Cerrar' }))
 
     await app.user.click(screen.getAllByRole('link', { name: 'Ver tu tarjeta virtual EcoPay' })[0])
-    await app.user.click(await screen.findByRole('button', { name: 'Ver datos' }))
-    expect(screen.getByText('4000 1111 2222 3333')).toBeInTheDocument()
+    expect(await screen.findByText('**** **** **** 3333')).toBeInTheDocument()
+    expect(screen.getByText('12/2031')).toBeInTheDocument()
+    await app.user.click(screen.getByRole('button', { name: 'Ver datos' }))
+    expect(await screen.findByText('9990 1111 2222 3333')).toBeInTheDocument()
+    expect(screen.getByText('012')).toBeInTheDocument()
+    await app.user.click(await screen.findByRole('button', { name: 'Ocultar datos' }))
+    expect(screen.queryByText('012')).not.toBeInTheDocument()
+  })
+
+  it('se puede pausar y reactivar', async () => {
+    me.card = { lastDigits: '3333', holder: 'Ana Paz', expiration: '2031-12', active: true }
+    const app = renderApp('/VirtualCard')
+
+    await app.user.click(await screen.findByRole('button', { name: 'Pausar tarjeta' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Tu tarjeta está pausada')
+    await app.user.click(await screen.findByRole('button', { name: 'Reactivar tarjeta' }))
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
+  })
+
+  it('si no se pudo pausar, lo dice y sigue activa', async () => {
+    me.card = { lastDigits: '3333', holder: 'Ana Paz', expiration: '2031-12', active: true }
+    server.use(http.patch(`${API}/api/v1/card`, () => problem(500, 'Algo salió mal.')))
+    const app = renderApp('/VirtualCard')
+
+    await app.user.click(await screen.findByRole('button', { name: 'Pausar tarjeta' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Algo falló de nuestro lado')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('si la API falla, no dice que está lista', async () => {
-    fail('card/create')
+    fail('card')
     const app = renderApp('/DashboardUser')
 
     await app.user.click((await screen.findAllByRole('button', { name: 'Pedí tu tarjeta virtual EcoPay' }))[0])

@@ -12,10 +12,10 @@ public record RegisterRequest(
                 message = "Usá entre 3 y 20 letras, números, puntos o guiones, sin espacios.")
         String username,
 
-        // BCrypt ignora lo que pasa de 72 bytes: con 64 caracteres y símbolos comunes no se llega.
         @NotNull(message = "Elegí una contraseña.")
         @Pattern(regexp = "(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).{8,64}",
                 message = "Usá entre 8 y 64 caracteres, con mayúscula, minúscula, número y símbolo.")
+        @FitsBcrypt
         String password,
 
         @NotBlank(message = "Ingresá tu correo electrónico.")

@@ -55,4 +55,16 @@ export const getMovements = ({ q = '', page = 0 } = {}) => request(`/api/v1/move
 
 export const getMovement = (receipt) => request(`/api/v1/movements/${encodeURIComponent(receipt)}`)
 
-export const createCard = () => post('/api/v1/card/create')
+/** Proyectos ficticios, con el costo ilustrativo de cada unidad de impacto. */
+export const getProjects = () => request('/api/v1/projects')
+
+/** `project`: su `slug`. */
+export const donate = (amount, project) => operate('donation', { amount, project })
+
+/** Pedirla de nuevo devuelve la misma. */
+export const requestCard = () => post('/api/v1/card')
+
+/** Número completo y código de seguridad: `{ number, cvv }`. */
+export const getCardSecrets = () => request('/api/v1/card/secrets')
+
+export const setCardActive = (active) => request('/api/v1/card', { method: 'PATCH', body: { active } })

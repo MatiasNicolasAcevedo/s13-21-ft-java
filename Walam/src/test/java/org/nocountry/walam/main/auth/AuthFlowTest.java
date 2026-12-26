@@ -89,6 +89,31 @@ class AuthFlowTest extends IntegrationTest {
         assertThat(unknownUser.body()).isEqualTo(wrongPassword.body());
     }
 
+    /** BCrypt falla con más de 72 bytes: no puede dar 500 ni delatar qué usuarios existen. */
+    @Test
+    void login_conUnaClaveLarguisima_respondeComoCualquierOtraIncorrecta() {
+        TestUser user = registerUser();
+        String longPassword = "ñ".repeat(37);
+
+        Response known = post("/auth/login", Map.of("username", user.username(), "password", longPassword), null);
+        Response unknown = post("/auth/login", Map.of("username", uniqueUsername(), "password", longPassword), null);
+
+        assertProblem(known, 401);
+        assertThat(unknown.status()).isEqualTo(401);
+        assertThat(unknown.body()).isEqualTo(known.body());
+    }
+
+    @Test
+    void registro_conUnaClaveQuePasaElLimiteEnBytes_da400() {
+        Map<String, Object> body = new HashMap<>(credentials(uniqueUsername()));
+        body.put("password", "Aa1!" + "ñ".repeat(35));
+
+        Response response = post("/auth/register", body, null);
+
+        assertProblem(response, 400);
+        assertThat(response.json().get("errors").propertyNames()).containsExactly("password");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"{", "{}", ""})
     void login_malFormado_da400(String body) {

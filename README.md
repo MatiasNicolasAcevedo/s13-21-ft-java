@@ -24,15 +24,16 @@
 
 ## Qué es
 
-EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico y efectivo: registro e inicio de sesión, depósitos, extracciones, transferencias entre cuentas, historial de movimientos, tarjeta virtual y donaciones a ONG ambientales.
+EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico y efectivo: registro e inicio de sesión, depósitos, extracciones, transferencias entre cuentas, historial de movimientos, tarjeta virtual y donaciones a proyectos ambientales ficticios.
 
 | Feature | Estado |
 |---|---|
 | Registro e inicio de sesión con JWT | ✅ |
 | Depósito, extracción y transferencia por número de cuenta | ✅ |
 | Historial de movimientos y detalle | ✅ |
-| Tarjeta virtual | 🟡 parcial |
-| Donaciones (extracción hacia ONG) | 🟡 parcial |
+| Tarjeta virtual: pedirla, ver sus datos y pausarla | ✅ |
+| Donaciones a proyectos ficticios | ✅ |
+| Cobrar y pagar con QR | 🟡 lista en la API, sin pantalla todavía |
 | Recuperar contraseña, login con Google, divisas, soporte | 🚧 en progreso ([ROADMAP](docs/ROADMAP.md)) |
 
 | Escritorio | Mobile |
