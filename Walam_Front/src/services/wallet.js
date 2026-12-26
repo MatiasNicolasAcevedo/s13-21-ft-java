@@ -56,8 +56,20 @@ export const withdraw = (amount, entity) => operate('withdrawal', { amount, enti
 /** `to`: alias, CVU o número de cuenta. */
 export const transfer = ({ to, amount, note }) => operate('transfer', { to, amount, note })
 
-/** Página del historial, del más nuevo al más viejo: `{ items, page, totalPages, totalItems }`. */
-export const getMovements = ({ q = '', page = 0 } = {}) => request(`/api/v1/movements?${new URLSearchParams({ q, page })}`)
+/** Lo único que se muestra de otra persona: `{ name, alias }`. */
+export const findRecipient = (q) => request(`/api/v1/recipients?${new URLSearchParams({ q })}`)
+
+/**
+ * Página del historial, del más nuevo al más viejo: `{ items, page, totalPages, totalItems }`.
+ * Filtros: `q`, `type` (varios, separados por comas), `from` y `to` (`2026-12-31`), `page` y `size`.
+ */
+export const getMovements = (filters = {}) => {
+  const params = Object.entries(filters).filter(([, value]) => value !== undefined && value !== '')
+  return request(`/api/v1/movements?${new URLSearchParams(params)}`)
+}
+
+/** Cuánto entró y salió en un mes (`2026-12`), y en qué: `{ month, income, expense, byType }`. */
+export const getSummary = (month) => request(`/api/v1/movements/summary?${new URLSearchParams({ month })}`)
 
 export const getMovement = (receipt) => request(`/api/v1/movements/${encodeURIComponent(receipt)}`)
 

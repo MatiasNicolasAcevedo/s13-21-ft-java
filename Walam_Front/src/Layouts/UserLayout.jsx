@@ -29,15 +29,17 @@ const Tab = ({ to, label, Icon, main = false }) => (
 /** Pantallas con sesión: barra inferior en celular y lateral en escritorio. Sin sesión, lleva a entrar. */
 export default function UserLayout () {
   const token = useSyncExternalStore(subscribeToSession, getToken)
-  const { pathname, search } = useLocation()
+  const { pathname, search, state } = useLocation()
+  // En una operación con pasos, cada paso cuenta como otra pantalla.
+  const screen = `${pathname} ${state?.step ?? ''}`
   const main = useRef(null)
-  const previous = useRef(pathname)
+  const previous = useRef(screen)
 
   // Al cambiar de pantalla, el foco pasa al contenido nuevo: el lector de pantalla lo anuncia.
   useEffect(() => {
-    if (previous.current !== pathname) main.current?.focus({ preventScroll: true })
-    previous.current = pathname
-  }, [pathname])
+    if (previous.current !== screen) main.current?.focus({ preventScroll: true })
+    previous.current = screen
+  }, [screen])
 
   if (!token) {
     const expired = sessionExpired()

@@ -2,25 +2,24 @@ import { Suspense } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { AuthLayout, UserLayout } from '../Layouts'
 import {
+  Activity,
   CVUUser,
-  DashboardUser,
   Donate,
-  ForeignExchange,
+  ExternalMovement,
   Help,
-  HistoryDetails,
+  Home,
   Login,
   More,
-  MovementsHistory,
   NotFound,
   OnBoarding,
+  Receipt,
   Register,
   Transfer,
   UsersDataForm,
-  VirtualCard,
-  VirtualCashier
+  VirtualCard
 } from '../Routes'
 
-/** Pantallas que todavía tienen el diseño anterior, hechas para fondo oscuro. Salen con T-027 y T-028. */
+/** Pantallas que todavía tienen el diseño anterior, hechas para fondo oscuro. Salen con T-028. */
 const legacy = (screen) => <div className='rounded-surface bg-DashboardDesktop py-4 text-white'>{screen}</div>
 
 export const routes = [
@@ -36,15 +35,14 @@ export const routes = [
     // Exige sesión: sin ella, lleva a entrar.
     element: <UserLayout />,
     children: [
-      { path: '/inicio', element: legacy(<DashboardUser />) },
-      { path: '/transferir', element: legacy(<Transfer />) },
-      { path: '/actividad', element: legacy(<MovementsHistory />) },
-      { path: '/actividad/:receipt', element: legacy(<HistoryDetails />) },
+      { path: '/inicio', element: <Home /> },
+      { path: '/transferir', element: <Transfer /> },
+      { path: '/actividad', element: <Activity /> },
+      { path: '/actividad/:receipt', element: <Receipt /> },
       { path: '/cuenta', element: legacy(<CVUUser />) },
-      { path: '/cargar', element: legacy(<VirtualCashier />) },
-      { path: '/retirar', element: legacy(<VirtualCashier />) },
+      { path: '/cargar', element: <ExternalMovement key='topUp' kind='topUp' /> },
+      { path: '/retirar', element: <ExternalMovement key='withdraw' kind='withdraw' /> },
       { path: '/perfil', element: legacy(<UsersDataForm />) },
-      { path: '/divisas', element: legacy(<ForeignExchange />) },
       { path: '/ayuda', element: legacy(<Help />) },
       { path: '/tarjeta', element: legacy(<VirtualCard />) },
       { path: '/donar', element: legacy(<Donate />) },
