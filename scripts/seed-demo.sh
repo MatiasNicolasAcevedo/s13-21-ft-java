@@ -8,20 +8,22 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="$ROOT/scripts/demo-movements.tsv"
 API="http://localhost:8080"
 PASS="Demo1234!"
-declare -A TOKEN ALIAS=([demo]="sofia.ledesma.eco" [demo2]="tomas.rivas.eco")
+ALIAS_demo="sofia.ledesma.eco"
+ALIAS_demo2="tomas.rivas.eco"
 
 fail() { echo "  ❌ $1" >&2; exit 1; }
 
 sql() { (cd "$ROOT" && docker compose exec -T db psql -U walam -d walam -v ON_ERROR_STOP=1 -qtA); }
 
+# `call` siempre se asigna a una variable: anidada en otro $(…), su error no cortaría el script.
 # Un campo de texto de la respuesta: $1 = JSON, $2 = nombre.
 field() { sed -n "s/.*\"$2\":\"\([^\"]*\)\".*/\1/p" <<<"$1"; }
 
 # call MÉTODO RUTA USUARIO [CUERPO] [CLAVE] → cuerpo de la respuesta
 call() {
-  local answer status
+  local answer status token="TOKEN_$3"
   answer=$(curl -s -w '\n%{http_code}' -X "$1" "$API$2" -H 'Content-Type: application/json' \
-    ${TOKEN[$3]:+-H "Authorization: Bearer ${TOKEN[$3]}"} ${4:+-d "$4"} ${5:+-H "Idempotency-Key: $5"}) \
+    ${!token:+-H "Authorization: Bearer ${!token}"} ${4:+-d "$4"} ${5:+-H "Idempotency-Key: $5"}) \
     || fail "La API no responde en $API"
   status=${answer##*$'\n'}
   answer=${answer%$'\n'*}
@@ -31,17 +33,18 @@ call() {
 
 # enter USUARIO NOMBRE APELLIDO DOCUMENTO NACIMIENTO
 enter() {
-  local created answer credentials="{\"username\":\"$1\",\"password\":\"$PASS\",\"email\":\"$1@example.com\"}"
+  local created answer me alias="ALIAS_$1" credentials="{\"username\":\"$1\",\"password\":\"$PASS\",\"email\":\"$1@example.com\"}"
   created=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/auth/register" -H 'Content-Type: application/json' -d "$credentials") \
     || fail "La API no responde en $API"
   [[ $created == 200 || $created == 409 ]] || fail "No se pudo registrar a $1 (HTTP $created)"
   answer=$(call POST /auth/login "$1" "$credentials")
-  TOKEN[$1]=$(field "$answer" token)
+  printf -v "TOKEN_$1" %s "$(field "$answer" token)"
   # Quien ya completó sus datos conserva los suyos.
-  if ! call GET /api/v1/me "$1" | grep -q '"firstName":"'; then
+  me=$(call GET /api/v1/me "$1")
+  if [[ $me != *'"firstName":"'* ]]; then
     call PUT /api/v1/me "$1" "{\"firstName\":\"$2\",\"lastName\":\"$3\",\"noIdentidad\":\"$4\",\"birthday\":\"$5\",\"phone\":\"1155550100\",\"country\":\"Argentina\"}" >/dev/null
   fi
-  sql <<<"update users set alias = '${ALIAS[$1]}' where username = '$1'"
+  sql <<<"update users set alias = '${!alias}' where username = '$1'"
 }
 
 sql <<<"select 1" >/dev/null || fail "La base no responde: docker compose up -d --wait"
@@ -56,7 +59,7 @@ while IFS=$'\t' read -r days time user operation amount who note; do
   key="demo-seed-$line"
   case $operation in
     top-up | withdrawal) body="{\"amount\":$amount,\"entity\":\"$who\"}" ;;
-    transfer) body="{\"amount\":$amount,\"to\":\"${ALIAS[$who]}\",\"note\":\"$note\"}" ;;
+    transfer) alias="ALIAS_$who" body="{\"amount\":$amount,\"to\":\"${!alias}\",\"note\":\"$note\"}" ;;
     donation) body="{\"amount\":$amount,\"project\":\"$who\"}" ;;
     qr) body="{\"amount\":$amount,\"note\":\"$note\"}" ;;
     *) fail "Operación desconocida en $DATA: $operation" ;;
@@ -65,11 +68,14 @@ while IFS=$'\t' read -r days time user operation amount who note; do
     # Crear el cobro no lleva clave: solo se crea si todavía no se pagó.
     receipt=$(sql <<<"select m.receipt from movement m join users u on u.account = m.account where u.username = '$user' and m.idempotency_key = '$key'")
     if [[ -z $receipt ]]; then
-      code=$(field "$(call POST /api/v1/payment-requests "$who" "$body")" code)
-      receipt=$(field "$(call POST "/api/v1/payment-requests/$code/pay" "$user" "" "$key")" receipt)
+      answer=$(call POST /api/v1/payment-requests "$who" "$body")
+      code=$(field "$answer" code)
+      answer=$(call POST "/api/v1/payment-requests/$code/pay" "$user" "" "$key")
+      receipt=$(field "$answer" receipt)
     fi
   else
-    receipt=$(field "$(call POST "/api/v1/movements/$operation" "$user" "$body" "$key")" receipt)
+    answer=$(call POST "/api/v1/movements/$operation" "$user" "$body" "$key")
+    receipt=$(field "$answer" receipt)
   fi
   dates+="update movement set created_at = ((now() at time zone 'America/Argentina/Buenos_Aires')::date - $days + time '$time') at time zone 'America/Argentina/Buenos_Aires' where receipt = '$receipt';"
 done <"$DATA"
