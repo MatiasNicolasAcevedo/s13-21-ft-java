@@ -27,7 +27,7 @@ Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibern
 | Cuentas de demo (`demo`, `demo2` / `Demo1234!`) | `./scripts/seed-demo.sh`; `dev.sh` lo corre solo |
 | **Gate** | `./scripts/verify.sh` (o `--server` / `--client`); logs en `.verify-logs/` |
 | Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
-| Un test de front | `cd Walam_Front && npx vitest run src/test/wallet.test.jsx` |
+| Un test de front | `cd Walam_Front && npx vitest run src/test/money.test.jsx` |
 | Umbral de cobertura del front | `cd Walam_Front && npm run test:coverage` |
 | E2E | todavía no existe (T-030) |
 
@@ -52,7 +52,7 @@ Siempre: STATUS, BACKLOG y tu tarea. Si la tarea lo pide: `docs/TESTING.md`, `do
 
 ## 7. Convenciones actuales (no las ideales)
 - Back: paquetes por capa en `org.nocountry.walam.main` (`controller/`, `service/` + `service/impl/`, `model/{entity,dto,repository}`, `auth/`, `config/`). Referencia: `controller/MovementController.java` + `service/impl/MovementServiceImpl.java`. Lombok (`@RequiredArgsConstructor`, `@Builder`). 4 espacios.
-- Front: una pantalla por archivo, `src/Routes/<Pantalla>/<Pantalla>.jsx`, y componentes en `src/components/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Login/Login.jsx`. Las carpetas `Component/` y `Presentation/` son del diseño anterior. 2 espacios, sin `;` (estilo standard).
+- Front: una pantalla por archivo, `src/Routes/<Pantalla>/<Pantalla>.jsx`, y componentes en `src/components/<Nombre>.jsx`, Tailwind en `className`. La API se llama **solo** desde `src/services/`. Referencia: `src/Routes/Login/Login.jsx`. 2 espacios, sin `;` (estilo standard).
 - Tests: back `src/test/java/...` espejando el paquete, sufijo `Test`; referencias por tipo en `docs/TESTING.md` §3. Front: `src/test/` (recorridos) y `*.test.js` junto a cada servicio.
 
 ## 8. Git (detalle en [CONTRIBUTING.md](CONTRIBUTING.md))

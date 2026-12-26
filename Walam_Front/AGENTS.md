@@ -10,6 +10,8 @@ Leé primero el [AGENTS.md raíz](../AGENTS.md). Esto solo agrega lo del front.
 - **Nunca avises éxito antes de que la API responda.** Después de una operación, `await refresh()` de `useUser()` actualiza saldo, movimientos y tarjeta.
 - Sesión: `src/services/session.js`. Un 401 la cierra, `UserLayout` lleva a entrar y `AuthLayout` vuelve a la pantalla que se había pedido.
 - Formularios: Formik + Yup, con las mismas reglas y textos que el back.
-- Las pantallas envueltas en `legacy(…)` en `src/Router/index.jsx` se rehacen en T-028, y la portada en T-029: no inviertas en su diseño.
+- La portada (`src/Routes/OnBoarding/`) se rehace en T-029: no inviertas en su diseño.
+- El saldo no se pide a mano: `UserProvider` lo actualiza en cada pantalla. Después de una operación fallida, `refresh()`.
+- Pantallas que necesitan al usuario: `UserGate`.
 - No abras `package-lock.json` ni `dist/`. `npm audit` está en 0.
 - Variables nuevas: `VITE_*` en `.env.example` con comentario (regla de `.example`).

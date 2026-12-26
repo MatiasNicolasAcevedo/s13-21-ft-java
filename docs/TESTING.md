@@ -25,8 +25,8 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.
 - Front: los recorridos van en `src/test/` y abren la app completa en una ruta con `renderApp(ruta)`; la API la simula MSW (`src/test/server.js`). La lógica suelta se testea al lado (`src/services/apiClient.test.js`). Se busca por rol o etiqueta, como lo ve el usuario.
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
-- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `movement/MovementFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/wallet.test.jsx` y `src/services/apiClient.test.js`. T-030 agrega el E2E.
-- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/wallet.test.jsx`.
+- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `movement/MovementFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/money.test.jsx` y `src/services/apiClient.test.js`. T-030 agrega el E2E.
+- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/money.test.jsx`.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.
