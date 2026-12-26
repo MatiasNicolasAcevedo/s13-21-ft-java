@@ -22,7 +22,6 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.List;
 
-
 import static org.nocountry.walam.main.utils.UtilsAccount.generateAccountNumber;
 import static org.nocountry.walam.main.utils.UtilsAccount.generateCvu;
 

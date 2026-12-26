@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.SQLDelete;
 import org.nocountry.walam.main.model.entity.enums.Country;
 import org.nocountry.walam.main.model.entity.enums.Role;
@@ -21,6 +22,7 @@ import java.util.List;
 @Data
 @Entity
 @Builder
+@DynamicUpdate // Solo las columnas cambiadas: el perfil y la tarjeta se guardan por separado.
 @SQLDelete(sql = "UPDATE users SET active = 0 WHERE id=?" )
 @Table(name = "users")
 public class User implements UserDetails {
