@@ -29,9 +29,10 @@ function Confirm ({ request: { code, amount, note, to, expiresAt }, balance }) {
     setBusy(true)
     try {
       const { receipt } = await payRequest(code)
-      refresh()
       navigate(`/actividad/${receipt}`, { replace: true, state: { done: true } })
     } catch (failure) {
+      // Pudo hacerse igual, o el saldo cambió en otro lado.
+      refresh()
       setError(failure.message)
       setBusy(false)
     }

@@ -33,9 +33,10 @@ function DonationForm ({ project, balance }) {
     setError('')
     try {
       const { receipt } = await donate(parseAmount(amount), project.slug)
-      refresh()
       navigate(`/actividad/${receipt}`, { replace: true, state: { done: true } })
     } catch (failure) {
+      // Pudo hacerse igual, o el saldo cambió en otro lado.
+      refresh()
       setErrors(failure.fields)
       setError(failure.message)
     }

@@ -90,7 +90,7 @@ function AmountStep ({ draft, balance, onNext }) {
   )
 }
 
-function ConfirmStep ({ draft: { recipient, amount: text, note }, onDone }) {
+function ConfirmStep ({ draft: { recipient, amount: text, note }, onDone, onFailure }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const amount = parseAmount(text)
@@ -101,6 +101,8 @@ function ConfirmStep ({ draft: { recipient, amount: text, note }, onDone }) {
     try {
       onDone(await transfer({ to: recipient.alias, amount, note: note.trim() || undefined }))
     } catch (failure) {
+      // Pudo hacerse igual, o el saldo cambió en otro lado.
+      onFailure()
       setError(Object.values(failure.fields)[0] ?? failure.message)
       setBusy(false)
     }
@@ -141,10 +143,8 @@ export default function Transfer () {
   return (
     <ConfirmStep
       draft={draft}
-      onDone={({ receipt }) => {
-        refresh()
-        navigate(`/actividad/${receipt}`, { replace: true, state: { done: true } })
-      }}
+      onDone={({ receipt }) => navigate(`/actividad/${receipt}`, { replace: true, state: { done: true } })}
+      onFailure={refresh}
     />
   )
 }

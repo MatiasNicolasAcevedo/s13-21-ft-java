@@ -11,12 +11,14 @@ function Row ({ movement }) {
         <span className={`grid size-10 shrink-0 place-items-center rounded-full text-lg ${type === 'DONATION' ? 'bg-sol/35 text-ink' : 'bg-hoja-soft text-monte'}`}>
           <Icon aria-hidden='true' />
         </span>
-        <span className='min-w-0 grow'>
-          <span className='block font-semibold wrap-anywhere'>{describeMovement(movement)}</span>
-          <span className='line-clamp-2 text-sm text-muted wrap-anywhere'>{formatTime(createdAt)}{note && ` · ${note}`}</span>
-        </span>
-        <span className={`shrink-0 font-semibold tabular-nums ${income ? 'text-hoja' : ''}`}>
-          {income ? '+' : '−'} {formatMoney(amount)}
+        <span className='flex min-w-0 grow flex-wrap items-center gap-x-3'>
+          <span className='min-w-0 grow basis-28'>
+            <span className='block font-semibold wrap-anywhere'>{describeMovement(movement)}</span>
+            <span className='line-clamp-2 text-sm text-muted wrap-anywhere'>{formatTime(createdAt)}{note && ` · ${note}`}</span>
+          </span>
+          <span className={`ml-auto font-semibold tabular-nums ${income ? 'text-hoja' : ''}`}>
+            {income ? '+' : '−'} {formatMoney(amount)}
+          </span>
         </span>
       </Link>
     </li>

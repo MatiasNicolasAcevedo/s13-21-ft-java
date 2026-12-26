@@ -7,8 +7,8 @@ export default function AmountShortcuts ({ amounts }) {
   const { setFieldValue } = useFormikContext()
   return (
     <div className='flex flex-wrap gap-2'>
-      {amounts.map(String).map(formatAmount).map((amount) => (
-        <Button key={amount} variant='secondary' className='text-sm' onClick={() => setFieldValue('amount', amount)}>$ {amount}</Button>
+      {amounts.map(String).map((amount) => (
+        <Button key={amount} variant='secondary' className='text-sm' onClick={() => setFieldValue('amount', amount)}>$ {formatAmount(amount)}</Button>
       ))}
     </div>
   )
