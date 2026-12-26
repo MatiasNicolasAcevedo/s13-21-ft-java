@@ -131,12 +131,32 @@ describe('registro', () => {
     expect(getToken()).toBe('token-nuevo')
   })
 
-  it('mientras se envía no se puede volver a tocar el botón', async () => {
-    server.use(http.post(`${API}/auth/register`, () => delay('infinite')))
+  it('mientras se envía, volver a tocar el botón no lo manda otra vez y el foco sigue ahí', async () => {
+    let sent = 0
+    server.use(http.post(`${API}/auth/register`, () => {
+      sent++
+      return delay('infinite')
+    }))
     const app = renderApp('/registro', { signedIn: false })
     await fill(app, 'ana')
+    const button = screen.getByRole('button', { name: 'Crear cuenta' })
 
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Crear cuenta' })).toBeDisabled())
+    await waitFor(() => expect(button).toHaveAttribute('aria-disabled', 'true'))
+    await app.user.click(button)
+    await app.user.type(screen.getByLabelText('Usuario'), '{Enter}')
+    await waitFor(() => expect(sent).toBe(1))
+    await app.user.click(button)
+
+    expect(sent).toBe(1)
+    expect(button).toHaveFocus()
+  })
+
+  it('al pasar entre ingreso y registro, el foco va al contenido nuevo', async () => {
+    const app = renderApp('/ingresar', { signedIn: false })
+    await app.user.click(await screen.findByRole('link', { name: 'Creá una' }))
+
+    expect(await screen.findByRole('heading', { name: 'Creá tu cuenta' })).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveFocus()
   })
 
   it('si el usuario existe, lo dice y se queda en el formulario', async () => {
