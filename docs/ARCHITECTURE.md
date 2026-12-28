@@ -46,7 +46,7 @@ sequenceDiagram
   F->>A: POST /auth/login
   A->>AS: AuthenticationManager.authenticate (BCrypt)
   AS-->>F: {"token": JWT HS256, 3 h}
-  F->>F: localStorage.token
+  F->>F: localStorage["ecopay-token"]
   F->>A: siguientes requests con Bearer
 ```
 Registro (`POST /auth/register`): crea `User` (rol USER, password BCrypt), alias aleatorio `palabra.palabra.eco`, `Account` con número de cuenta y CVU aleatorios, saldo 0, y devuelve un JWT.
@@ -133,10 +133,10 @@ El front manda la misma clave al reintentar una operación que quedó sin respue
 | `POST /api/v1/payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | sí | Cobrar con QR, Pagar con QR |
 | `GET /actuator/health` · `/v3/api-docs` · `/swagger-ui/index.html` | no | — |
 
-Contrato completo: `http://localhost:8080/v3/api-docs`. El contrato al que apunta la etapa 2 está en la [spec](specs/wallet.md).
+Contrato completo: `http://localhost:8080/v3/api-docs`. Qué hace cada pantalla está en la [spec](specs/wallet.md).
 
 **Errores:** `application/problem+json` con `status` y un `detail` que se le puede mostrar al usuario; en datos inválidos, `errors` dice qué pasa en cada campo.
 
-## Arquitectura objetivo
+## Decisiones
 - Tests de integración contra PostgreSQL real con Testcontainers → [ADR 0001](adr/0001-testcontainers-over-h2.md).
 - Migración de versiones en pasos chicos protegidos por tests → [ADR 0002](adr/0002-upgrade-path.md).

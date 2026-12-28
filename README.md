@@ -1,55 +1,76 @@
-<h1 align="center">💸 EcoPay · Billetera digital ecológica ♻</h1>
+<h1 align="center">EcoPay</h1>
 
 <p align="center">
-  Billetera virtual full stack (Spring Boot + React) creada por el equipo <b>s13-21-ft-java</b> de <a href="https://www.nocountry.tech/">No Country</a>.<br>
-  <a href="https://s13-21-ft-java.vercel.app/">Demo</a> ·
-  <a href="https://drive.google.com/file/d/1muqouh6NgJBvyqeK7ocU4OD4Qa_R5T6V/view?usp=sharing">Video</a> ·
-  <a href="https://www.figma.com/file/JqeVizlLMPgJSF8Hi4iWQM/s13-21-ft-Java-Dise%C3%B1o?type=design&node-id=85-733&mode=design&t=MAb1QJJkOiGGJMGP-0">Figma</a> ·
+  Billetera virtual de demostración: transferir, cobrar con QR y donar, con dinero ficticio.<br>
+  Java 21 · Spring Boot 4 · React 19 · PostgreSQL 17
+</p>
+
+<p align="center">
+  <a href="#levantar-el-proyecto-en-local">Levantarla en local</a> ·
+  <a href="docs/ARCHITECTURE.md">Arquitectura</a> ·
+  <a href="docs/DEPLOY.md">Desplegarla</a> ·
   <a href="docs/STATUS.md">Estado</a>
 </p>
 
 <p align="center">
-  <img alt="Java 21" src="https://img.shields.io/badge/Java-21-orange">
-  <img alt="Spring Boot 4.2" src="https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F">
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB">
-  <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
-  <!-- Licencia: decisión pendiente del dueño. -->
+  <img src="docs/images/portada.webp" alt="Portada de EcoPay: «Una billetera virtual para probar sin arriesgar un peso», con el botón para entrar con la cuenta de demo" width="800">
 </p>
+
+Nació en 2024 como proyecto de equipo en [No Country](https://www.nocountry.tech/) y se retomó en 2026 para terminarlo como pieza de portfolio. No es un servicio financiero: nada de lo que muestra mueve dinero real.
+
+## Qué se puede hacer
+
+- **Entrar** con una cuenta nueva o con la de demo, que ya tiene movimientos.
+- **Cargar y retirar** saldo, y **transferir** por alias, CVU o número de cuenta. Antes de confirmar se ve a quién le llega.
+- **Cobrar y pagar con QR.** Quien cobra ve el pago sin recargar la página.
+- **Seguir la actividad** con filtros, comprobantes y un resumen del mes que dice en qué se fue la plata.
+- **Donar** a proyectos ambientales y ver el impacto acumulado.
+- **Usar una tarjeta virtual:** pedirla, ver sus datos y pausarla.
+
+| Inicio | Actividad |
+|---|---|
+| ![Inicio con el saldo, los accesos y los últimos movimientos](docs/images/inicio.webp) | ![Actividad con filtros y el resumen del mes por tipo](docs/images/actividad.webp) |
 
 <p align="center">
-  <a href="https://s13-21-ft-java.vercel.app/"><img src="https://github.com/MatiasNicolasAcevedo/s13-21-ft-java/assets/109118183/6f72c4c5-a7a4-4aad-bf74-0ab1a15364d0" alt="Banner de EcoPay" width="720"></a>
+  <img src="docs/images/inicio-celular.webp" alt="Inicio en el celular" width="190">
+  <img src="docs/images/transferir-celular.webp" alt="Confirmación de una transferencia de $ 12.500 a Tomás Rivas" width="190">
+  <img src="docs/images/cobrar-celular.webp" alt="Cobro de $ 8.500 con su código QR" width="190">
+  <img src="docs/images/tarjeta-celular.webp" alt="Tarjeta virtual activa, con los botones para ver sus datos y pausarla" width="190">
 </p>
 
-> ⚠️ **Estado:** el proyecto se está retomando para dejarlo como pieza de portfolio. Hay problemas de seguridad conocidos en curso de corrección (ver [docs/STATUS.md](docs/STATUS.md)). No uses datos reales.
+![Donar: impacto acumulado y proyectos con lo que rinde cada donación](docs/images/donar.webp)
 
-## Qué es
+## Cómo está hecha
 
-EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico y efectivo: registro e inicio de sesión, depósitos, extracciones, transferencias entre cuentas, historial de movimientos, tarjeta virtual y donaciones a proyectos ambientales ficticios.
-
-| Feature | Estado |
-|---|---|
-| Registro e inicio de sesión con JWT | ✅ |
-| Cargar, retirar y transferir por alias, CVU o número de cuenta | ✅ |
-| Actividad con filtros, resumen del mes y comprobantes | ✅ |
-| Tarjeta virtual: pedirla, ver sus datos y pausarla | ✅ |
-| Donaciones a proyectos ficticios | ✅ |
-| Cobrar y pagar con QR | ✅ |
-| Diseño nuevo en todas las pantallas | ✅ |
-
-| Escritorio | Mobile |
-|---|---|
-| ![Inicio en escritorio](docs/images/home-desktop.png) | ![Inicio en mobile](docs/images/home-mobile.png) |
-| ![Dashboard](docs/images/dashboard-desktop.png) | ![Login en mobile](docs/images/login-mobile.png) |
-
-## Stack
+```mermaid
+flowchart LR
+  user([Navegador]) --> client["nginx<br/>React + Vite"]
+  client -->|"/api y /auth"| server["API<br/>Spring Boot + JWT"]
+  server --> db[("PostgreSQL")]
+```
 
 | Parte | Tecnologías |
 |---|---|
-| Back (`Walam/`) | Java 21, Spring Boot 4.2.1 (Web, Data JPA, Security, Validation), JWT (jjwt 0.13.0), PostgreSQL, Lombok, springdoc-openapi 3.3.1, Maven Wrapper |
-| Front (`Walam_Front/`) | React 19, Vite 8, React Router 8, Tailwind CSS 4, Formik + Yup; tests con Vitest, Testing Library y MSW |
-| Infra local | Docker Compose: PostgreSQL 17, back y front en contenedores |
+| Back (`Walam/`) | Java 21, Spring Boot 4.2, Spring Security con JWT, JPA, Flyway, springdoc |
+| Front (`Walam_Front/`) | React 19, Vite 8, React Router 8, Tailwind CSS 4, Formik y Yup |
+| Pruebas | JUnit y Testcontainers, Vitest y MSW, Playwright y axe |
+| Contenedores | Docker Compose para local y para un servidor, con HTTPS opcional |
 
-Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Algunas decisiones que vale la pena mirar:
+
+- **El dinero no se mueve dos veces.** Cada operación lleva una clave propia. Si la red se corta y la persona reintenta, la API devuelve el comprobante original.
+- **Dos operaciones a la vez no rompen el saldo.** Las cuentas se bloquean siempre en el mismo orden dentro de una sola transacción ([cómo se mueve el dinero](docs/ARCHITECTURE.md#cómo-se-mueve-el-dinero)).
+- **Los importes son decimales exactos** en la base, en la API y en la pantalla.
+- **Las pruebas del back usan un PostgreSQL real,** no una base en memoria ([ADR 0001](docs/adr/0001-testcontainers-over-h2.md)).
+- **La interfaz se prueba en celular y escritorio,** con revisión automática de accesibilidad en cada pantalla.
+
+## Qué es simulado
+
+- **El dinero, los bancos y la tarjeta.** Cargar y retirar no se conectan con ningún banco. El número de la tarjeta empieza con 9990, que no es de ninguna marca.
+- **Los proyectos ambientales** son inventados, y lo que rinde cada donación es una ilustración.
+- **Las personas de demo** y sus movimientos.
+
+Todavía no se puede recuperar la contraseña por mail. Lo demás que falta está en el [backlog](docs/BACKLOG.md).
 
 ## Levantar el proyecto en local
 
@@ -196,7 +217,7 @@ docker compose --profile app down -v
 | `Found non-empty schema(s) "public" but no schema history table` al arrancar el back | tu base local es anterior a las migraciones | `docker compose down -v` (borra los datos locales) y volvé a levantarla |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
 
-Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12 (y 17.0.20 en contenedor), Node 22.22.0, Docker 29.8.2 / Compose 5.6.0. La opción A se verificó con imágenes construidas desde estos `Dockerfile`s (el proxy del entorno de verificación exigió inyectar su CA; ver la auditoría). El 2026-12-28 se repitió con las imágenes actuales, con las pruebas de punta a punta.
+Verificado el 2026-12-28 desde un clon limpio, en Ubuntu 24.04 con Java 21, Node 24 y Docker 29. En Windows y macOS no se probó.
 
 ## Tests y calidad
 
@@ -204,21 +225,21 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12 (y 17.0.20 en contened
 ./scripts/verify.sh
 ```
 
-Opciones `--server` y `--client`; los logs quedan en `.verify-logs/`. Hoy hay 1 test de back (cobertura de línea 11 %) y ninguno de front. Estrategia, convenciones y cómo correr un solo test: [docs/TESTING.md](docs/TESTING.md).
+Compila, revisa el estilo y corre los tests del back (197) y del front (172), con un mínimo de cobertura de 95 % y 97 % de líneas. Los registros quedan en `.verify-logs/`.
+
+```bash
+./scripts/e2e.sh
+```
+
+Recorre la app real en celular y escritorio, y busca problemas de accesibilidad. Cómo correr un solo test y qué se prueba: [docs/TESTING.md](docs/TESTING.md).
 
 ## Cómo se trabaja
 
-GitHub Flow con Conventional Commits y un PR por tarea: [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)), con la cola en [docs/BACKLOG.md](docs/BACKLOG.md).
+Una rama y un PR por tarea, con sus tests: [CONTRIBUTING.md](CONTRIBUTING.md). La cola está en [docs/BACKLOG.md](docs/BACKLOG.md) y los cambios, en [CHANGELOG.md](CHANGELOG.md). El repositorio está preparado para trabajar con agentes de IA: las instrucciones están en [AGENTS.md](AGENTS.md).
 
-## Estado y roadmap
+## Quién hizo qué
 
-[docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md) · [Revisión para el cierre](docs/audits/2026-12-25-closeout-plan.md)
-
-Recursos originales del equipo: [prototipo en Figma](https://www.figma.com/proto/JqeVizlLMPgJSF8Hi4iWQM/s13-21-ft-Java-Dise%C3%B1o?node-id=1166-989&scaling=scale-down) · [colección de Postman](https://drive.google.com/file/d/1V16jwVYbMnqIDw6iH2M6pC28MOALSR4A/view?usp=drive_link) · [DER](https://i.ibb.co/tYnTpxz/ingenieria-inversa-der.png) · [diagrama en draw.io](https://app.diagrams.net/#G1F_qXfrsFEWTUob3Hx7nafSsru8PtKZfG).
-
-## Equipo y licencia
-
-Hecho en No Country (cohorte s13-21, 2024) por:
+**2024 · El equipo** s13-21-ft-java hizo la primera versión en No Country:
 
 | Rol | Integrantes |
 |---|---|
@@ -227,4 +248,8 @@ Hecho en No Country (cohorte s13-21, 2024) por:
 | UX/UI | [Diego Gonzalez](https://www.linkedin.com/in/diego-gonzalez-7937aa16/), [Yuli Riveros](https://www.linkedin.com/in/yuliriverosortiz/) |
 | Testing | [Ariadna Menendez](https://www.linkedin.com/in/ariadna-menendez/) |
 
-Licencia: pendiente de definir por el dueño del repo (ver [docs/STATUS.md](docs/STATUS.md)).
+**2026 · La retoma.** Matias Acevedo retomó el proyecto con agentes de IA, sobre todo Claude. Matias fijó el objetivo y las prioridades; los agentes escribieron casi todo el código, los tests y la documentación de esta etapa, y otro agente revisó cada PR en una sesión nueva. La retoma cerró el acceso a los datos de otras cuentas, hizo que reintentar no mueva el dinero dos veces, rehízo el diseño y agregó los cobros con QR, el impacto de las donaciones, los tests y los contenedores.
+
+Recursos de 2024: [video](https://drive.google.com/file/d/1muqouh6NgJBvyqeK7ocU4OD4Qa_R5T6V/view?usp=sharing) · [prototipo en Figma](https://www.figma.com/proto/JqeVizlLMPgJSF8Hi4iWQM/s13-21-ft-Java-Dise%C3%B1o?node-id=1166-989&scaling=scale-down) · [colección de Postman](https://drive.google.com/file/d/1V16jwVYbMnqIDw6iH2M6pC28MOALSR4A/view?usp=drive_link) · [DER](https://i.ibb.co/tYnTpxz/ingenieria-inversa-der.png) · [diagrama en draw.io](https://app.diagrams.net/#G1F_qXfrsFEWTUob3Hx7nafSsru8PtKZfG).
+
+Licencia: todavía sin definir. Hasta entonces, el código se puede leer, pero no hay permiso para reutilizarlo.

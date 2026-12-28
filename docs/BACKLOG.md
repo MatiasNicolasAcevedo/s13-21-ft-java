@@ -4,13 +4,13 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-032 · Publish an online demo · PR #19; falta publicarla → [tarea](tasks/T-032-online-demo.md)
+- T-032 · Publish an online demo · PR #19 mergeado; falta publicarla → [tarea](tasks/T-032-online-demo.md)
+- T-033 · Refresh README and prepare v1.0.0 · PR #20 → [tarea](tasks/T-033-readme-and-release.md)
 
 ## ✅ Cola
 
 **Etapa 4 · Portfolio**
 
-- T-033 · S · Refresh README and prepare v1.0.0 → [tarea](tasks/T-033-readme-and-release.md)
 - T-034 · M · Record a trailer and a narrated tour → [tarea](tasks/T-034-trailer-and-voice-tour.md)
 
 ## 👤 Del dueño (no frenan la cola)
@@ -25,6 +25,7 @@
 - El router no tiene `errorElement`: si falla la descarga de una pantalla, se ve «Unexpected Application Error!» en inglés
 - E2E en Firefox y WebKit
 - E2E: en `money.spec.js` y `features.spec.js`, el corte con `{ times: 1 }` puede alcanzar también al pedido siguiente; conviene cortar solo el primero con una variable (revisión del PR #17)
+- Despliegue (revisión del PR #18): Caddy corre como root; los logs de los contenedores no tienen tope; la API manda HSTS con `includeSubDomains`; y la guía no dice que `seed-demo.sh` necesita `API=http://localhost:<puerto>` si se cambia `HTTP_PORT`
 - TypeScript en el front
 - Formateador en el back (Spotless)
 - Licencia: MIT sugerida; la decide el dueño con el equipo original
