@@ -4,13 +4,9 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-028 · Build donations, card, QR, profile and help · PR #15 → [tarea](tasks/T-028-donations-card-qr-screens.md)
+- T-029 · Redesign the landing page · PR #16 → [tarea](tasks/T-029-landing.md)
 
 ## ✅ Cola
-
-**Etapa 3 · Diseño nuevo**
-
-- T-029 · M · Redesign the landing page → [tarea](tasks/T-029-landing.md)
 
 **Etapa 4 · Portfolio**
 
@@ -29,6 +25,7 @@
 - `Ana` y `ana` se pueden registrar como usuarios distintos
 - Un login con un carácter nulo (`\u0000`) en el usuario, un `multipart/form-data` sin `boundary` y un `?q=%FF` en el historial dan 500; deberían dar 400
 - Límite de intentos de login (antes de publicar el back)
+- El router no tiene `errorElement`: si falla la descarga de una pantalla, se ve «Unexpected Application Error!» en inglés
 - E2E en Firefox y WebKit
 - TypeScript en el front
 - Formateador en el back (Spotless)
@@ -42,6 +39,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-028 · Build donations, card, QR, profile and help · PR #15 → [tarea](tasks/T-028-donations-card-qr-screens.md)
 - T-027 · Build home, transfers and activity · PR #14 → [tarea](tasks/T-027-money-screens.md)
 - T-026 · Build the design system, shell and auth screens · PR #13 → [tarea](tasks/T-026-design-system-and-auth.md)
 - T-025 · Seed a believable demo account · PR #12 → [tarea](tasks/T-025-demo-seed.md)

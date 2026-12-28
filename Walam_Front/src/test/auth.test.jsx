@@ -91,14 +91,14 @@ describe('sesión', () => {
 describe('cuenta de demo', () => {
   afterEach(() => vi.unstubAllEnvs())
 
-  it('entra con un toque si está habilitada', async () => {
+  it.each(['/ingresar', '/'])('en %s, entra con un toque si está habilitada', async (path) => {
     vi.stubEnv('VITE_DEMO_LOGIN', 'true')
     let body
     server.use(http.post(`${API}/auth/login`, async ({ request }) => {
       body = await request.json()
       return HttpResponse.json({ token: 'token-de-demo' })
     }))
-    const app = renderApp('/ingresar', { signedIn: false })
+    const app = renderApp(path, { signedIn: false })
 
     await app.user.click(await screen.findByRole('button', { name: 'Probar con la cuenta de demo' }))
 
