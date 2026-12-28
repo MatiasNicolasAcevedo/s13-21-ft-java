@@ -34,12 +34,12 @@ export const plainAmount = (text) => {
   return Number.isInteger(amount) ? String(amount) : amount.toFixed(2).replace('.', ',')
 }
 
-const problemWith = (text, balance) => {
+const problemWith = (text, balance, unconfirmed) => {
   const amount = parseAmount(text)
   if (Number.isNaN(amount)) return 'Escribí el importe con números y hasta dos decimales, por ejemplo 12.500,50.'
   if (amount === 0) return 'El importe tiene que ser mayor que cero.'
   if (amount > MAX_AMOUNT) return `El importe máximo por operación es ${formatMoney(MAX_AMOUNT)}.`
-  if (amount > balance) return `Tu saldo no alcanza: tenés ${formatMoney(balance)}.`
+  if (amount > balance && amount !== unconfirmed) return `Tu saldo no alcanza: tenés ${formatMoney(balance)}.`
 }
 
 /** Botón con el importe ya escrito, si se entiende: «Cargar $ 5.000,00». */
@@ -51,10 +51,13 @@ export const actionLabel = (verb, text) => {
 /** Concepto de una transferencia o un cobro. */
 export const NOTE_RULE = Yup.string().max(80, 'Usá hasta 80 caracteres.')
 
-/** Regla de Yup para un importe. Con `balance`, además no puede superarlo. */
-export const amountRule = (balance = Infinity) => Yup.string()
+/**
+ * Regla de Yup para un importe. Con `balance`, además no puede superarlo, salvo que sea `unconfirmed`: el de un
+ * intento que quedó sin respuesta y quizás ya se descontó.
+ */
+export const amountRule = (balance = Infinity, unconfirmed) => Yup.string()
   .required('Ingresá un importe.')
   .test('amount', (text, context) => {
-    const message = text && problemWith(text, balance)
+    const message = text && problemWith(text, balance, unconfirmed)
     return message ? context.createError({ message }) : true
   })

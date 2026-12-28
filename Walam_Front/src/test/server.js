@@ -63,6 +63,23 @@ const move = (sign) => async ({ request }) => {
   return HttpResponse.json(movement, { status: 201 })
 }
 
+/**
+ * La primera vez, la operación de `path` se hace y descuenta `amount`, pero su respuesta no llega; después devuelve
+ * el comprobante sin descontar de nuevo. Devuelve las claves recibidas.
+ */
+export const cutFirstAnswer = (path, amount) => {
+  const keys = []
+  server.use(http.post(`${API}/api/v1/${path}`, ({ request }) => {
+    keys.push(request.headers.get('Idempotency-Key'))
+    if (keys.length > 1) return HttpResponse.json(movements[0], { status: 201 })
+    me.account.balance -= amount
+    const type = { 'movements/donation': 'DONATION', 'movements/withdrawal': 'WITHDRAWAL' }[path] ?? 'QR_PAYMENT'
+    movements.unshift({ receipt: 'EP0000000005', type, income: false, amount, counterparty: 'Beto Paz', counterpartyAlias: null, note: null, createdAt: '2026-12-25T15:00:00Z' })
+    return HttpResponse.error()
+  }))
+  return keys
+}
+
 export const server = setupServer(
   http.post(`${API}/auth/login`, async ({ request }) => {
     const { password } = await request.json()

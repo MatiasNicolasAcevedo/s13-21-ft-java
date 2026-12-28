@@ -39,6 +39,7 @@ export default function ExternalMovement ({ kind }) {
   const { user, error: loadError, refresh } = useUser()
   const navigate = useNavigate()
   const [error, setError] = useState('')
+  const [unconfirmed, setUnconfirmed] = useState()
   const balance = user?.account.balance
 
   const submit = async (values, { setErrors }) => {
@@ -49,6 +50,7 @@ export default function ExternalMovement ({ kind }) {
     } catch (failure) {
       // Pudo hacerse igual, o el saldo cambió en otro lado.
       refresh()
+      setUnconfirmed(failure.unconfirmed && parseAmount(values.amount))
       setErrors(failure.fields)
       setError(failure.message)
     }
@@ -62,7 +64,7 @@ export default function ExternalMovement ({ kind }) {
         <Panel>
           <Formik
             initialValues={{ entity: entities[0], amount: '' }}
-            validationSchema={Yup.object({ amount: amountRule(kind === 'withdraw' ? balance : undefined) })}
+            validationSchema={Yup.object({ amount: amountRule(kind === 'withdraw' ? balance : undefined, unconfirmed) })}
             onSubmit={submit}
           >
             {({ values, isSubmitting }) => (

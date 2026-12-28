@@ -22,7 +22,10 @@ function Confirm ({ request: { code, amount, note, to, expiresAt }, balance }) {
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const enough = balance >= amount
+  const [unconfirmed, setUnconfirmed] = useState(false)
+  const [closed, setClosed] = useState(false)
+  // Un pago sin respuesta quizás ya se descontó: el saldo de ahora no impide reintentarlo.
+  const enough = balance >= amount || unconfirmed
 
   const pay = async () => {
     setError('')
@@ -34,6 +37,8 @@ function Confirm ({ request: { code, amount, note, to, expiresAt }, balance }) {
       // Pudo hacerse igual, o el saldo cambió en otro lado.
       refresh()
       setError(failure.message)
+      setUnconfirmed(failure.unconfirmed)
+      setClosed(failure.status === 409)
       setBusy(false)
     }
   }
@@ -47,9 +52,9 @@ function Confirm ({ request: { code, amount, note, to, expiresAt }, balance }) {
       <p className='border-t border-line py-4 text-sm text-muted'>Tenés {formatMoney(balance)} disponibles. El código vence a las {formatTime(expiresAt)}.</p>
       <div className='flex flex-col gap-3'>
         <Notice>{error || (!enough && 'Tu saldo no alcanza para este pago. Cargá dinero y volvé a abrir el enlace.')}</Notice>
-        {enough
-          ? <Button busy={busy} onClick={pay}>Pagar {formatMoney(amount)}</Button>
-          : <Button to='/cargar'>Cargar dinero</Button>}
+        {closed && <Button to='/inicio'>Volver al inicio</Button>}
+        {!closed && enough && <Button busy={busy} onClick={pay}>Pagar {formatMoney(amount)}</Button>}
+        {!closed && !enough && <Button to='/cargar'>Cargar dinero</Button>}
       </div>
     </Panel>
   )
@@ -57,7 +62,7 @@ function Confirm ({ request: { code, amount, note, to, expiresAt }, balance }) {
 
 /** Cobro de otra persona, abierto desde su QR o su enlace. */
 export default function PayCode () {
-  const { code } = useParams()
+  const code = useParams().code.toUpperCase()
   const { data: request, error, retry } = useLoad(useCallback(() => getPaymentRequest(code), [code]))
   const [title, text] = CLOSED[request?.status] ?? []
 

@@ -43,7 +43,7 @@ function CardFace ({ card, secrets }) {
 }
 
 function CardActions ({ card }) {
-  const { refresh } = useUser()
+  const { setCard } = useUser()
   const [secrets, setSecrets] = useState(null)
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
@@ -60,10 +60,7 @@ function CardActions ({ card }) {
     }
   }
   const toggleSecrets = () => secrets ? setSecrets(null) : run('secrets', async () => setSecrets(await getCardSecrets()))
-  const togglePause = () => run('pause', async () => {
-    await setCardActive(!card.active)
-    await refresh()
-  })
+  const togglePause = () => run('pause', async () => setCard(await setCardActive(!card.active)))
 
   return (
     <>
@@ -84,7 +81,7 @@ function CardActions ({ card }) {
 }
 
 function RequestCard () {
-  const { refresh } = useUser()
+  const { setCard } = useUser()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -92,12 +89,13 @@ function RequestCard () {
     setError('')
     setBusy(true)
     try {
-      await requestCard()
-      await refresh()
+      setCard(await requestCard())
+      // El botón desaparece: sin esto, el foco se pierde.
+      document.getElementById('contenido').focus({ preventScroll: true })
     } catch (failure) {
       setError(failure.message)
+      setBusy(false)
     }
-    setBusy(false)
   }
 
   return (

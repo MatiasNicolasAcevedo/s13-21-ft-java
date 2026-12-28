@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from './renderApp'
-import { API, me, movements, problem, server } from './server'
+import { API, cutFirstAnswer, me, movements, problem, server } from './server'
 
 const heading = (name) => screen.findByRole('heading', { level: 1, name })
 const older = { receipt: 'EP0000000000', type: 'TRANSFER_IN', income: true, amount: 5, counterparty: 'Caro Díaz', counterpartyAlias: 'rio.sol.eco', note: null, createdAt: '2026-12-01T12:00:00Z' }
@@ -126,6 +126,26 @@ describe('cargar y retirar', () => {
     await app.user.click(screen.getByRole('button', { name: /Retirar/ }))
 
     expect(await screen.findByText('Tenés $ 900,00 disponibles.')).toBeInTheDocument()
+  })
+
+  it('si se corta la respuesta y el saldo que queda no alcanza, solo se puede reintentar el mismo importe', async () => {
+    const keys = cutFirstAnswer('movements/withdrawal', 800)
+    const app = renderApp('/retirar')
+    const amount = await screen.findByLabelText('Importe')
+
+    await app.user.type(amount, '800')
+    await app.user.click(screen.getByRole('button', { name: /^Retirar/ }))
+    expect(await screen.findByText('Tenés $ 200,00 disponibles.')).toBeInTheDocument()
+    await app.user.clear(amount)
+    await app.user.type(amount, '700')
+    await app.user.click(screen.getByRole('button', { name: /^Retirar/ }))
+    expect(await screen.findByText(/Tu saldo no alcanza/)).toBeInTheDocument()
+    await app.user.clear(amount)
+    await app.user.type(amount, '800')
+    await app.user.click(screen.getByRole('button', { name: /^Retirar/ }))
+
+    expect(await screen.findByText('Retiraste dinero')).toBeInTheDocument()
+    expect(keys).toEqual([keys[0], keys[0]])
   })
 
   it('si no se pudo actualizar el saldo, lo avisa y se puede reintentar', async () => {

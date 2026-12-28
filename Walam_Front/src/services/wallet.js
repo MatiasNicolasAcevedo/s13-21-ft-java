@@ -10,6 +10,7 @@ const REJECTED = [400, 404, 409, 422]
 /**
  * Operación que mueve dinero. Si no llegó la respuesta (sin conexión o falla del servidor) puede haberse hecho
  * igual: al reintentar la misma, también después de recargar, va la misma clave y la API devuelve el comprobante sin moverlo otra vez.
+ * El error lo dice con `unconfirmed`: el saldo puede haber bajado ya, y no hay que exigirlo de nuevo para reintentar.
  */
 const operate = async (path, body) => {
   const { key, forget } = keyFor(path + JSON.stringify(body))
@@ -19,6 +20,7 @@ const operate = async (path, body) => {
     return receipt
   } catch (failure) {
     if (REJECTED.includes(failure.status)) forget()
+    else failure.unconfirmed = true
     throw failure
   }
 }
