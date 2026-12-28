@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "vite build --mode demo",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",

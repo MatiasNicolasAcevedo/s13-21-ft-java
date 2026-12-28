@@ -1,5 +1,5 @@
-/** Sesión guardada en el navegador: solo el token. */
-const KEY = 'token'
+/** Sesión guardada en el navegador: solo el token. Con nombre propio: en GitHub Pages, varios sitios comparten el almacenamiento. */
+const KEY = 'ecopay-token'
 const listeners = new Set()
 
 /** Cómo terminó la última sesión de esta pestaña: `true` si venció, `false` si se cerró y `null` si no hubo. */

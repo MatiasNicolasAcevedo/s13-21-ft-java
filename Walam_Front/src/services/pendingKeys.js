@@ -1,6 +1,6 @@
 import { sessionOwner } from './session'
 
-const STORE = 'pending-operations'
+const STORE = 'ecopay-pending-operations'
 
 /** Después de este tiempo, repetir lo mismo se toma como una operación nueva. */
 const MAX_AGE = 60 * 60 * 1000

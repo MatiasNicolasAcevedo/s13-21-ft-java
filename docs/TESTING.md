@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-28: back **197 tests**, **98 %** de líneas; punto de partida (2026-10-10): 1 test y 11 %. Front: **147 tests**, **99 %** de líneas. Punta a punta: **29 pruebas** entre celular y escritorio.
+Medido el 2026-12-28: back **197 tests**, **98 %** de líneas; punto de partida (2026-10-10): 1 test y 11 %. Front: **172 tests**, **99 %** de líneas. Punta a punta: **29 pruebas** entre celular y escritorio, y 8 más para la demo online.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |
@@ -27,6 +27,7 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
 - **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `movement/MovementFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/money.test.jsx` y `src/services/apiClient.test.js`. punta a punta `e2e/tests/money.spec.js`: cada prueba crea sus cuentas con `createUser` (`e2e/support.js`), así no dependen del orden ni de los datos de demo. Para corregir un importe ya escrito, `retypeAmount`.
 - **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/money.test.jsx` · punta a punta `./scripts/e2e.sh tests/money.spec.js --project=celular`.
+- **Demo online:** `cd Walam_Front && npm run build:demo`, y después `cd e2e && npm run test:demo`. Sirve el build como GitHub Pages y falla si algún pedido sale del sitio.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.

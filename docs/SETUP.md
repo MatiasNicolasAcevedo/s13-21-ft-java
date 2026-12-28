@@ -12,6 +12,7 @@ Lo que no entra en el [README](../README.md) (no lo repite). Lo marcado con † 
 | `DB_PORT` | puerto publicado de la DB en compose (no la lee la app) | `5432` | no | — |
 | `VITE_API_URL` | URL base del back para el front | `http://localhost:8080`; en contenedores, vacía: misma dirección que el front | no: por defecto usa `http://localhost:8080` | al construir el front |
 | `VITE_DEMO_LOGIN` | `true` muestra «Probar con la cuenta de demo» en el ingreso | `true` | no: sin valor, el botón no aparece | `DEMO_LOGIN` en `deploy/.env`, solo en una demo |
+| `DEMO_BASE` | carpeta donde se publica la demo online; la leen `build:demo` y `test:demo` | `/demo/` | no | el repositorio de la demo |
 | `JWT_SECRET` | clave que firma los tokens: Base64 de 32 bytes o más. Sin ella el back no arranca | la inventada del `.example` | sí | generar una propia con `openssl rand -base64 32` |
 | `JWT_EXPIRATION_MS` | duración del token | `10800000` (3 h) | no | — |
 | `CORS_ALLOWED_ORIGINS` | orígenes desde los que el navegador puede llamar a la API, separados por coma | `http://localhost:5173` | no | la dirección del front |

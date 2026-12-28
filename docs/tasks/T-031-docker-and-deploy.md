@@ -1,5 +1,5 @@
 # T-031 · Refresh Docker images and deploy setup
-- Estado: En revisión · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `build/T-031-docker-and-deploy` (desde `develop` actualizado) · Depende de: T-022, T-025 y T-028 · Spec/ADR: —
 - Revisa: 🧠 sesión nueva
 

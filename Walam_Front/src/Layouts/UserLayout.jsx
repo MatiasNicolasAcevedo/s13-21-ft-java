@@ -81,7 +81,7 @@ export default function UserLayout () {
           </ul>
         </nav>
       </div>
-      <ScrollRestoration />
+      <ScrollRestoration storageKey='ecopay-scroll' />
     </UserProvider>
   )
 }
