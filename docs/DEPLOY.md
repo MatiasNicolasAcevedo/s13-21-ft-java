@@ -37,15 +37,32 @@ proxy_set_header X-Forwarded-For $remote_addr;
 COMPOSE_FILE=deploy/compose.yml ./scripts/seed-demo.sh
 ```
 
-**Actualizar:** `git pull` y el mismo comando del paso 2. Las migraciones de la base corren solas.
-
-**Copia de la base y recuperación:**
+**Copia de la base.** Hacela antes de cada actualización y guardala fuera del servidor: tiene datos personales. El segundo comando comprueba que se puede leer.
 ```bash
 docker compose -f deploy/compose.yml exec -T db pg_dump -U walam -Fc walam > ecopay.dump
 ```
 ```bash
-docker compose -f deploy/compose.yml exec -T db pg_restore -U walam -d walam --clean --if-exists < ecopay.dump
+docker compose -f deploy/compose.yml exec -T db pg_restore --list < ecopay.dump
 ```
+
+**Actualizar:** `git pull` y el mismo comando del paso 2. Las migraciones de la base corren solas.
+
+**Volver a la versión anterior o recuperar la copia.** Borra la base actual y pone la de la copia: se pierde lo que pasó después.
+1. Frená el back y volvé al código de la copia (`git checkout <commit>`).
+   ```bash
+   docker compose -f deploy/compose.yml stop server
+   ```
+2. Recreá la base. Restaurar encima no alcanza: quedarían las tablas de la versión nueva.
+   ```bash
+   docker compose -f deploy/compose.yml exec -T db dropdb -U walam --maintenance-db=postgres --force walam
+   ```
+   ```bash
+   docker compose -f deploy/compose.yml exec -T db createdb -U walam --maintenance-db=postgres walam
+   ```
+   ```bash
+   docker compose -f deploy/compose.yml exec -T db pg_restore -U walam -d walam --single-transaction < ecopay.dump
+   ```
+3. Repetí el paso 2 de la instalación.
 
 **Apagar:** `docker compose -f deploy/compose.yml --profile https down`. Con `-v` también borra los datos.
 
