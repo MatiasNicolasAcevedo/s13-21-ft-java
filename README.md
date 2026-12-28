@@ -225,7 +225,7 @@ Verificado el 2026-12-28 desde un clon limpio, en Ubuntu 24.04 con Java 21, Node
 ./scripts/verify.sh
 ```
 
-Compila, revisa el estilo y corre los tests del back (197) y del front (171), con un mínimo de cobertura de 95 % y 97 % de líneas. Los registros quedan en `.verify-logs/`.
+Compila, revisa el estilo y corre los tests del back (197) y del front (172), con un mínimo de cobertura de 95 % y 97 % de líneas. Los registros quedan en `.verify-logs/`.
 
 ```bash
 ./scripts/e2e.sh
