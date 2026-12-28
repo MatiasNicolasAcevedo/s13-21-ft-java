@@ -309,6 +309,35 @@ describe('alias y CVU', () => {
   })
 })
 
+describe('portada', () => {
+  it('sin sesión lleva a crear una cuenta o entrar', async () => {
+    renderApp('/', { signedIn: false })
+
+    expect(await screen.findByRole('link', { name: 'Crear una cuenta' })).toHaveAttribute('href', '/registro')
+    expect(screen.getByRole('link', { name: 'Entrar' })).toHaveAttribute('href', '/ingresar')
+    expect(screen.queryByRole('button', { name: 'Probar con la cuenta de demo' })).not.toBeInTheDocument()
+    expect(document.title).toBe('EcoPay · Billetera virtual de demostración')
+  })
+
+  it('con sesión lleva a la cuenta', async () => {
+    renderApp('/')
+
+    expect(await screen.findByRole('link', { name: 'Ir a mi cuenta' })).toHaveAttribute('href', '/inicio')
+  })
+
+  it('cada donación suma una sierra, y al completar el paisaje empieza de nuevo', async () => {
+    const app = renderApp('/', { signedIn: false })
+    const more = await screen.findByRole('button', { name: 'Sumar una donación' })
+
+    await app.user.click(more)
+    expect(screen.getByRole('status')).toHaveTextContent('4 donaciones')
+    await app.user.click(more)
+    expect(screen.getByRole('status')).toHaveTextContent('5 donaciones: paisaje completo')
+    await app.user.click(screen.getByRole('button', { name: 'Empezar de nuevo' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Una donación')
+  })
+})
+
 describe('si no llegan los datos del usuario', () => {
   it.each(['/cuenta', '/perfil', '/tarjeta', '/donar/monte-nativo', '/pagar/ABCDEFGH1234'])('%s avisa y se puede reintentar', async (path) => {
     fail('get', 'me')
@@ -322,7 +351,6 @@ describe('si no llegan los datos del usuario', () => {
 
 describe('pantallas sin acciones', () => {
   it.each([
-    ['/', 'Green FinTech'],
     ['/ayuda', '¿Es dinero de verdad?'],
     ['/no-existe', 'No encontramos esa página']
   ])('%s abre', async (path, text) => {

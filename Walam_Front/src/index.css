@@ -22,34 +22,9 @@
   --radius-control: 8px;
   --radius-surface: 16px;
   --radius-card: 24px;
-
-  /* Portada vieja: sale con T-029. */
-  --color-primarygray: #9b9a9a;
-  --background-image-OnBoarding-bgImage:
-    url('/img/Group1.png'), url('/img/Group0.png');
-  --background-image-OnBoardingFooter-bgImage: url('/img/GroupFooter.png');
-  --background-position-right-center: right center;
-  --background-position-OnBoarding-bgPosition: 0px 0px, -146px -115px;
-  --background-position-OnBoardingFooter-bgPosition: right 0px;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-
   button:not(:disabled) {
     cursor: pointer;
   }

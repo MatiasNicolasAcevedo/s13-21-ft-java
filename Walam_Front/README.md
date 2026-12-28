@@ -46,6 +46,6 @@ src/
   Context/                   usuario con sesión: UserProvider y useUser
   utils/                     formato de dinero y fechas
   test/                      recorridos y API simulada (MSW)
-public/img/                  imágenes estáticas
+src/assets/                  capturas de la app que usa la portada
 ```
 Instrucciones para agentes: [AGENTS.md](AGENTS.md).

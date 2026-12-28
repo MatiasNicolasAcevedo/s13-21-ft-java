@@ -12,10 +12,10 @@ import {
   ExternalMovement,
   Help,
   Home,
+  Landing,
   Login,
   More,
   NotFound,
-  OnBoarding,
   Pay,
   PayCode,
   Profile,
@@ -25,7 +25,7 @@ import {
 } from '../Routes'
 
 export const routes = [
-  { path: '/', element: <Suspense><OnBoarding /></Suspense> },
+  { path: '/', element: <Suspense><Landing /></Suspense> },
   {
     element: <AuthLayout />,
     children: [

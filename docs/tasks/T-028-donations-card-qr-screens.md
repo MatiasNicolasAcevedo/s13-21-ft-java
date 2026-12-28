@@ -1,5 +1,5 @@
 # T-028 · Build donations, card, QR, profile and help
-- Estado: En revisión · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-028-donations-card-qr-screens` (desde `develop` actualizado) · Depende de: T-024 y T-027 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
