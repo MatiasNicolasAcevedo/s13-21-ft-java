@@ -24,6 +24,7 @@ Un enlace público con todos los recorridos y la API simulada en el navegador.
 - Los datos salen de `scripts/demo-movements.tsv`, los mismos que carga `seed-demo.sh`; un test compara los proyectos con la migración V3. Se guardan en el navegador y se renuevan cada día.
 - Un cobro que nadie paga se paga solo a los 10 segundos. El código lleva el importe, así se puede abrir y pagar desde un celular, aunque cada dispositivo tiene sus propios datos.
 - Las claves del almacenamiento empiezan con `ecopay-`: varias demos comparten la misma dirección de GitHub Pages.
+- La contraseña de una cuenta nueva no se guarda, porque podría ser una de verdad: esa cuenta entra con cualquiera.
 - Pendiente: publicar en el repositorio `portfolio-demos`, que crea el dueño. En una subcarpeta, GitHub usa solo el `404.html` de la raíz: ese repositorio tiene que pasar al de cada proyecto las direcciones con código, como `/pagar/<código>`.
 
 ## Resultado

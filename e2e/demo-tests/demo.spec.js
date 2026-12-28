@@ -13,7 +13,14 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.getByRole('button', { name: 'Probar con la cuenta de demo' }).first().click()
   await expect(page.getByRole('heading', { level: 1, name: 'Hola, Sofía' })).toBeVisible()
 })
-test.afterEach(({ page }) => expect(page.problems).toEqual([]))
+test.afterEach(async ({ page }) => {
+  expect(page.problems).toEqual([])
+  // Varias demos comparten dirección, y con ella el almacenamiento del navegador. El scroll se guarda al salir de la página.
+  await page.goto('./ayuda')
+  const keys = await page.evaluate(() => [...Object.keys(window.localStorage), ...Object.keys(window.sessionStorage)])
+  expect(keys.length).toBeGreaterThan(0)
+  expect(keys.filter((key) => !key.startsWith('ecopay-'))).toEqual([])
+})
 
 test('cargar, retirar, transferir y verlo en la actividad', async ({ page }) => {
   await page.goto('./cargar')
