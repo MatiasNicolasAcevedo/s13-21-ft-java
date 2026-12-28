@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-28 · T-032, demo online_
+_Actualizado: 2026-12-28 · T-033, README y notas de la versión_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-033](tasks/T-033-readme-and-release.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-034](tasks/T-034-trailer-and-voice-tour.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -29,5 +29,6 @@ Las que tomó el agente están en la [revisión](audits/2026-12-25-closeout-plan
 
 ## Pendiente del dueño
 - T-015 y T-016 (ver BACKLOG).
+- Publicar `v1.0.0`: las [notas](releases/v1.0.0.md) están listas.
 - Licencia: MIT sugerida, si el equipo original está de acuerdo.
 - Para la etapa 4: el repositorio público `portfolio-demos`, con Pages en «GitHub Actions», y su cuenta de ElevenLabs conectada.
