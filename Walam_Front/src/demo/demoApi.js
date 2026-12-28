@@ -56,9 +56,9 @@ const usernameIn = (token) => {
 }
 
 const startOf = (day) => Date.parse(`${day}T00:00:00-03:00`)
-const nameOf = ({ username, profile }) => profile ? `${profile.firstName} ${profile.lastName}` : username
+const nameOf = ({ alias, profile }) => profile ? `${profile.firstName} ${profile.lastName}` : alias
 
-const newUser = ({ username, email, alias = `${username.toLowerCase().replace(/[^a-z0-9]/g, '')}.demo.eco`, profile = null }) => ({
+const newUser = ({ username, email, alias, profile = null }) => ({
   username, email, alias, profile, cvu: `0000000${pick('0123456789', 15)}`, numberAccount: `WL${pick('0123456789', 8)}`, balance: 0, card: null
 })
 
@@ -103,6 +103,15 @@ class Wallet {
     const found = this.state.users.find(({ alias, cvu, numberAccount }) => [alias, cvu, numberAccount.toLowerCase()].includes(wanted))
     if (!found) throw new Problem(404, 'No encontramos esa cuenta. Revisá el alias, CVU o número.')
     return found
+  }
+
+  /** Alias para una cuenta nueva. Si ya está tomado, suma un número. */
+  newAlias (username) {
+    const name = username.toLowerCase().replace(/[^a-z0-9]/g, '') || 'cuenta'
+    const taken = (alias) => this.state.users.some((user) => user.alias === alias)
+    let alias = `${name}.demo.eco`
+    for (let i = 2; taken(alias); i++) alias = `${name}${i}.demo.eco`
+    return alias
   }
 
   /** La otra persona de la demo. */
@@ -255,7 +264,7 @@ const PUBLIC = {
   'POST /auth/register': (wallet, { body: { username, email } }) => {
     if (wallet.state.users.some((user) => user.username.toLowerCase() === username.toLowerCase())) throw new Problem(409, 'Ese nombre de usuario ya está en uso.')
     // La contraseña no se guarda: en este navegador podría ser una de verdad.
-    wallet.state.users.push(newUser({ username, email }))
+    wallet.state.users.push(newUser({ username, email, alias: wallet.newAlias(username) }))
     return [200, { token: tokenOf(username) }]
   },
   'POST /auth/login': (wallet, { body: { username, password } }) => {
@@ -318,7 +327,7 @@ const PRIVATE = {
   'GET /card/secrets': (_, { user }) => [200, { number: user.card.number, cvv: user.card.cvv }],
   'POST /payment-requests': (wallet, { user, body }) => {
     const cents = centsOf(body.amount)
-    const request = { code: newCode(body.amount), owner: user.username, cents, note: body.note ?? null, createdAt: wallet.now, paid: false }
+    const request = { code: newCode(body.amount), owner: user.username, cents, note: body.note?.trim() || null, createdAt: wallet.now, paid: false }
     wallet.state.requests.push(request)
     return [201, wallet.view(request, user)]
   },

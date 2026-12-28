@@ -66,6 +66,15 @@ describe('sesión', () => {
     expect(call('POST', '/auth/register', { body: { username: 'vera' } }).status).toBe(409)
   })
 
+  it('dos usuarios parecidos no comparten alias', () => {
+    const [first, second, symbols] = ['ana.b', 'anab', '___'].map((username) => call('POST', '/auth/register', { body: { username } }).body.token)
+
+    expect(v1(first)('GET', '/me').body.alias).toBe('anab.demo.eco')
+    expect(v1(second)('GET', '/me').body.alias).toBe('anab2.demo.eco')
+    expect(v1(symbols)('GET', '/me').body.alias).toBe('cuenta.demo.eco')
+    expect(v1(first)('GET', '/recipients?q=anab2.demo.eco').body.name).toBe('anab2.demo.eco')
+  })
+
   it('rechaza una contraseña mala, una sesión que no existe y una ruta desconocida', () => {
     expect(call('POST', '/auth/login', { body: { username: 'demo', password: 'x' } }).status).toBe(401)
     expect(call('GET', '/api/v1/me', { token: 'x' }).status).toBe(401)
