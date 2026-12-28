@@ -21,6 +21,6 @@ Tareas: T-026, T-027, T-028, T-029.
 
 ## Etapa 4 · Portfolio → `v1.0.0`
 Tareas: T-030, T-031, T-032, T-033, T-034.
-- [ ] Pruebas de punta a punta y de accesibilidad.
+- [x] Pruebas de punta a punta y de accesibilidad.
 - [ ] Docker listo para desplegar y demo online publicada.
 - [ ] README con capturas, tráiler y recorrido narrado.

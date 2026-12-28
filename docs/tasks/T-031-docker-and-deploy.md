@@ -16,6 +16,7 @@ Un comando levanta todo desde un clon limpio, y hay una guía para desplegarlo.
 - **No incluye:** contratar o publicar un back: es decisión del dueño.
 
 ## Criterios de aceptación
+- [ ] `./scripts/e2e.sh` pasa contra los contenedores
 - [ ] `docker compose --profile app up -d --build --wait` deja la app usable y con los datos de demo
 - [ ] Los contenedores no corren como root
 

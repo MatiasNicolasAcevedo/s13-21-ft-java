@@ -27,16 +27,14 @@ function CardFace ({ card, secrets }) {
         <span className='text-monte'><Logo /></span>
         <span className='rounded-full bg-surface px-3 py-1 text-sm font-semibold'>{card.active ? 'Activa' : 'Pausada'}</span>
       </div>
-      <dl className='grid grid-cols-[1fr_auto] gap-x-4 gap-y-3'>
-        <div className='col-span-2'>
+      <dl className='grid grid-cols-[1fr_auto_auto] gap-x-4 gap-y-3'>
+        <div className='col-span-3'>
           <dt className='sr-only'>Número</dt>
           <dd className='font-display text-xl font-semibold tabular-nums sm:text-2xl'>{secrets ? groupDigits(secrets.number) : `•••• •••• •••• ${card.lastDigits}`}</dd>
         </div>
         <Data label='Titular'>{card.holder}</Data>
-        <div className='flex gap-4'>
-          <Data label='Vence'>{card.expiration.split('-').reverse().join('/')}</Data>
-          <Data label='Código'>{secrets?.cvv ?? '•••'}</Data>
-        </div>
+        <Data label='Vence'>{card.expiration.split('-').reverse().join('/')}</Data>
+        <Data label='Código'>{secrets?.cvv ?? '•••'}</Data>
       </dl>
     </section>
   )
