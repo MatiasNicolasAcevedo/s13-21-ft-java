@@ -28,6 +28,7 @@ function DonationForm ({ project, balance }) {
   const { refresh } = useUser()
   const navigate = useNavigate()
   const [error, setError] = useState('')
+  const [unconfirmed, setUnconfirmed] = useState()
 
   const submit = async ({ amount }, { setErrors }) => {
     setError('')
@@ -37,13 +38,14 @@ function DonationForm ({ project, balance }) {
     } catch (failure) {
       // Pudo hacerse igual, o el saldo cambió en otro lado.
       refresh()
+      setUnconfirmed(failure.unconfirmed && parseAmount(amount))
       setErrors(failure.fields)
       setError(failure.message)
     }
   }
 
   return (
-    <Formik initialValues={{ amount: '' }} validationSchema={Yup.object({ amount: amountRule(balance) })} onSubmit={submit}>
+    <Formik initialValues={{ amount: '' }} validationSchema={Yup.object({ amount: amountRule(balance, unconfirmed) })} onSubmit={submit}>
       {({ values, isSubmitting }) => (
         <Form noValidate className='flex flex-col gap-5'>
           <AmountField hint={`Tenés ${formatMoney(balance)} disponibles.`} />

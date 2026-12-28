@@ -12,7 +12,7 @@ export default function Page ({ title, back, wide = false, children }) {
             <LuArrowLeft aria-hidden='true' />
           </Link>
         )}
-        <h1 className='text-3xl'>{title}</h1>
+        <h1 className='min-w-0 text-3xl wrap-anywhere'>{title}</h1>
       </div>
       {children}
     </div>

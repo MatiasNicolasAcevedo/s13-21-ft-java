@@ -23,10 +23,16 @@ export const UserProvider = ({ children }) => {
     )
   }, [])
 
+  /** Pone la tarjeta que devolvió la API, sin pedir todo de nuevo. Lo que venía en camino ya es viejo. */
+  const setCard = useCallback((card) => {
+    latest.current++
+    setUser((previous) => ({ ...previous, card }))
+  }, [])
+
   useEffect(() => {
     refresh()
   }, [refresh, pathname])
 
-  const value = useMemo(() => ({ user, error, refresh }), [user, error, refresh])
+  const value = useMemo(() => ({ user, error, refresh, setCard }), [user, error, refresh, setCard])
   return <UserContext value={value}>{children}</UserContext>
 }

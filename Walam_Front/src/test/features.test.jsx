@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { renderApp } from './renderApp'
-import { API, impact, me, paymentRequest, problem, server } from './server'
+import { API, cutFirstAnswer, impact, me, paymentRequest, problem, server } from './server'
 
 const heading = (name) => screen.findByRole('heading', { level: 1, name })
 const fail = (method, path, status = 500, detail = 'x') =>
@@ -56,6 +56,20 @@ describe('donaciones', () => {
     expect(app.path()).toBe('/donar/monte-nativo')
   })
 
+  it('si se corta la respuesta y el saldo que queda no alcanza, igual se puede reintentar', async () => {
+    const keys = cutFirstAnswer('movements/donation', 800)
+    const app = renderApp('/donar/monte-nativo')
+
+    await app.user.type(await screen.findByLabelText('Importe'), '800')
+    await app.user.click(screen.getByRole('button', { name: /^Donar/ }))
+    expect(await screen.findByText('Tenés $ 200,00 disponibles.')).toBeInTheDocument()
+    await app.user.click(screen.getByRole('button', { name: /^Donar/ }))
+
+    expect(await screen.findByText('Donaste')).toBeInTheDocument()
+    expect(keys[1]).toBe(keys[0])
+    expect(me.account.balance).toBe(200)
+  })
+
   it('sin importe no llama a la API', async () => {
     const app = renderApp('/donar/monte-nativo')
 
@@ -87,6 +101,7 @@ describe('tarjeta', () => {
 
     await app.user.click(await screen.findByRole('button', { name: 'Pedir mi tarjeta' }))
     expect(await screen.findByText('•••• •••• •••• 3333')).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveFocus()
     expect(screen.getByText('12/2031')).toBeInTheDocument()
     await app.user.click(screen.getByRole('button', { name: 'Ver datos' }))
     expect(await screen.findByText('9990 1111 2222 3333')).toBeInTheDocument()
@@ -108,6 +123,17 @@ describe('tarjeta', () => {
     await app.user.click(await screen.findByRole('button', { name: 'Reactivar tarjeta' }))
     expect(await screen.findByText('Activa')).toBeInTheDocument()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('se ve pausada aunque después no lleguen los datos del usuario', async () => {
+    me.card = card()
+    const app = renderApp('/tarjeta')
+    const pause = await screen.findByRole('button', { name: 'Pausar tarjeta' })
+    server.use(http.get(`${API}/api/v1/me`, () => problem(500, 'x')))
+
+    await app.user.click(pause)
+
+    expect(await screen.findByText('Pausada')).toBeInTheDocument()
   })
 
   it('si no se pudo pausar, lo dice y sigue activa', async () => {
@@ -219,6 +245,7 @@ describe('pagar con QR', () => {
     await app.user.click(await screen.findByRole('button', { name: /^Pagar/ }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Este cobro ya se pagó.')
+    expect(screen.queryByRole('button', { name: /^Pagar/ })).not.toBeInTheDocument()
     expect(app.path()).toBe('/pagar/ABCDEFGH1234')
   })
 
@@ -236,6 +263,27 @@ describe('pagar con QR', () => {
 
     expect(await screen.findByText('Pagaste')).toBeInTheDocument()
     expect(keys[1]).toBe(keys[0])
+  })
+
+  it('si se corta la respuesta y el saldo que queda no alcanza, igual se puede reintentar', async () => {
+    paymentRequest.amount = 600
+    const keys = cutFirstAnswer('payment-requests/:code/pay', 600)
+    const app = renderApp('/pagar/ABCDEFGH1234')
+
+    await app.user.click(await screen.findByRole('button', { name: /^Pagar/ }))
+    expect(await screen.findByText(/^Tenés \$ 400,00 disponibles/)).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('No pudimos conectarnos')
+    await app.user.click(screen.getByRole('button', { name: /^Pagar/ }))
+
+    expect(await screen.findByText('Pagaste')).toBeInTheDocument()
+    expect(keys[1]).toBe(keys[0])
+    expect(me.account.balance).toBe(400)
+  })
+
+  it('acepta el código del enlace en minúsculas', async () => {
+    renderApp('/pagar/abcdefgh1234')
+
+    expect(await screen.findByText('Beto Paz')).toBeInTheDocument()
   })
 
   it('sin sesión, después de entrar vuelve al cobro', async () => {
