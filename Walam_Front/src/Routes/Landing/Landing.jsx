@@ -50,7 +50,7 @@ function Hero () {
       <div className={`${WIDTH} relative grid items-end gap-x-10 gap-y-12 pt-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pt-16`}>
         <div className='flex flex-col items-start gap-6 lg:self-start lg:pt-10 lg:pb-80'>
           <h1 className='text-4xl leading-[1.05] sm:text-5xl lg:text-6xl'>Una billetera virtual para probar sin arriesgar un peso</h1>
-          <p className='max-w-xl text-lg'>Transferí, cobrá con QR, pausá tu tarjeta y doná a proyectos ambientales. Todo funciona de verdad, menos el dinero: es ficticio.</p>
+          <p className='max-w-xl text-lg'>Transferí, cobrá con QR, pausá tu tarjeta y doná a proyectos ambientales. La app funciona de punta a punta; el dinero, los bancos y los proyectos son ficticios.</p>
           <Start />
         </div>
         <Phone src={homeScreen} alt='Inicio de EcoPay en un celular: saldo, accesos para transferir, cargar, cobrar y donar, y el resumen del mes.' fetchPriority='high' className='mx-auto -mb-40 w-64 sm:w-72 lg:-mb-32 lg:w-80' />
@@ -135,7 +135,7 @@ export default function Landing () {
     <>
       <title>EcoPay · Billetera virtual de demostración</title>
       <header className='bg-[#e6f3da]'>
-        <div className={`${WIDTH} flex items-center justify-between gap-4 pt-5`}>
+        <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-4 pt-5`}>
           <span className='text-monte'><Logo /></span>
           <Link to='/ingresar' className={`${LINK} text-monte`}>Entrar</Link>
         </div>

@@ -7,7 +7,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
-    env: { VITE_API_URL: 'http://api.test' },
+    // También pisa lo que haya en .env.local: los tests no dependen de cada computadora.
+    env: { VITE_API_URL: 'http://api.test', VITE_DEMO_LOGIN: '' },
     coverage: {
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/test/**', 'src/main.jsx', '**/*.test.{js,jsx}'],
