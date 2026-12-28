@@ -39,8 +39,6 @@ else
   echo "▶ app: la levanto en contenedores (log: .verify-logs/e2e-up.log)"
   cd "$ROOT" || exit 1
   docker compose --profile app up -d --build --wait >"$LOGS/e2e-up.log" 2>&1 || { echo "❌ la app no levantó"; tail -15 "$LOGS/e2e-up.log"; exit 1; }
-  for _ in $(seq 120); do responds && break; sleep 1; done
-  responds || { echo "❌ la app no respondió en 2 minutos (ver .verify-logs/e2e-app.log)"; exit 1; }
 fi
 "$ROOT/scripts/seed-demo.sh" || exit 1
 

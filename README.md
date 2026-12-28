@@ -83,7 +83,7 @@ cp Walam/.env.example Walam/.env
 cp Walam_Front/.env.example Walam_Front/.env.local
 ```
 
-En producción hay que definir en el proveedor (Render): `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, un `JWT_SECRET` propio y `CORS_ALLOWED_ORIGINS` con la dirección del front. Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md).
+Detalle de cada variable: [docs/SETUP.md](docs/SETUP.md). Para publicarla en un servidor: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -93,15 +93,15 @@ Desde la raíz del repo:
 docker compose --profile app up -d --build --wait
 ```
 
-**Resultado esperado:** `Container walam-db-1 Healthy`, `walam-server-1` y `walam-client-1` `Started`/`Healthy`. El back tarda ~20 s en responder:
+**Resultado esperado:** `walam-db-1`, `walam-server-1` y `walam-client-1` en `Healthy`. Después, cargá las cuentas de demo (`demo` y `demo2`, contraseña `Demo1234!`):
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/actuator/health
+./scripts/seed-demo.sh
 ```
 
-**Resultado esperado:** `200`. Front en http://localhost:5173 · Swagger en http://localhost:8080/swagger-ui/index.html.
+**Resultado esperado:** `✅ cuentas de demo listas`. App en http://localhost:5173 · Swagger en http://localhost:8080/swagger-ui/index.html.
 
-Con la app arriba, `./scripts/seed-demo.sh` carga dos cuentas de demo: `demo` y `demo2`, contraseña `Demo1234!`.
+Para probar el cobro con QR desde un celular en la misma red, abrí la app con la dirección de tu computadora en vez de `localhost`, por ejemplo `http://192.168.0.10:5173`.
 
 Apagar y borrar los datos:
 
@@ -196,7 +196,7 @@ docker compose --profile app down -v
 | `Found non-empty schema(s) "public" but no schema history table` al arrancar el back | tu base local es anterior a las migraciones | `docker compose down -v` (borra los datos locales) y volvé a levantarla |
 | `toomanyrequests` al bajar imágenes de Docker | límite anónimo de Docker Hub | `docker login` o reintentar más tarde |
 
-Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12 (y 17.0.20 en contenedor), Node 22.22.0, Docker 29.8.2 / Compose 5.6.0. La opción A se verificó con imágenes construidas desde estos `Dockerfile`s (el proxy del entorno de verificación exigió inyectar su CA; ver la auditoría).
+Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12 (y 17.0.20 en contenedor), Node 22.22.0, Docker 29.8.2 / Compose 5.6.0. La opción A se verificó con imágenes construidas desde estos `Dockerfile`s (el proxy del entorno de verificación exigió inyectar su CA; ver la auditoría). El 2026-12-28 se repitió con las imágenes actuales, con las pruebas de punta a punta.
 
 ## Tests y calidad
 

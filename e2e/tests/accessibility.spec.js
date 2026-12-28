@@ -30,6 +30,9 @@ test('pantallas sin sesión', async ({ page }) => {
 
 test('pantallas con sesión', async ({ page }) => {
   test.slow()
+  // Por ejemplo, algo que la política de seguridad de nginx no deja cargar.
+  const errors = []
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text().slice(0, 200)))
   const [user, friend] = await Promise.all([
     createUser({ balance: 9_876_543.21, firstName: 'Maximiliana', lastName: 'Fernández Quiroga' }),
     createUser({ firstName: 'Bruno', lastName: 'Destino' })
@@ -66,6 +69,7 @@ test('pantallas con sesión', async ({ page }) => {
     await expect(ready.first()).toBeVisible()
     await check(page, path)
   }
+  expect(errors).toEqual([])
 })
 
 test('los pasos de una transferencia y una tarjeta pausada', async ({ page }) => {

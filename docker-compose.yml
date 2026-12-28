@@ -1,7 +1,8 @@
 # Entorno local de Walam / EcoPay. Credenciales SOLO para desarrollo local.
 #   Solo la DB:          docker compose up -d --wait
-#   App completa:        docker compose --profile app up -d --build
+#   App completa:        docker compose --profile app up -d --build --wait
 #   Apagar y borrar:     docker compose --profile app down -v
+# Para publicarla en un servidor: deploy/compose.yml y docs/DEPLOY.md.
 # Los valores coinciden con Walam/.env.example (ver README.md → "Levantar el proyecto en local").
 name: walam
 
@@ -40,18 +41,19 @@ services:
       db:
         condition: service_healthy
 
+  # Sirve el front y le pasa /api y /auth al back: el navegador usa una sola dirección.
   client:
     profiles: ["app"]
     build:
       context: ./Walam_Front
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: http://localhost:8080
         VITE_DEMO_LOGIN: "true"
     ports:
-      - "5173:80"
+      - "5173:8080"
     depends_on:
-      - server
+      server:
+        condition: service_healthy
 
 volumes:
   walam-db:

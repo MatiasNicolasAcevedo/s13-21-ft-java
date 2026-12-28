@@ -1,5 +1,5 @@
 # T-030 · Add end-to-end and accessibility checks
-- Estado: En revisión · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 4 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `test/T-030-e2e-and-accessibility` (desde `develop` actualizado) · Depende de: T-025, T-028 y T-029 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 
@@ -20,8 +20,8 @@ Sin CI, las pruebas locales son la única red antes de mergear.
 
 ## Notas de implementación
 - Cada prueba crea sus cuentas por la API: no depende del orden ni ensucia la cuenta de demo.
-- `e2e.sh` usa la app de `dev.sh` si está levantada; si no, la levanta en contenedores con una base aparte. En la nube con proxy no se pueden construir las imágenes, así que acá se corrió contra `dev.sh`.
+- `e2e.sh` usa la app de `dev.sh` si está levantada; si no, la levanta en contenedores con una base aparte. Se probó de las dos formas (la segunda, en T-031).
 - axe encontró una falla, ya corregida: el lector de pantalla no asociaba el vencimiento y el código de la tarjeta con sus nombres.
 
 ## Resultado
-- PR: #17 · Qué cambió: `e2e/` y `scripts/e2e.sh` · Pendientes → probar `e2e.sh` con contenedores en T-031
+- PR: #17 · Qué cambió: `e2e/` y `scripts/e2e.sh` · Pendientes → ninguno

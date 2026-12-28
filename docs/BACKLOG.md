@@ -4,13 +4,12 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-030 · Add end-to-end and accessibility checks · PR #17 → [tarea](tasks/T-030-e2e-and-accessibility.md)
+- T-031 · Refresh Docker images and deploy setup · PR #18 → [tarea](tasks/T-031-docker-and-deploy.md)
 
 ## ✅ Cola
 
 **Etapa 4 · Portfolio**
 
-- T-031 · M · Refresh Docker images and deploy setup → [tarea](tasks/T-031-docker-and-deploy.md)
 - T-032 · M · Publish an online demo → [tarea](tasks/T-032-online-demo.md)
 - T-033 · S · Refresh README and prepare v1.0.0 → [tarea](tasks/T-033-readme-and-release.md)
 - T-034 · M · Record a trailer and a narrated tour → [tarea](tasks/T-034-trailer-and-voice-tour.md)
@@ -23,7 +22,7 @@
 - Recuperar contraseña por mail, con un servidor de correo local en compose
 - `Ana` y `ana` se pueden registrar como usuarios distintos
 - Un login con un carácter nulo (`\u0000`) en el usuario, un `multipart/form-data` sin `boundary` y un `?q=%FF` en el historial dan 500; deberían dar 400
-- Límite de intentos de login (antes de publicar el back)
+- Límite de intentos de login en el back: hoy está en el nginx de los contenedores
 - El router no tiene `errorElement`: si falla la descarga de una pantalla, se ve «Unexpected Application Error!» en inglés
 - E2E en Firefox y WebKit
 - TypeScript en el front
@@ -38,6 +37,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-030 · Add end-to-end and accessibility checks · PR #17 → [tarea](tasks/T-030-e2e-and-accessibility.md)
 - T-029 · Redesign the landing page · PR #16 → [tarea](tasks/T-029-landing.md)
 - T-028 · Build donations, card, QR, profile and help · PR #15 → [tarea](tasks/T-028-donations-card-qr-screens.md)
 - T-027 · Build home, transfers and activity · PR #14 → [tarea](tasks/T-027-money-screens.md)

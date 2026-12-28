@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="$ROOT/scripts/demo-movements.tsv"
-API="http://localhost:8080"
+API="${API:-http://localhost:8080}"
 PASS="Demo1234!"
 ALIAS_demo="sofia.ledesma.eco"
 ALIAS_demo2="tomas.rivas.eco"
