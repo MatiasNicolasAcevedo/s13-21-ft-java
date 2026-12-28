@@ -4,7 +4,7 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-032 · Publish an online demo · PR #19; falta publicarla → [tarea](tasks/T-032-online-demo.md)
+- T-032 · Publish an online demo · PR #19 mergeado; falta publicarla → [tarea](tasks/T-032-online-demo.md)
 - T-033 · Refresh README and prepare v1.0.0 · PR #20 → [tarea](tasks/T-033-readme-and-release.md)
 
 ## ✅ Cola

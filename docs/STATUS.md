@@ -4,7 +4,7 @@ _Actualizado: 2026-12-28 · T-033, README y notas de la versión_
 
 ## Próximo paso exacto
 1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-034](tasks/T-034-trailer-and-voice-tour.md).
-2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
+2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 
@@ -12,7 +12,7 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 | Qué | Estado | Detalle |
 |---|---|---|
 | `verify.sh` | ✅ | 2026-12-28: back 197 tests · front lint, build y 172 tests |
-| Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
+| Seguridad | 🟡 | API cerrada y código sin credenciales. Queda T-015 |
 | Uso en local | ✅ | front y back conectados, con cuentas de demo; los datos se conservan al reiniciar |
 | Tests | ✅ | back: 98 % de líneas; front: 99 %; de punta a punta, 29 en celular y escritorio, sin fallas de accesibilidad serias ni críticas |
 | Demo online | 🟡 | construida y probada en local; falta el repositorio donde se publica |
