@@ -1,5 +1,5 @@
 # T-027 · Build home, transfers and activity
-- Estado: En revisión · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 3 · Esfuerzo: L · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-027-money-screens` (desde `develop` actualizado) · Depende de: T-026 · Spec/ADR: [spec wallet](../specs/wallet.md)
 - Revisa: 🧠 sesión nueva
 

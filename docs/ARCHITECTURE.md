@@ -129,10 +129,10 @@ El front manda la misma clave al reintentar una operación que quedó sin respue
 | `GET /api/v1/movements` (filtros `type`, `q`, `from`, `to`; páginas) · `/movements/{receipt}` | sí | Inicio, Actividad, Comprobante |
 | `GET /api/v1/movements/summary?month=2026-12` | sí | Inicio, Actividad |
 | `GET /api/v1/recipients?q=` (alias, CVU o cuenta exactos) | sí | Transferir |
-| `GET /api/v1/projects` | sí | Donaciones |
-| `GET /api/v1/impact` | sí | todavía ninguna (T-028) |
+| `GET /api/v1/projects` | sí | Donar |
+| `GET /api/v1/impact` | sí | Donar |
 | `POST /api/v1/card` (la pide o devuelve la que hay) · `PATCH /api/v1/card` (pausa) · `GET /api/v1/card/secrets` (número y CVV) | sí | Inicio, Tarjeta |
-| `POST /api/v1/payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | sí | todavía ninguna (T-028) |
+| `POST /api/v1/payment-requests` · `GET /payment-requests/{code}` · `POST /payment-requests/{code}/pay` | sí | Cobrar con QR, Pagar con QR |
 | `GET /actuator/health` · `/v3/api-docs` · `/swagger-ui/index.html` | no | — |
 
 Contrato completo: `http://localhost:8080/v3/api-docs`. El contrato al que apunta la etapa 2 está en la [spec](specs/wallet.md).

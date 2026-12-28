@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { LuArrowRightLeft, LuLandmark, LuSprout, LuWallet } from 'react-icons/lu'
+import { LuArrowRightLeft, LuLandmark, LuQrCode, LuScanLine, LuSprout, LuWallet } from 'react-icons/lu'
 import { Link } from 'react-router'
 import Button from '../../components/Button'
 import MovementList from '../../components/MovementList'
@@ -16,6 +16,8 @@ const ACTIONS = [
   { to: '/transferir', label: 'Transferir', Icon: LuArrowRightLeft },
   { to: '/cargar', label: 'Cargar', Icon: LuWallet },
   { to: '/retirar', label: 'Retirar', Icon: LuLandmark },
+  { to: '/cobrar', label: 'Cobrar', Icon: LuQrCode },
+  { to: '/pagar', label: 'Pagar', Icon: LuScanLine },
   { to: '/donar', label: 'Donar', Icon: LuSprout }
 ]
 const LINK = 'inline-flex min-h-11 items-center font-semibold text-hoja underline underline-offset-4'
@@ -76,6 +78,16 @@ function Month () {
   )
 }
 
+function CardStatus ({ card }) {
+  return (
+    <Panel title='Tarjeta' action={<Link to='/tarjeta' className={LINK}>{card ? 'Ver tarjeta' : 'Pedir tarjeta'}</Link>}>
+      {card
+        ? <p>Terminada en {card.lastDigits} · <strong>{card.active ? 'Activa' : 'Pausada'}</strong></p>
+        : <p className='text-muted'>Es virtual y queda lista en el momento.</p>}
+    </Panel>
+  )
+}
+
 export default function Home () {
   const { user } = useUser()
   return (
@@ -84,7 +96,7 @@ export default function Home () {
         <div className='flex flex-col gap-6'>
           <Balance />
           <nav aria-label='Operaciones'>
-            <ul className='grid grid-cols-4 gap-2 sm:gap-3'>
+            <ul className='grid grid-cols-3 gap-2 sm:gap-3'>
               {ACTIONS.map(({ to, label, Icon }) => (
                 <li key={to}>
                   <Link to={to} className='flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-surface border border-line bg-surface text-sm font-semibold hover:border-hoja sm:text-base'>
@@ -95,6 +107,7 @@ export default function Home () {
             </ul>
           </nav>
           <Month />
+          {user && <CardStatus card={user.card} />}
         </div>
         <Latest />
       </div>

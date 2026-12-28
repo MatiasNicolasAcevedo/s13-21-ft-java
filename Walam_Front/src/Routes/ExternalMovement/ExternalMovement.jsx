@@ -3,6 +3,7 @@ import { Form, Formik } from 'formik'
 import { useNavigate } from 'react-router'
 import * as Yup from 'yup'
 import AmountField from '../../components/AmountField'
+import AmountShortcuts from '../../components/AmountShortcuts'
 import Button from '../../components/Button'
 import Notice from '../../components/Notice'
 import Page from '../../components/Page'
@@ -11,7 +12,7 @@ import { LoadError, Loading } from '../../components/States'
 import TextField from '../../components/TextField'
 import { useUser } from '../../Context/useUser'
 import { topUp, withdraw } from '../../services/wallet'
-import { amountRule, formatAmount, parseAmount } from '../../utils/amount'
+import { actionLabel, amountRule, parseAmount } from '../../utils/amount'
 import { formatMoney } from '../../utils/format'
 
 const KINDS = {
@@ -30,13 +31,7 @@ const KINDS = {
     operate: withdraw
   }
 }
-const SHORTCUTS = ['10000', '50000', '100000']
-
-/** Botón con el importe ya escrito, si se entiende: «Cargar $ 5.000,00». */
-const actionLabel = (verb, text) => {
-  const amount = parseAmount(text)
-  return amount > 0 ? `${verb} ${formatMoney(amount)}` : verb
-}
+const SHORTCUTS = [10000, 50000, 100000]
 
 /** Carga o retiro contra una entidad simulada. `kind`: `topUp` o `withdraw`. */
 export default function ExternalMovement ({ kind }) {
@@ -44,6 +39,7 @@ export default function ExternalMovement ({ kind }) {
   const { user, error: loadError, refresh } = useUser()
   const navigate = useNavigate()
   const [error, setError] = useState('')
+  const [unconfirmed, setUnconfirmed] = useState()
   const balance = user?.account.balance
 
   const submit = async (values, { setErrors }) => {
@@ -54,6 +50,7 @@ export default function ExternalMovement ({ kind }) {
     } catch (failure) {
       // Pudo hacerse igual, o el saldo cambió en otro lado.
       refresh()
+      setUnconfirmed(failure.unconfirmed && parseAmount(values.amount))
       setErrors(failure.fields)
       setError(failure.message)
     }
@@ -67,20 +64,14 @@ export default function ExternalMovement ({ kind }) {
         <Panel>
           <Formik
             initialValues={{ entity: entities[0], amount: '' }}
-            validationSchema={Yup.object({ amount: amountRule(kind === 'withdraw' ? balance : undefined) })}
+            validationSchema={Yup.object({ amount: amountRule(kind === 'withdraw' ? balance : undefined, unconfirmed) })}
             onSubmit={submit}
           >
-            {({ values, isSubmitting, setFieldValue }) => (
+            {({ values, isSubmitting }) => (
               <Form noValidate className='flex flex-col gap-5'>
                 <TextField name='entity' label={entity} options={entities.map((name) => [name, name])} hint='Es una simulación: no se conecta con ningún banco.' />
                 <AmountField hint={`Tenés ${formatMoney(balance)} disponibles.`} />
-                <div className='flex flex-wrap gap-2'>
-                  {SHORTCUTS.map((amount) => (
-                    <Button key={amount} variant='secondary' className='text-sm' onClick={() => setFieldValue('amount', amount)}>
-                      $ {formatAmount(amount)}
-                    </Button>
-                  ))}
-                </div>
+                <AmountShortcuts amounts={SHORTCUTS} />
                 <Notice>{error}</Notice>
                 <Button type='submit' busy={isSubmitting}>{actionLabel(verb, values.amount)}</Button>
               </Form>

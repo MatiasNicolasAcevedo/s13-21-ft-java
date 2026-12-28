@@ -33,8 +33,8 @@ EcoPay es una billetera virtual pensada para reducir el uso de papel, plástico 
 | Actividad con filtros, resumen del mes y comprobantes | ✅ |
 | Tarjeta virtual: pedirla, ver sus datos y pausarla | ✅ |
 | Donaciones a proyectos ficticios | ✅ |
-| Cobrar y pagar con QR | 🟡 lista en la API, sin pantalla todavía |
-| Diseño nuevo en todas las pantallas | 🟡 faltan donaciones, tarjeta, perfil, ayuda y portada |
+| Cobrar y pagar con QR | ✅ |
+| Diseño nuevo en todas las pantallas | 🟡 falta la portada |
 
 | Escritorio | Mobile |
 |---|---|

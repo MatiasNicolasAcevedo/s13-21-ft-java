@@ -1,35 +1,22 @@
 import { lazy } from 'react'
 
-const Activity = lazy(() => import('./Activity/Activity'))
-const ExternalMovement = lazy(() => import('./ExternalMovement/ExternalMovement'))
-const Home = lazy(() => import('./Home/Home'))
-const Receipt = lazy(() => import('./Receipt/Receipt'))
-const CVUUser = lazy(() => import('./CVUUser/Component/CVUUser'))
-const Donate = lazy(() => import('./Donate/Component/Donate'))
-const Help = lazy(() => import('./Help/Component/Help'))
-const Login = lazy(() => import('./Login/Login'))
-const More = lazy(() => import('./More/More'))
-const NotFound = lazy(() => import('./NotFound/NotFound'))
-const OnBoarding = lazy(() => import('./OnBoarding/Component/OnBoarding'))
-const Register = lazy(() => import('./Register/Register'))
-const Transfer = lazy(() => import('./Transfer/Transfer'))
-const UsersDataForm = lazy(() => import('./UsersDataForm/Component/UsersDataForm'))
-const VirtualCard = lazy(() => import('./VirtualCard/Component/VirtualCard'))
-
-export {
-  Activity,
-  ExternalMovement,
-  Home,
-  Receipt,
-  CVUUser,
-  Donate,
-  Help,
-  Login,
-  More,
-  NotFound,
-  OnBoarding,
-  Register,
-  Transfer,
-  UsersDataForm,
-  VirtualCard
-}
+export const AccountData = lazy(() => import('./AccountData/AccountData'))
+export const Activity = lazy(() => import('./Activity/Activity'))
+export const Card = lazy(() => import('./Card/Card'))
+export const Collect = lazy(() => import('./Collect/Collect'))
+export const CollectCode = lazy(() => import('./Collect/CollectCode'))
+export const Donate = lazy(() => import('./Donate/Donate'))
+export const DonateTo = lazy(() => import('./Donate/DonateTo'))
+export const ExternalMovement = lazy(() => import('./ExternalMovement/ExternalMovement'))
+export const Help = lazy(() => import('./Help/Help'))
+export const Home = lazy(() => import('./Home/Home'))
+export const Login = lazy(() => import('./Login/Login'))
+export const More = lazy(() => import('./More/More'))
+export const NotFound = lazy(() => import('./NotFound/NotFound'))
+export const OnBoarding = lazy(() => import('./OnBoarding/Component/OnBoarding'))
+export const Pay = lazy(() => import('./Pay/Pay'))
+export const PayCode = lazy(() => import('./Pay/PayCode'))
+export const Profile = lazy(() => import('./Profile/Profile'))
+export const Receipt = lazy(() => import('./Receipt/Receipt'))
+export const Register = lazy(() => import('./Register/Register'))
+export const Transfer = lazy(() => import('./Transfer/Transfer'))

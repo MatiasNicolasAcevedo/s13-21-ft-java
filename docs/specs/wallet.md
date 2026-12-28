@@ -18,11 +18,11 @@ El dinero es ficticio. La app lo dice en la portada, en la demo online y en cada
 
 ## Criterios de aceptación (→ tests)
 - [x] Un importe inválido (cero, negativo, más de dos decimales, mayor al saldo) se rechaza con un mensaje que dice cómo seguir, y el saldo no cambia.
-- [ ] La pantalla dice que una operación salió bien solo si el back la confirmó.
+- [x] La pantalla dice que una operación salió bien solo si el back la confirmó.
 - [x] Repetir un envío (doble clic, reintento de red) no mueve el dinero dos veces.
-- [ ] Nadie puede ver movimientos, tarjeta ni datos de otra cuenta.
+- [x] Nadie puede ver movimientos, tarjeta ni datos de otra cuenta.
 - [x] Buscar un destinatario muestra solo nombre y alias.
-- [ ] Una tarjeta pausada se ve pausada en todas las pantallas.
+- [x] Una tarjeta pausada se ve pausada en todas las pantallas.
 - [x] La donación aparece en el historial con el nombre del proyecto y suma al impacto.
 - [x] Un QR vencido o ya pagado lo dice y no cobra.
 
