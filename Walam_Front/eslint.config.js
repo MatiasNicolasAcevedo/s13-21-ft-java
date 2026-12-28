@@ -5,7 +5,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'dist-demo', 'coverage']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite()],
@@ -23,6 +23,10 @@ export default defineConfig([
   {
     files: ['src/services/apiClient.js'],
     rules: { 'no-restricted-globals': 'off' }
+  },
+  {
+    files: ['*.config.js', '*.vite.js'],
+    languageOptions: { globals: globals.node }
   },
   {
     files: ['src/test/**', '**/*.test.{js,jsx}'],

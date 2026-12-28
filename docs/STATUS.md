@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-_Actualizado: 2026-12-28 · T-031, Docker y despliegue_
+_Actualizado: 2026-12-28 · T-032, demo online_
 
 ## Próximo paso exacto
-1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-032](tasks/T-032-online-demo.md).
+1. 🧠 Seguir la cola de [BACKLOG](BACKLOG.md) desde [T-033](tasks/T-033-readme-and-release.md).
 2. 👤 [T-015](tasks/T-015-rotate-leaked-credentials.md), paso 1: revocar la contraseña de aplicación de Gmail, que sigue en el historial público.
 
 Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
@@ -11,10 +11,11 @@ Para arrancar una sesión nueva: «Leé `AGENTS.md` y seguí la cola».
 ## Salud
 | Qué | Estado | Detalle |
 |---|---|---|
-| `verify.sh` | ✅ | 2026-12-28: back 197 tests · front lint, build y 147 tests |
+| `verify.sh` | ✅ | 2026-12-28: back 197 tests · front lint, build y 171 tests |
 | Seguridad | 🟡 | API cerrada y código sin credenciales. Falta revocar las viejas, que siguen en el historial (T-015) |
 | Uso en local | ✅ | front y back conectados, con cuentas de demo; los datos se conservan al reiniciar |
 | Tests | ✅ | back: 98 % de líneas; front: 99 %; de punta a punta, 29 en celular y escritorio, sin fallas de accesibilidad serias ni críticas |
+| Demo online | 🟡 | construida y probada en local; falta el repositorio donde se publica |
 | CI | — | no hay minutos de GitHub Actions: el control de calidad corre en local |
 | Última revisión | 2026-12-25 | [revisión para el cierre](audits/2026-12-25-closeout-plan.md) |
 
@@ -29,4 +30,4 @@ Las que tomó el agente están en la [revisión](audits/2026-12-25-closeout-plan
 ## Pendiente del dueño
 - T-015 y T-016 (ver BACKLOG).
 - Licencia: MIT sugerida, si el equipo original está de acuerdo.
-- Para la etapa 4: un repositorio público para la demo y su cuenta de ElevenLabs conectada.
+- Para la etapa 4: el repositorio público `portfolio-demos`, con Pages en «GitHub Actions», y su cuenta de ElevenLabs conectada.

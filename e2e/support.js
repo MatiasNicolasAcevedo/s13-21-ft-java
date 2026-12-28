@@ -41,7 +41,7 @@ export const balanceOf = async ({ token }) => (await api('/api/v1/me', { token }
 
 /** Abre `path` con la sesión de `user` ya iniciada. */
 export const openAs = async (page, user, path) => {
-  await page.addInitScript((token) => window.localStorage.setItem('token', token), user.token)
+  await page.addInitScript((token) => window.localStorage.setItem('ecopay-token', token), user.token)
   await page.goto(path)
 }
 

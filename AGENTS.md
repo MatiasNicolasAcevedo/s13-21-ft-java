@@ -27,6 +27,7 @@ Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibern
 | Todo en contenedores | `docker compose --profile app up -d --build --wait` · apagar: `docker compose --profile app down -v` |
 | Desarrollo | `./scripts/dev.sh` (`Ctrl+C` corta; `--down` apaga la DB) |
 | Cuentas de demo (`demo`, `demo2` / `Demo1234!`) | `./scripts/seed-demo.sh`; `dev.sh` lo corre solo |
+| Demo online en local (API simulada, sin back) | `cd Walam_Front && npm run dev:demo` → http://localhost:5173/demo/ · probar el build: ver `docs/TESTING.md` §3 |
 | **Gate** | `./scripts/verify.sh` (o `--server` / `--client`); logs en `.verify-logs/` |
 | Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
 | Un test de front | `cd Walam_Front && npx vitest run src/test/money.test.jsx` |
