@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-25: back **141 tests**, **89 %** de líneas. Punto de partida (2026-10-10): 1 test y 11 %. Front: **46 tests**, **97 %** de líneas. Las pruebas de punta a punta llegan con T-030.
+Medido el 2026-12-28: back **196 tests**, **98 %** de líneas; punto de partida (2026-10-10): 1 test y 11 %. Front: **147 tests**, **99 %** de líneas. Punta a punta: **29 pruebas** entre celular y escritorio.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |
@@ -13,9 +13,9 @@ Medido el 2026-12-25: back **141 tests**, **89 %** de líneas. Punto de partida 
 | Front · componentes | **Vitest** + **React Testing Library** (+ `user-event`) | comportamiento visible; consultas por rol/label |
 | Front · API | **MSW** | mocks de red basados en el contrato OpenAPI del back |
 | Front · cobertura | v8 (Vitest) | trinquete |
-| E2E | **Playwright** (desktop + mobile, trazas y screenshots en fallos) | pocos smoke de flujos críticos |
+| E2E | **Playwright** + axe (375 y 1280 px, trazas y capturas en fallos) | los ocho recorridos de la [spec](specs/wallet.md) y la accesibilidad de cada pantalla |
 
-Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/T-021-front-toolchain.md)). Falta: E2E [T-030](tasks/T-030-e2e-and-accessibility.md).
+Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/T-021-front-toolchain.md)) y punta a punta ([T-030](tasks/T-030-e2e-and-accessibility.md)).
 
 ## 2. Qué testear y qué no
 - **Sí:** reglas de negocio, validaciones, permisos (con y sin token, dueño vs. otro usuario), contratos de API (status + cuerpo), estados de UI (cargando/error/vacío), bugs corregidos.
@@ -25,8 +25,8 @@ Hecho: back ([T-006](tasks/T-006-backend-test-infra.md)) y front ([T-021](tasks/
 - Back: `Walam/src/test/java/` espejando el paquete; `<Clase>Test` (unitario) y `<Clase>IT` o `<Flujo>IntegrationTest` (integración). Nombres `metodo_condicion_resultado` o `@DisplayName` en español.
 - Front: los recorridos van en `src/test/` y abren la app completa en una ruta con `renderApp(ruta)`; la API la simula MSW (`src/test/server.js`). La lógica suelta se testea al lado (`src/services/apiClient.test.js`). Se busca por rol o etiqueta, como lo ve el usuario.
 - **Arrange / Act / Assert** separados por una línea en blanco. Datos con builders (`User.builder()`, `Account.builder()` ya existen por Lombok).
-- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `movement/MovementFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/money.test.jsx` y `src/services/apiClient.test.js`. T-030 agrega el E2E.
-- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/money.test.jsx`.
+- **Archivo de referencia por tipo** (copiá su estilo): unitario `auth/service/JwtServiceTest.java` · integración `movement/MovementFlowTest.java`, sobre la base común `support/IntegrationTest.java`. front `src/test/money.test.jsx` y `src/services/apiClient.test.js`. punta a punta `e2e/tests/money.spec.js`: cada prueba crea sus cuentas con `createUser` (`e2e/support.js`), así no dependen del orden ni de los datos de demo. Para corregir un importe ya escrito, `retypeAmount`.
+- **Un solo test:** back `cd Walam && ./mvnw -B test -Dtest=Clase#metodo` (con Docker corriendo) · front `cd Walam_Front && npx vitest run src/test/money.test.jsx` · punta a punta `./scripts/e2e.sh tests/money.spec.js --project=celular`.
 
 ## 4. Reglas para todas las tareas
 1. Los tests van **en el mismo PR** que el cambio.

@@ -9,7 +9,8 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 |---|---|
 | `Walam/` | API Spring Boot + JWT + PostgreSQL → [Walam/AGENTS.md](Walam/AGENTS.md) |
 | `Walam_Front/` | SPA React + Vite → [Walam_Front/AGENTS.md](Walam_Front/AGENTS.md) |
-| `scripts/` | `verify.sh` (control de calidad), `dev.sh` (entorno local), `seed-demo.sh` (cuentas de demo) |
+| `scripts/` | `verify.sh` (control de calidad), `dev.sh` (entorno local), `seed-demo.sh` (cuentas de demo), `e2e.sh` (punta a punta) |
+| `e2e/` | pruebas de punta a punta (Playwright) |
 | `docs/` | STATUS · BACKLOG · ROADMAP · `tasks/` · `specs/` · `adr/` · `agents/` |
 
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
@@ -29,12 +30,12 @@ Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibern
 | Un test de back | `cd Walam && ./mvnw -B test -Dtest=AuthFlowTest` (con Docker corriendo) |
 | Un test de front | `cd Walam_Front && npx vitest run src/test/money.test.jsx` |
 | Umbral de cobertura del front | `cd Walam_Front && npm run test:coverage` |
-| E2E | todavía no existe (T-030) |
+| Punta a punta (celular y escritorio, con axe) | `./scripts/e2e.sh`; usa la app de `dev.sh` si está levantada. Reporte en `e2e/playwright-report/` |
 
 ## 4. Cómo se trabaja
 1. Leé `docs/STATUS.md` y `docs/BACKLOG.md`, y mirá los PR abiertos.
 2. Primero lo que está en vuelo: cambios pedidos o PR aprobados sin mergear. Después, la primera de la cola que no dependa de algo pendiente. Las 👤 son del dueño y no la frenan.
-3. Implementá con [implementer](docs/agents/implementer.md): una rama y un PR por tarea, con tests y docs. En una falla, primero el test que la reproduce.
+3. Implementá con [implementer](docs/agents/implementer.md): una rama y un PR por tarea, con tests y docs. Si cambia una pantalla o un recorrido, corré también `./scripts/e2e.sh`. En una falla, primero el test que la reproduce.
 4. Otro agente revisa en una **sesión nueva** con [reviewer](docs/agents/reviewer.md). Mientras tanto, seguí con la próxima tarea, apilada si hace falta.
 5. Un agente puede mergear cuando esa revisión aprobó el último commit y `./scripts/verify.sh` pasó en local sobre él. No hay CI.
 6. Una decisión del dueño se pregunta una vez, con recomendación, y se sigue con otra tarea.

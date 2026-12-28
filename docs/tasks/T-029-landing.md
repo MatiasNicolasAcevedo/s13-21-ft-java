@@ -1,5 +1,5 @@
 # T-029 · Redesign the landing page
-- Estado: En revisión · Etapa: 3 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
+- Estado: Hecha · Etapa: 3 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera (nube)
 - Rama: `feat/T-029-landing` (desde `develop` actualizado) · Depende de: T-026 · Spec/ADR: [guía visual](../specs/design.md)
 - Revisa: 🧠 sesión nueva
 

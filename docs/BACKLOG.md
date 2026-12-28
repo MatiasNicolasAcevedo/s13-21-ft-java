@@ -4,13 +4,12 @@
 > Próximo ID libre: T-035
 
 ## 🔨 En curso / en revisión
-- T-029 · Redesign the landing page · PR #16 → [tarea](tasks/T-029-landing.md)
+- T-030 · Add end-to-end and accessibility checks · PR #17 → [tarea](tasks/T-030-e2e-and-accessibility.md)
 
 ## ✅ Cola
 
 **Etapa 4 · Portfolio**
 
-- T-030 · M · Add end-to-end and accessibility checks → [tarea](tasks/T-030-e2e-and-accessibility.md)
 - T-031 · M · Refresh Docker images and deploy setup → [tarea](tasks/T-031-docker-and-deploy.md)
 - T-032 · M · Publish an online demo → [tarea](tasks/T-032-online-demo.md)
 - T-033 · S · Refresh README and prepare v1.0.0 → [tarea](tasks/T-033-readme-and-release.md)
@@ -39,6 +38,7 @@
 - T-018 está tomada por el PR #2
 
 ## 🏁 Hecho
+- T-029 · Redesign the landing page · PR #16 → [tarea](tasks/T-029-landing.md)
 - T-028 · Build donations, card, QR, profile and help · PR #15 → [tarea](tasks/T-028-donations-card-qr-screens.md)
 - T-027 · Build home, transfers and activity · PR #14 → [tarea](tasks/T-027-money-screens.md)
 - T-026 · Build the design system, shell and auth screens · PR #13 → [tarea](tasks/T-026-design-system-and-auth.md)
