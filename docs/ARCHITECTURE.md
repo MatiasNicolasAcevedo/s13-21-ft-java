@@ -5,16 +5,14 @@
 flowchart LR
   user([Navegador]) -->|HTTP 5173| client
   subgraph compose["docker compose (local)"]
-    client["client<br/>React + Vite build<br/>nginx :80"]
+    client["client<br/>React + Vite build<br/>nginx :8080"]
     server["server<br/>Spring Boot :8080"]
     db[("db<br/>PostgreSQL 17 :5432<br/>volumen walam-db")]
   end
-  client -->|"VITE_API_URL"| server
+  client -->|"/api y /auth"| server
   server -->|JDBC| db
-  subgraph prod["producción (⚠️ no verificada)"]
-    vercel[Vercel: front] --> render[Render: back Docker] --> pg[(PostgreSQL)]
-  end
 ```
+En un servidor es igual, con Caddy adelante para HTTPS y sin publicar el back ni la base: [DEPLOY](DEPLOY.md). Con `dev.sh`, el front corre en Vite y llama al back en `VITE_API_URL`.
 
 ## Flujo de una request
 ```mermaid

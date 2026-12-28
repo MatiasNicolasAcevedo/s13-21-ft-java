@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Medido el 2026-12-28: back **196 tests**, **98 %** de líneas; punto de partida (2026-10-10): 1 test y 11 %. Front: **147 tests**, **99 %** de líneas. Punta a punta: **29 pruebas** entre celular y escritorio.
+Medido el 2026-12-28: back **197 tests**, **98 %** de líneas; punto de partida (2026-10-10): 1 test y 11 %. Front: **147 tests**, **99 %** de líneas. Punta a punta: **29 pruebas** entre celular y escritorio.
 
 ## 1. Pirámide y herramientas
 | Capa | Herramientas | Para qué |

@@ -15,6 +15,9 @@
 **/.env.*
 !**/.env.example
 
+### Copias de la base ###
+*.dump
+
 ### Harness ###
 .verify-logs/
 .dev-logs/

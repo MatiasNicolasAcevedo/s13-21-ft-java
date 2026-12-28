@@ -11,6 +11,7 @@ EcoPay (en el código, Walam): billetera virtual de demo, nacida en No Country (
 | `Walam_Front/` | SPA React + Vite → [Walam_Front/AGENTS.md](Walam_Front/AGENTS.md) |
 | `scripts/` | `verify.sh` (control de calidad), `dev.sh` (entorno local), `seed-demo.sh` (cuentas de demo), `e2e.sh` (punta a punta) |
 | `e2e/` | pruebas de punta a punta (Playwright) |
+| `deploy/` | compose para un servidor → [docs/DEPLOY.md](docs/DEPLOY.md) |
 | `docs/` | STATUS · BACKLOG · ROADMAP · `tasks/` · `specs/` · `adr/` · `agents/` |
 
 Qué se construye: [spec de la billetera](docs/specs/wallet.md) y [guía visual](docs/specs/design.md).
@@ -46,6 +47,7 @@ Back: Java 21, Spring Boot 4.2.1, Spring Security + jjwt 0.13.0, Data JPA/Hibern
 |---|---|---|
 | `Walam/.env.example` | `Walam/.env` | spring-dotenv, desde el directorio de trabajo (`Walam/`) |
 | `Walam_Front/.env.example` | `Walam_Front/.env.local` | Vite (`VITE_*`) |
+| `deploy/.env.example` | `deploy/.env` | `deploy/compose.yml` |
 Si agregás o renombrás una variable: actualizá en el **mismo PR** su `.example` (con comentario y valor local válido), `docker-compose.yml`, `docs/SETUP.md` y el README si cambia un paso. Nunca valores reales.
 
 ## 6. Qué leer
@@ -73,6 +75,7 @@ Rama principal: **`develop`**. Ramas `<tipo>/T-NNN-slug`, Conventional Commits e
 - Dinero: siempre `BigDecimal` y `numeric(19,2)`, nunca `double`.
 - Errores de la API: `application/problem+json` con 400, 401, 403, 404, 409, 422 (saldo) y 500 sin detalles. Lanzá las excepciones de `common/error`; no armes respuestas de error en controllers.
 - Todo endpoint nuevo exige sesión salvo que se agregue a `PUBLIC_PATHS` en `SecurityConfig`. Health: `GET /actuator/health`.
+- En contenedores, nginx sirve el front y pasa `/api` y `/auth` al back: una ruta nueva de la API fuera de esos prefijos hay que sumarla en `Walam_Front/nginx.conf`.
 - `VITE_API_URL` se fija al construir el front: si cambia, hay que construir de nuevo o reiniciar Vite.
 - Hay credenciales viejas en el historial de git (T-015): **no las copies** a ningún lado.
 - Docker Hub puede responder 429: `docker login` o reintentar.

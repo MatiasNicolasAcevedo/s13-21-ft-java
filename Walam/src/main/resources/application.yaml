@@ -1,5 +1,7 @@
 server:
   port: 8080
+  # Detrás de un proxy con HTTPS, la dirección del pedido es la que ve el navegador. Sin esto, su `Origin` se rechaza.
+  forward-headers-strategy: framework
 
 spring:
   datasource:

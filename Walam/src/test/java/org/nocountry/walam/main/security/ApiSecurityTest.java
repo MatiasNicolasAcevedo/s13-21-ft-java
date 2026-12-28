@@ -92,11 +92,24 @@ class ApiSecurityTest extends IntegrationTest {
     }
 
     @Test
+    void cors_detrasDeUnProxyConHttps_aceptaLaMismaDireccion() {
+        assertThat(statusBehindHttps("https://ecopay.example")).isEqualTo(200);
+        assertThat(statusBehindHttps("https://otro.example")).isEqualTo(403);
+    }
+
+    @Test
     void lasRespuestas_traenCabecerasDeSeguridad() {
         var headers = get("/actuator/health", null).raw().headers();
 
         assertThat(headers.firstValue("X-Content-Type-Options")).contains("nosniff");
         assertThat(headers.firstValue("X-Frame-Options")).contains("DENY");
+    }
+
+    private int statusBehindHttps(String origin) {
+        return send("GET", "/actuator/health", null, null, Map.of(
+                "Origin", origin,
+                "X-Forwarded-Proto", "https",
+                "X-Forwarded-Host", "ecopay.example")).raw().statusCode();
     }
 
     private java.util.Optional<String> corsOrigin(String origin) {
